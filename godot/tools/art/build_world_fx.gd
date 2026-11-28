@@ -58,8 +58,46 @@ func _init() -> void:
 	hull_riot().save(out.path_join("fx_hull_riot.png"))
 	for k in 2:
 		twinkle(k).save(out.path_join("fx_twinkle_%d.png" % k))
-	print("world fx: 30 pictures in ", out)
+	secret_latch().save(out.path_join("mark_secret_latch.png"))
+	secret_wear().save(out.path_join("mark_secret_wear.png"))
+	print("world fx: 32 pictures in ", out)
 	quit()
+
+
+## Scraped paint around a worn fastener, common to the county's hidden panels.
+func secret_latch() -> Paint.Sheet:
+	var s := Paint.Sheet.new(32, 32)
+	var shade := Color8(48, 37, 28, 195)
+	var tarnish := Color8(161, 125, 72, 220)
+	var worn := Color8(216, 188, 128, 218)
+	Paint.rect(s, 12, 7, 22, 24, shade)
+	Paint.rect(s, 13, 7, 20, 22, tarnish)
+	Paint.rect(s, 14, 9, 18, 20, shade)
+	Paint.rect(s, 13, 7, 19, 8, worn)
+	Paint.rect(s, 15, 12, 18, 18, tarnish)
+	for pos: Vector2i in [Vector2i(14, 9), Vector2i(19, 20), Vector2i(19, 9)]:
+		s.put(pos.x, pos.y, worn)
+	for i in 11:
+		s.put(4 + i, 20 + i / 3, worn)
+	for i in 8:
+		s.put(5 + i, 16 + i / 3, tarnish)
+	return s
+
+
+## A patch worn into the floor by people reaching a concealed switch.
+func secret_wear() -> Paint.Sheet:
+	var s := Paint.Sheet.new(32, 32)
+	for y in range(5, 27):
+		for x in range(4, 28):
+			var edge := 1.0 - Vector2((x - 15.5) / 11.0, (y - 15.5) / 10.0).length()
+			var grain := (x * 41 + y * 19 + x * y * 7) % 23
+			if edge > 0.0 and grain < 15:
+				var alpha := int(edge * (57 + grain * 5))
+				s.put(x, y, Color8(186, 159, 112, alpha))
+	for i in 9:
+		s.put(10 + i, 13 + i / 3, Color8(204, 186, 156, 110 - i * 5))
+		s.put(12 + i, 18 + i / 3, Color8(154, 130, 104, 115 - i * 5))
+	return s
 
 
 ## Drawn four times over and shrunk, like the gore, for soft round edges cut hard.

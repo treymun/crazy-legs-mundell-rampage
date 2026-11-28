@@ -408,7 +408,8 @@ func tire_wall() -> Paint.Sheet:
 					var across := sqrt(maxf(0.0, 1.0 - u * u))
 					var i := yy * 128 + xx
 					var paint := white and flakes[i] < .7
-					var c := Color(.78, .76, .69) if paint else Color(.13, .125, .12)
+					var stripe := Color(.86, .81, .62) if stack == 0 else Color(.29, .56, .73)
+					var c := stripe if paint else Color(.14, .15, .17)
 					c = shade(c, worn)
 					# The tread: slanted blocks either side of a middle groove.
 					var slant := posmod(xx + step + int(floor(v * 4.0)) * (1 if v < 0.0 else -1), 5)

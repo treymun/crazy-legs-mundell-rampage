@@ -262,7 +262,7 @@ func deep() -> Paint.Sheet:
 func planks_floor() -> Paint.Sheet:
 	var s := Paint.Sheet.new(S, S)
 	var grain := fractal(31, [8, 16, 32])
-	var tones := [1.0, .9, 1.06, .94]
+	var tones := [1.04, .88, 1.11, .89]
 	var joints := [
 		rng.randi_range(10, 50),
 		rng.randi_range(60, 120),
@@ -280,6 +280,13 @@ func planks_floor() -> Paint.Sheet:
 			var g := grain[y * S + x]
 			var streak := .5 + .5 * sin(y * 1.7 + g * 9.0 + sin(x / float(S) * TAU) * 1.5)
 			var c := Vector3(128, 98, 66).lerp(Vector3(134, 122, 104), g) * t
+			# The raised walks have replaced boards and dark tide stains.
+			if plank == 1:
+				c = c.lerp(Vector3(89, 127, 119), .68)
+			elif plank == 3:
+				c = c.lerp(Vector3(177, 123, 73), .53)
+			var stain := smoothstep(.60, .79, g + .10 * sin(x * TAU / 128))
+			c = c.lerp(Vector3(62, 84, 67), stain * .61)
 			c *= .8 + .2 * streak
 			if row < 2 or row > 27:
 				c *= .7
@@ -479,7 +486,7 @@ func tin_wall() -> Paint.Sheet:
 	return s
 
 
-## Board and batten gone grey: wide boards, battens over the joints, mildew low.
+## Worn paint on the bait camps' board and batten, with a dark flood line.
 func shack_wall() -> Paint.Sheet:
 	var s := Paint.Sheet.new(S, S)
 	var g := fractal(101, [8, 16, 32])
@@ -487,15 +494,23 @@ func shack_wall() -> Paint.Sheet:
 		s,
 		func(x: int, y: int) -> Vector3:
 			var n := g[y * S + x]
-			var c := Vector3(98, 84, 66) * (.78 + n * .4)
+			var paint := [
+				Vector3(75, 126, 123),
+				Vector3(100, 139, 143),
+				Vector3(129, 117, 86),
+				Vector3(77, 108, 100)
+			]
+			var tone: Vector3 = paint[x / 32]
+			var peel := smoothstep(.61, .82, n + sin(x * .25 + y * .12) * .12)
+			var c := tone.lerp(Vector3(113, 85, 59), peel) * (.69 + n * .54)
 			c *= .86 + .14 * sin(x * 1.3 + n * 11.0 + y * .02)
 			var b := x % 32
 			if b < 6:
 				c = c * 1.12
 				if b == 0 or b == 5:
 					c *= .55
-			if y > 96:
-				c = c.lerp(Vector3(62, 76, 46), (y - 96) / 40.0)
+			var waterline := 89.0 + sin(x * TAU / 128) * 3.0 + n * 4.0
+			c = c.lerp(Vector3(54, 83, 66), smoothstep(waterline, waterline + 18, y) * .71)
 			return c
 	)
 	for x in range(2, S, 32):

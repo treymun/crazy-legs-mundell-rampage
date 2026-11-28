@@ -378,6 +378,7 @@ Each kit piece also takes at, w, d, face, turn, mirror, style, variant and distr
 | ![](thumbs/prop_balloons_broken.png) | `balloons_broken` | prop, 1.95 high, 0.75 wide |
 | ![](thumbs/prop_barrel_broken.png) | `barrel_broken` | prop, 0.39 high, 1.13 wide |
 | ![](thumbs/prop_bathtub.png) | `bathtub` | prop, 0.78 high, 1.44 wide |
+| ![](thumbs/prop_bayou_paddleworks.png) | `bayou_paddleworks` | prop, 4.09 high, 5.9 wide |
 | ![](thumbs/prop_beam_emitter.png) | `beam_emitter` | prop, 0.88 high, 1.8 wide |
 | ![](thumbs/prop_belt_conveyor.png) | `belt_conveyor` | prop, 1.74 high, 3.54 wide |
 | ![](thumbs/prop_big_still.png) | `big_still` | prop, 2.38 high, 2.95 wide |
@@ -396,11 +397,13 @@ Each kit piece also takes at, w, d, face, turn, mirror, style, variant and distr
 | ![](thumbs/prop_carousel_horse.png) | `carousel_horse` | prop, 2.19 high, 1.05 wide |
 | ![](thumbs/prop_cattle_guard.png) | `cattle_guard` | prop, 0.87 high, 2.42 wide |
 | ![](thumbs/prop_chicken_coop.png) | `chicken_coop` | prop, 1.6 high, 1.73 wide |
+| ![](thumbs/prop_co_op_feed_bins.png) | `co_op_feed_bins` | prop, 6.53 high, 6.27 wide |
 | ![](thumbs/prop_cooler.png) | `cooler` | prop, 0.63 high, 0.85 wide |
 | ![](thumbs/prop_cooler_broken.png) | `cooler_broken` | prop, 0.62 high, 1.27 wide |
 | ![](thumbs/prop_copper_vat.png) | `copper_vat` | prop, 2.25 high, 1.74 wide |
 | ![](thumbs/prop_corn_tray.png) | `corn_tray` | prop, 2.2 high, 1.48 wide |
 | ![](thumbs/prop_cotton_candy.png) | `cotton_candy` | prop, 1.93 high, 1.3 wide |
+| ![](thumbs/prop_county_relay_array.png) | `county_relay_array` | prop, 5.21 high, 4.93 wide |
 | ![](thumbs/prop_county_tow_jib.png) | `county_tow_jib` | prop, 3.35 high, 3.17 wide |
 | ![](thumbs/prop_cow_tube.png) | `cow_tube` | prop, 2.74 high, 1.32 wide |
 | ![](thumbs/prop_cow_tube_broken.png) | `cow_tube_broken` | prop, 2.82 high, 2.0 wide |
@@ -424,6 +427,7 @@ Each kit piece also takes at, w, d, face, turn, mirror, style, variant and distr
 | ![](thumbs/prop_engine_hoist.png) | `engine_hoist` | prop, 2.3 high, 1.81 wide |
 | ![](thumbs/prop_engine_stand.png) | `engine_stand` | prop, 1.2 high, 0.99 wide |
 | ![](thumbs/prop_escape_outhouse.png) | `escape_outhouse` | prop, 2.99 high, 1.65 wide |
+| ![](thumbs/prop_fair_gator_arch.png) | `fair_gator_arch` | prop, 5.14 high, 6.19 wide |
 | ![](thumbs/prop_fair_midway_marquee.png) | `fair_midway_marquee` | prop, 4.37 high, 6.03 wide |
 | ![](thumbs/prop_fair_ticket_crown.png) | `fair_ticket_crown` | prop, 3.82 high, 3.43 wide |
 | ![](thumbs/prop_feed_grain_auger.png) | `feed_grain_auger` | prop, 2.77 high, 3.26 wide |
@@ -449,6 +453,7 @@ Each kit piece also takes at, w, d, face, turn, mirror, style, variant and distr
 | ![](thumbs/prop_hay_wagon.png) | `hay_wagon` | prop, 1.43 high, 2.05 wide |
 | ![](thumbs/prop_headrig.png) | `headrig` | prop, 2.14 high, 3.95 wide |
 | ![](thumbs/prop_heron.png) | `heron` | prop, 1.32 high, 0.85 wide |
+| ![](thumbs/prop_hickston_waterworks.png) | `hickston_waterworks` | prop, 7.67 high, 5.1 wide |
 | ![](thumbs/prop_high_striker.png) | `high_striker` | prop, 3.28 high, 0.8 wide |
 | ![](thumbs/prop_holler_curing_rack.png) | `holler_curing_rack` | prop, 3.41 high, 3.64 wide |
 | ![](thumbs/prop_hub_saucer_crane.png) | `hub_saucer_crane` | prop, 3.48 high, 3.39 wide |
@@ -461,6 +466,7 @@ Each kit piece also takes at, w, d, face, turn, mirror, style, variant and distr
 | ![](thumbs/prop_jug_stack_broken.png) | `jug_stack_broken` | prop, 0.58 high, 1.11 wide |
 | ![](thumbs/prop_jukebox_rig.png) | `jukebox_rig` | prop, 2.05 high, 1.7 wide |
 | ![](thumbs/prop_junk_bench.png) | `junk_bench` | prop, 2.05 high, 1.86 wide |
+| ![](thumbs/prop_landing_boat_works.png) | `landing_boat_works` | prop, 4.25 high, 6.98 wide |
 | ![](thumbs/prop_landing_fish_scale.png) | `landing_fish_scale` | prop, 3.35 high, 3.74 wide |
 | ![](thumbs/prop_lantern_post.png) | `lantern_post` | prop, 1.6 high, 0.45 wide |
 | ![](thumbs/prop_laundry.png) | `laundry` | prop, 0.93 high, 2.6 wide |
@@ -474,6 +480,7 @@ Each kit piece also takes at, w, d, face, turn, mirror, style, variant and distr
 | ![](thumbs/prop_marina_pump.png) | `marina_pump` | prop, 1.87 high, 0.71 wide |
 | ![](thumbs/prop_mash_barrel.png) | `mash_barrel` | prop, 1.63 high, 1.63 wide |
 | ![](thumbs/prop_mash_barrel_broken.png) | `mash_barrel_broken` | prop, 0.79 high, 2.0 wide |
+| ![](thumbs/prop_mill_drying_kiln.png) | `mill_drying_kiln` | prop, 5.95 high, 7.61 wide |
 | ![](thumbs/prop_mill_saw_gantry.png) | `mill_saw_gantry` | prop, 3.78 high, 3.51 wide |
 | ![](thumbs/prop_mine_cart.png) | `mine_cart` | prop, 1.14 high, 2.43 wide |
 | ![](thumbs/prop_monster_truck.png) | `monster_truck` | prop, 2.71 high, 3.13 wide |
@@ -487,19 +494,23 @@ Each kit piece also takes at, w, d, face, turn, mirror, style, variant and distr
 | ![](thumbs/prop_pallet_stack.png) | `pallet_stack` | prop, 0.85 high, 1.42 wide |
 | ![](thumbs/prop_pallet_stack_broken.png) | `pallet_stack_broken` | prop, 0.52 high, 1.97 wide |
 | ![](thumbs/prop_picnic_table.png) | `picnic_table` | prop, 1.0 high, 1.96 wide |
+| ![](thumbs/prop_pine_trailer_flats.png) | `pine_trailer_flats` | prop, 2.13 high, 6.87 wide |
 | ![](thumbs/prop_pirogue.png) | `pirogue` | prop, 0.4 high, 2.21 wide |
 | ![](thumbs/prop_pod.png) | `pod` | prop, 2.15 high, 1.35 wide |
 | ![](thumbs/prop_porch_couch.png) | `porch_couch` | prop, 1.08 high, 1.78 wide |
 | ![](thumbs/prop_port_a_john.png) | `port_a_john` | prop, 2.38 high, 1.35 wide |
 | ![](thumbs/prop_powder_shelf.png) | `powder_shelf` | prop, 2.25 high, 1.78 wide |
+| ![](thumbs/prop_practice_bullseye.png) | `practice_bullseye` | prop, 5.1 high, 6.15 wide |
 | ![](thumbs/prop_prize_bear.png) | `prize_bear` | prop, 1.44 high, 1.0 wide |
 | ![](thumbs/prop_prize_bear_broken.png) | `prize_bear_broken` | prop, 0.93 high, 1.64 wide |
 | ![](thumbs/prop_probe_rack.png) | `probe_rack` | prop, 1.1 high, 1.7 wide |
 | ![](thumbs/prop_probe_table.png) | `probe_table` | prop, 2.06 high, 1.98 wide |
 | ![](thumbs/prop_propane_tank.png) | `propane_tank` | prop, 1.21 high, 1.79 wide |
 | ![](thumbs/prop_propane_tank_broken.png) | `propane_tank_broken` | prop, 1.27 high, 1.78 wide |
+| ![](thumbs/prop_pump_full_service.png) | `pump_full_service` | prop, 4.61 high, 7.86 wide |
 | ![](thumbs/prop_pump_service_lift.png) | `pump_service_lift` | prop, 2.88 high, 2.98 wide |
 | ![](thumbs/prop_pylon.png) | `pylon` | prop, 1.55 high, 0.44 wide |
+| ![](thumbs/prop_quarry_headframe.png) | `quarry_headframe` | prop, 6.17 high, 5.31 wide |
 | ![](thumbs/prop_quarry_ore_gate.png) | `quarry_ore_gate` | prop, 4.41 high, 4.49 wide |
 | ![](thumbs/prop_quest_bell_off.png) | `quest_bell_off` | prop, 1.49 high, 1.02 wide |
 | ![](thumbs/prop_quest_bell_on.png) | `quest_bell_on` | prop, 1.49 high, 1.02 wide |
@@ -613,10 +624,12 @@ Each kit piece also takes at, w, d, face, turn, mirror, style, variant and distr
 | ![](thumbs/prop_range_scoreboard.png) | `range_scoreboard` | prop, 2.4 high, 1.9 wide |
 | ![](thumbs/prop_range_target.png) | `range_target` | prop, 1.34 high, 1.04 wide |
 | ![](thumbs/prop_revenue_tent.png) | `revenue_tent` | prop, 1.82 high, 2.68 wide |
+| ![](thumbs/prop_ridge_copper_still.png) | `ridge_copper_still` | prop, 5.54 high, 3.94 wide |
 | ![](thumbs/prop_road_flare.png) | `road_flare` | prop, 0.44 high, 0.54 wide |
 | ![](thumbs/prop_rock_chute.png) | `rock_chute` | prop, 2.91 high, 3.06 wide |
 | ![](thumbs/prop_rocker.png) | `rocker` | prop, 1.19 high, 1.02 wide |
 | ![](thumbs/prop_safe_open.png) | `safe_open` | prop, 0.93 high, 1.12 wide |
+| ![](thumbs/prop_salvage_car_claw.png) | `salvage_car_claw` | prop, 5.62 high, 6.59 wide |
 | ![](thumbs/prop_saucer_wreck.png) | `saucer_wreck` | prop, 1.79 high, 4.25 wide |
 | ![](thumbs/prop_saw_blade.png) | `saw_blade` | prop, 2.34 high, 1.98 wide |
 | ![](thumbs/prop_sawdust_pile.png) | `sawdust_pile` | prop, 0.95 high, 2.0 wide |
@@ -627,6 +640,7 @@ Each kit piece also takes at, w, d, face, turn, mirror, style, variant and distr
 | ![](thumbs/prop_searchlight.png) | `searchlight` | prop, 1.33 high, 0.95 wide |
 | ![](thumbs/prop_semi_tractor.png) | `semi_tractor` | prop, 3.05 high, 3.29 wide |
 | ![](thumbs/prop_shine_tank.png) | `shine_tank` | prop, 1.81 high, 1.93 wide |
+| ![](thumbs/prop_ship_coolant_ribs.png) | `ship_coolant_ribs` | prop, 4.61 high, 6.83 wide |
 | ![](thumbs/prop_ship_coupler_ring.png) | `ship_coupler_ring` | prop, 3.13 high, 3.59 wide |
 | ![](thumbs/prop_ship_engine.png) | `ship_engine` | prop, 2.7 high, 1.95 wide |
 | ![](thumbs/prop_ship_sorter_pod.png) | `ship_sorter_pod` | prop, 2.25 high, 2.11 wide |
@@ -635,6 +649,7 @@ Each kit piece also takes at, w, d, face, turn, mirror, style, variant and distr
 | ![](thumbs/prop_sorting_table.png) | `sorting_table` | prop, 1.23 high, 2.75 wide |
 | ![](thumbs/prop_specimen_jar.png) | `specimen_jar` | prop, 1.35 high, 0.54 wide |
 | ![](thumbs/prop_specimen_jar_broken.png) | `specimen_jar_broken` | prop, 1.16 high, 0.99 wide |
+| ![](thumbs/prop_speedway_big_board.png) | `speedway_big_board` | prop, 5.56 high, 6.26 wide |
 | ![](thumbs/prop_speedway_split_clock.png) | `speedway_split_clock` | prop, 3.53 high, 3.85 wide |
 | ![](thumbs/prop_speedway_tech_board.png) | `speedway_tech_board` | prop, 3.13 high, 1.48 wide |
 | ![](thumbs/prop_still.png) | `still` | prop, 1.3 high, 1.49 wide |

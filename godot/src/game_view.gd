@@ -708,6 +708,7 @@ func _draw(c: Canvas, crosshair: int, grade: bool) -> void:
 	if not gore_fx.walls.is_empty():
 		marks_list = marks_list + gore_fx.walls
 	marks_list = marks_list + Features.wall_marks(me)
+	_secret_clues(marks_list, marks, Vector2(p.x, p.y))
 	var listed: Array = sprites()
 	# A chapter opener's camera coming down into the player's eyes leaves him out.
 	var hidden: bool = eye_override.get("hide_player", false)
@@ -1076,6 +1077,47 @@ func _hurt_arc(c: Canvas, turn: float, end: float) -> void:
 		var thick := 3 if absi(k) < 10 else 2
 		c.fill_rect(
 			clampi(x - 1, 0, WIDTH - thick), clampi(y - 1, 0, VIEW - thick), thick, thick, colour
+		)
+
+
+## Worn hardware and floor scuffs near undiscovered secrets.
+func _secret_clues(walls: Array, floors: Array, from: Vector2) -> void:
+	for door: LevelData.Door in world.doors:
+		if not door.secret or door.discovered or door.opened or door.progress > .02:
+			continue
+		if door.center().distance_squared_to(from) > 81.0:
+			continue
+		var leaf := door.segment()
+		if leaf.size() < 4:
+			continue
+		var a := Vector2(leaf[0], leaf[1])
+		var edge := Vector2(leaf[2], leaf[3]) - a
+		if edge.length_squared() < .20:
+			continue
+		var along := edge.normalized()
+		var normal := Vector2(-along.y, along.x)
+		var mid := a + edge * .52
+		for side: float in [-1.0, 1.0]:
+			var face := mid + normal * .008 * side
+			var clue := View.WallMark.new()
+			clue.x = face.x
+			clue.y = face.y
+			clue.z = door.base() + .85
+			clue.ux = along.x * side
+			clue.uy = along.y * side
+			clue.radius = .24
+			clue.image = "mark_secret_latch"
+			walls.append(clue)
+	for station: LevelData.Station in world.stations:
+		if not station.reveals_secret or stations_done.has(station.id):
+			continue
+		if Vector2(station.x, station.y).distance_squared_to(from) > 36.0:
+			continue
+		var z := station.z
+		if is_nan(z):
+			z = world.elevation(station.x, station.y)
+		floors.append(
+			View.GroundMark.new(station.x, station.y, z + .006, .3, .36, .28, "mark_secret_wear")
 		)
 
 

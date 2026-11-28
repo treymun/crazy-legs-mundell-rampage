@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/view3d/prop_view.gd" id="1_o3wlv"]
+[ext_resource type="PackedScene" path="res://assets3d/props/county_relay_array.glb" id="2_mvcaj"]
+
+[node name="CountyRelayArray" type="Node3D" unique_id=1534515691]
+script = ExtResource("1_o3wlv")
+prop = "county_relay_array"
+
+[node name="Model" type="Node3D" parent="." unique_id=1682707505 instance=ExtResource("2_mvcaj")]

@@ -266,7 +266,7 @@ func hull() -> Paint.Sheet:
 		for x in 128:
 			var d := blot[y * 128 + x]
 			var plate := (x / 64 + y / 43) % 2
-			var c := Color8(102, 104, 92) if plate == 0 else Color8(110, 108, 94)
+			var c := Color8(71, 100, 121) if plate == 0 else Color8(100, 127, 137)
 			var f := .82 + d * .3 - (.12 if y > 112 else 0.0)
 			s.put(x, y, _shade(c, f))
 	_grain(s, .05)
@@ -285,6 +285,16 @@ func hull() -> Paint.Sheet:
 	for y in [38, 81, 124]:
 		for x in range(6, 128, 9):
 			_rivet(s, x, y)
+	# Flush service conduits run along the lower plate and break up its face.
+	Paint.rect(s, 0, 84, 127, 87, Color8(28, 40, 53))
+	Paint.rect(s, 0, 84, 127, 84, Color8(155, 171, 161))
+	for px in range(5, 128, 19):
+		Paint.rect(s, px, 85, px + 8, 86, Color8(87, 180, 179))
+	for px in [6, 67]:
+		Paint.rect(s, px, 17, px + 19, 29, Color8(36, 53, 65))
+		Paint.rect(s, px, 17, px + 19, 17, Color8(136, 163, 171))
+		for dy in [20, 23, 26]:
+			Paint.rect(s, px + 2, dy, px + 17, dy, Color8(66, 92, 105))
 	# The patches: a corrugated sheet, a flat one, and the plate.
 	var corr := tin(34, 26, Color(.62, .58, .5))
 	s.paste(corr, 12, 54)
@@ -458,11 +468,15 @@ func deck() -> Paint.Sheet:
 		for x in 128:
 			var tread := 1.08 if ((x + y) % 8 < 2 and (x / 4 + y / 4) % 2 == 0) else 1.0
 			var f := (.8 + blot[y * 128 + x] * .3) * tread
-			s.put(x, y, _shade(Color8(88, 86, 78), f))
+			var color := Color8(74, 100, 108) if (x / 64 + y / 64) % 2 else Color8(80, 87, 96)
+			s.put(x, y, _shade(color, f))
 	_grain(s, .05)
 	for v in [0, 64]:
 		_tone(s, v, 0, v + 1, 127, .5)
 		_tone(s, 0, v, 127, v + 1, .5)
+	for x in [3, 65]:
+		for k in range(7, 125, 13):
+			Paint.rect(s, x, k, x + 1, k + 5, Color8(154, 125, 62))
 	for p in [Vector2i(4, 4), Vector2i(60, 4), Vector2i(4, 60), Vector2i(60, 60)]:
 		for q in [Vector2i(0, 0), Vector2i(64, 0), Vector2i(0, 64), Vector2i(64, 64)]:
 			_rivet(s, p.x + q.x, p.y + q.y)

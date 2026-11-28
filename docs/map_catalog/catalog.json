@@ -5435,6 +5435,23 @@
    "thumb": "thumbs/prop_bathtub.png"
   },
   {
+   "id": "bayou_paddleworks",
+   "kind": "prop",
+   "width": 5.9,
+   "height": 4.09,
+   "collision": "none unless the plan gives it a base (prop objects stand free; add a fixture to block)",
+   "example": {
+    "id": "my_bayou_paddleworks",
+    "type": "prop",
+    "name": "bayou_paddleworks",
+    "at": [
+     10.5,
+     8.5
+    ]
+   },
+   "thumb": "thumbs/prop_bayou_paddleworks.png"
+  },
+  {
    "id": "beam_emitter",
    "kind": "prop",
    "width": 1.8,
@@ -5741,6 +5758,23 @@
    "thumb": "thumbs/prop_chicken_coop.png"
   },
   {
+   "id": "co_op_feed_bins",
+   "kind": "prop",
+   "width": 6.27,
+   "height": 6.53,
+   "collision": "none unless the plan gives it a base (prop objects stand free; add a fixture to block)",
+   "example": {
+    "id": "my_co_op_feed_bins",
+    "type": "prop",
+    "name": "co_op_feed_bins",
+    "at": [
+     10.5,
+     8.5
+    ]
+   },
+   "thumb": "thumbs/prop_co_op_feed_bins.png"
+  },
+  {
    "id": "cooler",
    "kind": "prop",
    "width": 0.85,
@@ -5824,6 +5858,23 @@
     ]
    },
    "thumb": "thumbs/prop_cotton_candy.png"
+  },
+  {
+   "id": "county_relay_array",
+   "kind": "prop",
+   "width": 4.93,
+   "height": 5.21,
+   "collision": "none unless the plan gives it a base (prop objects stand free; add a fixture to block)",
+   "example": {
+    "id": "my_county_relay_array",
+    "type": "prop",
+    "name": "county_relay_array",
+    "at": [
+     10.5,
+     8.5
+    ]
+   },
+   "thumb": "thumbs/prop_county_relay_array.png"
   },
   {
    "id": "county_tow_jib",
@@ -6215,6 +6266,23 @@
     ]
    },
    "thumb": "thumbs/prop_escape_outhouse.png"
+  },
+  {
+   "id": "fair_gator_arch",
+   "kind": "prop",
+   "width": 6.19,
+   "height": 5.14,
+   "collision": "none unless the plan gives it a base (prop objects stand free; add a fixture to block)",
+   "example": {
+    "id": "my_fair_gator_arch",
+    "type": "prop",
+    "name": "fair_gator_arch",
+    "at": [
+     10.5,
+     8.5
+    ]
+   },
+   "thumb": "thumbs/prop_fair_gator_arch.png"
   },
   {
    "id": "fair_midway_marquee",
@@ -6642,6 +6710,23 @@
    "thumb": "thumbs/prop_heron.png"
   },
   {
+   "id": "hickston_waterworks",
+   "kind": "prop",
+   "width": 5.1,
+   "height": 7.67,
+   "collision": "none unless the plan gives it a base (prop objects stand free; add a fixture to block)",
+   "example": {
+    "id": "my_hickston_waterworks",
+    "type": "prop",
+    "name": "hickston_waterworks",
+    "at": [
+     10.5,
+     8.5
+    ]
+   },
+   "thumb": "thumbs/prop_hickston_waterworks.png"
+  },
+  {
    "id": "high_striker",
    "kind": "prop",
    "width": 0.8,
@@ -6844,6 +6929,23 @@
     ]
    },
    "thumb": "thumbs/prop_junk_bench.png"
+  },
+  {
+   "id": "landing_boat_works",
+   "kind": "prop",
+   "width": 6.98,
+   "height": 4.25,
+   "collision": "none unless the plan gives it a base (prop objects stand free; add a fixture to block)",
+   "example": {
+    "id": "my_landing_boat_works",
+    "type": "prop",
+    "name": "landing_boat_works",
+    "at": [
+     10.5,
+     8.5
+    ]
+   },
+   "thumb": "thumbs/prop_landing_boat_works.png"
   },
   {
    "id": "landing_fish_scale",
@@ -7067,6 +7169,23 @@
    "thumb": "thumbs/prop_mash_barrel_broken.png"
   },
   {
+   "id": "mill_drying_kiln",
+   "kind": "prop",
+   "width": 7.61,
+   "height": 5.95,
+   "collision": "none unless the plan gives it a base (prop objects stand free; add a fixture to block)",
+   "example": {
+    "id": "my_mill_drying_kiln",
+    "type": "prop",
+    "name": "mill_drying_kiln",
+    "at": [
+     10.5,
+     8.5
+    ]
+   },
+   "thumb": "thumbs/prop_mill_drying_kiln.png"
+  },
+  {
    "id": "mill_saw_gantry",
    "kind": "prop",
    "width": 3.51,
@@ -7288,6 +7407,23 @@
    "thumb": "thumbs/prop_picnic_table.png"
   },
   {
+   "id": "pine_trailer_flats",
+   "kind": "prop",
+   "width": 6.87,
+   "height": 2.13,
+   "collision": "none unless the plan gives it a base (prop objects stand free; add a fixture to block)",
+   "example": {
+    "id": "my_pine_trailer_flats",
+    "type": "prop",
+    "name": "pine_trailer_flats",
+    "at": [
+     10.5,
+     8.5
+    ]
+   },
+   "thumb": "thumbs/prop_pine_trailer_flats.png"
+  },
+  {
    "id": "pirogue",
    "kind": "prop",
    "width": 2.21,
@@ -7371,6 +7507,23 @@
     ]
    },
    "thumb": "thumbs/prop_powder_shelf.png"
+  },
+  {
+   "id": "practice_bullseye",
+   "kind": "prop",
+   "width": 6.15,
+   "height": 5.1,
+   "collision": "none unless the plan gives it a base (prop objects stand free; add a fixture to block)",
+   "example": {
+    "id": "my_practice_bullseye",
+    "type": "prop",
+    "name": "practice_bullseye",
+    "at": [
+     10.5,
+     8.5
+    ]
+   },
+   "thumb": "thumbs/prop_practice_bullseye.png"
   },
   {
    "id": "prize_bear",
@@ -7475,6 +7628,23 @@
    "thumb": "thumbs/prop_propane_tank_broken.png"
   },
   {
+   "id": "pump_full_service",
+   "kind": "prop",
+   "width": 7.86,
+   "height": 4.61,
+   "collision": "none unless the plan gives it a base (prop objects stand free; add a fixture to block)",
+   "example": {
+    "id": "my_pump_full_service",
+    "type": "prop",
+    "name": "pump_full_service",
+    "at": [
+     10.5,
+     8.5
+    ]
+   },
+   "thumb": "thumbs/prop_pump_full_service.png"
+  },
+  {
    "id": "pump_service_lift",
    "kind": "prop",
    "width": 2.98,
@@ -7507,6 +7677,23 @@
     ]
    },
    "thumb": "thumbs/prop_pylon.png"
+  },
+  {
+   "id": "quarry_headframe",
+   "kind": "prop",
+   "width": 5.31,
+   "height": 6.17,
+   "collision": "none unless the plan gives it a base (prop objects stand free; add a fixture to block)",
+   "example": {
+    "id": "my_quarry_headframe",
+    "type": "prop",
+    "name": "quarry_headframe",
+    "at": [
+     10.5,
+     8.5
+    ]
+   },
+   "thumb": "thumbs/prop_quarry_headframe.png"
   },
   {
    "id": "quarry_ore_gate",
@@ -9430,6 +9617,23 @@
    "thumb": "thumbs/prop_revenue_tent.png"
   },
   {
+   "id": "ridge_copper_still",
+   "kind": "prop",
+   "width": 3.94,
+   "height": 5.54,
+   "collision": "none unless the plan gives it a base (prop objects stand free; add a fixture to block)",
+   "example": {
+    "id": "my_ridge_copper_still",
+    "type": "prop",
+    "name": "ridge_copper_still",
+    "at": [
+     10.5,
+     8.5
+    ]
+   },
+   "thumb": "thumbs/prop_ridge_copper_still.png"
+  },
+  {
    "id": "road_flare",
    "kind": "prop",
    "width": 0.54,
@@ -9496,6 +9700,23 @@
     ]
    },
    "thumb": "thumbs/prop_safe_open.png"
+  },
+  {
+   "id": "salvage_car_claw",
+   "kind": "prop",
+   "width": 6.59,
+   "height": 5.62,
+   "collision": "none unless the plan gives it a base (prop objects stand free; add a fixture to block)",
+   "example": {
+    "id": "my_salvage_car_claw",
+    "type": "prop",
+    "name": "salvage_car_claw",
+    "at": [
+     10.5,
+     8.5
+    ]
+   },
+   "thumb": "thumbs/prop_salvage_car_claw.png"
   },
   {
    "id": "saucer_wreck",
@@ -9668,6 +9889,23 @@
    "thumb": "thumbs/prop_shine_tank.png"
   },
   {
+   "id": "ship_coolant_ribs",
+   "kind": "prop",
+   "width": 6.83,
+   "height": 4.61,
+   "collision": "none unless the plan gives it a base (prop objects stand free; add a fixture to block)",
+   "example": {
+    "id": "my_ship_coolant_ribs",
+    "type": "prop",
+    "name": "ship_coolant_ribs",
+    "at": [
+     10.5,
+     8.5
+    ]
+   },
+   "thumb": "thumbs/prop_ship_coolant_ribs.png"
+  },
+  {
    "id": "ship_coupler_ring",
    "kind": "prop",
    "width": 3.59,
@@ -9802,6 +10040,23 @@
     ]
    },
    "thumb": "thumbs/prop_specimen_jar_broken.png"
+  },
+  {
+   "id": "speedway_big_board",
+   "kind": "prop",
+   "width": 6.26,
+   "height": 5.56,
+   "collision": "none unless the plan gives it a base (prop objects stand free; add a fixture to block)",
+   "example": {
+    "id": "my_speedway_big_board",
+    "type": "prop",
+    "name": "speedway_big_board",
+    "at": [
+     10.5,
+     8.5
+    ]
+   },
+   "thumb": "thumbs/prop_speedway_big_board.png"
   },
   {
    "id": "speedway_split_clock",

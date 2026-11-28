@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/view3d/prop_view.gd" id="1_jowas"]
+[ext_resource type="PackedScene" path="res://assets3d/props/bayou_paddleworks.glb" id="2_bb1r0"]
+
+[node name="BayouPaddleworks" type="Node3D" unique_id=500814441]
+script = ExtResource("1_jowas")
+prop = "bayou_paddleworks"
+
+[node name="Model" type="Node3D" parent="." unique_id=644495488 instance=ExtResource("2_bb1r0")]

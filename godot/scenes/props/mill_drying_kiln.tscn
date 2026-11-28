@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/view3d/prop_view.gd" id="1_ymeo5"]
+[ext_resource type="PackedScene" path="res://assets3d/props/mill_drying_kiln.glb" id="2_27ds1"]
+
+[node name="MillDryingKiln" type="Node3D" unique_id=1058204490]
+script = ExtResource("1_ymeo5")
+prop = "mill_drying_kiln"
+
+[node name="Model" type="Node3D" parent="." unique_id=1611403107 instance=ExtResource("2_27ds1")]

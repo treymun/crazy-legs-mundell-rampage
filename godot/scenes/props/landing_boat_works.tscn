@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/view3d/prop_view.gd" id="1_slmkm"]
+[ext_resource type="PackedScene" path="res://assets3d/props/landing_boat_works.glb" id="2_jwvuj"]
+
+[node name="LandingBoatWorks" type="Node3D" unique_id=1913035678]
+script = ExtResource("1_slmkm")
+prop = "landing_boat_works"
+
+[node name="Model" type="Node3D" parent="." unique_id=1730042357 instance=ExtResource("2_jwvuj")]

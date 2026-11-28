@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/view3d/prop_view.gd" id="1_m5dh7"]
+[ext_resource type="PackedScene" path="res://assets3d/props/fair_gator_arch.glb" id="2_0ywna"]
+
+[node name="FairGatorArch" type="Node3D" unique_id=908412391]
+script = ExtResource("1_m5dh7")
+prop = "fair_gator_arch"
+
+[node name="Model" type="Node3D" parent="." unique_id=1869540950 instance=ExtResource("2_0ywna")]

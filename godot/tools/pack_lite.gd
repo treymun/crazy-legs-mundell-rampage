@@ -13,8 +13,9 @@
 ##           they never show more than a few hundred texels across); each
 ##           picture kept as lossless WebP ("webp" in its entry) when that is
 ##           smaller than its deflated pixels (a fifth smaller, the same
-##           pixels, and as quick to open: Assets.art()). The tactical
-##           character atlases use high-quality WebP to fit the first download.
+##           pixels, and as quick to open: Assets.art()). Tactical characters
+##           and larger scenery atlases use high-quality WebP to fit the first
+##           download while keeping their texture resolution.
 ##   sfx     the sound bank in the same files (sfx.bin, sfx_<chapter>.bin)
 ##           and its index; every spoken line (the audio manifest's "voice"
 ##           family) re-encoded by ffmpeg as mono Ogg Vorbis at VOICE_QUALITY,
@@ -35,6 +36,8 @@ const AssetsLib := preload("res://src/assets.gd")
 const LITE_TEXTURE := 512
 ## Keep the tactical atlases at 512px within the browser's first download.
 const TACTICAL_WEBP_QUALITY := .93
+const SCENERY_WEBP_MIN_SIZE := 256
+const SCENERY_WEBP_QUALITY := .94
 ## libvorbis -q:a: 3 is about 100 kbps for this stereo music (the desktop's
 ## tracks average 145): two thirds of the bytes.
 const MUSIC_QUALITY := 3
@@ -147,6 +150,8 @@ func _art(halve: bool) -> void:
 			packed = image.get_data().compress(FileAccess.COMPRESSION_DEFLATE)
 			halved += 1
 		var quality := TACTICAL_WEBP_QUALITY if halve and name.begins_with("actor3d_mp_") else 1.0
+		if halve and name.begins_with("mesh_") and maxi(w, h) >= SCENERY_WEBP_MIN_SIZE:
+			quality = SCENERY_WEBP_QUALITY
 		var webp := _webp(packed, w, h, quality)
 		var blob: PackedByteArray = blobs[file_name]
 		var entry := {"offset": blob.size(), "size": packed.size(), "w": w, "h": h}

@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/view3d/prop_view.gd" id="1_e6apo"]
+[ext_resource type="PackedScene" path="res://assets3d/props/pump_full_service.glb" id="2_50xmo"]
+
+[node name="PumpFullService" type="Node3D" unique_id=2036882179]
+script = ExtResource("1_e6apo")
+prop = "pump_full_service"
+
+[node name="Model" type="Node3D" parent="." unique_id=1464792226 instance=ExtResource("2_50xmo")]

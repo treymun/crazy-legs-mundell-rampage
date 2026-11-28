@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/view3d/prop_view.gd" id="1_t4cxf"]
+[ext_resource type="PackedScene" path="res://assets3d/props/ridge_copper_still.glb" id="2_a2q3e"]
+
+[node name="RidgeCopperStill" type="Node3D" unique_id=456789]
+script = ExtResource("1_t4cxf")
+prop = "ridge_copper_still"
+
+[node name="Model" type="Node3D" parent="." unique_id=2003196865 instance=ExtResource("2_a2q3e")]

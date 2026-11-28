@@ -306,7 +306,7 @@ static func use_prompt(g: Game) -> String:
 	if door.secret and not door.discovered:
 		if g.world.crouch_doors.has(Vector2i(door.x, door.y)):
 			return "CROUCH / USE THE LOW HATCH"
-		return ""
+		return "E  CHECK THE LOOSE PANEL"
 	return "E  CLOSE DOOR" if door.opened else "E  OPEN DOOR"
 
 

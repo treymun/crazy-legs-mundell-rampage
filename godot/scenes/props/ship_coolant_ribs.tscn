@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/view3d/prop_view.gd" id="1_rq038"]
+[ext_resource type="PackedScene" path="res://assets3d/props/ship_coolant_ribs.glb" id="2_gwl66"]
+
+[node name="ShipCoolantRibs" type="Node3D" unique_id=324732442]
+script = ExtResource("1_rq038")
+prop = "ship_coolant_ribs"
+
+[node name="Model" type="Node3D" parent="." unique_id=482949437 instance=ExtResource("2_gwl66")]

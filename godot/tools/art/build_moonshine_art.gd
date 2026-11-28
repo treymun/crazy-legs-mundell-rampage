@@ -234,7 +234,7 @@ func ridge_pines() -> Paint.Sheet:
 	for y in n:
 		for x in n:
 			var d := cloud[y * n + x]
-			var c := Color(.05, .07, .07).lerp(Color(.09, .12, .1), d)
+			var c := Color(.041, .075, .102).lerp(Color(.115, .17, .151), d)
 			s.put(x, y, c)
 	# Trunks, back ones dim, front ones a touch lit on their left.
 	for layer in 2:
@@ -254,7 +254,7 @@ func ridge_pines() -> Paint.Sheet:
 		var cy := rng.randi_range(-6, n - 26)
 		var span := rng.randi_range(10, 22)
 		var deep := rng.randi_range(5, 9)
-		var green := Color(.06, .14, .1).lerp(Color(.1, .2, .14), rng.randf())
+		var green := Color(.055, .121, .126).lerp(Color(.17, .254, .184), rng.randf())
 		for dy in deep:
 			var half := int(span * (.35 + .65 * float(dy) / deep))
 			for dx in range(-half, half + 1):
@@ -266,7 +266,7 @@ func ridge_pines() -> Paint.Sheet:
 					continue
 				var c := green
 				if dy == 0 or (dy == 1 and dx < 0):
-					c = Color(.3, .38, .36)
+					c = Color(.26, .36, .39)
 				s.put(xx, yy, c)
 	# Leaf litter and fern along the foot.
 	for y in range(n - 14, n):
