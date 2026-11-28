@@ -33,7 +33,7 @@ const HEADERS := {
 		"key_prev_weapon": "GUNS AND GROCERIES",
 		"key_map": "LOOKING AROUND",
 	},
-	"TOUCH": {"auto_fire": "PHONE AND TABLET"},
+	"TOUCH": {"touch_speed": "PHONE AND TABLET"},
 }
 
 
@@ -679,6 +679,16 @@ static func build() -> Array:
 		[
 			"TOUCH",
 			[
+				SessionStore.Setting.new(
+					"SWIPE AIM SPEED",
+					"touch_speed",
+					100,
+					40,
+					220,
+					10,
+					[],
+					"HOW FAST YOUR THUMB TURNS AND TIPS THE VIEW"
+				),
 				(
 					SessionStore
 					. toggle(

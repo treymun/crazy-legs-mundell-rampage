@@ -253,10 +253,22 @@ Two rules hold for both, and every new control must keep them:
   took no finger at all in such a browser.
 - **The browser's echo.** Godot's web build reads the page's `pointermove`
   as the mouse, and a moving finger is a pointer, so every drag also comes
-  as an `InputEventMouseMotion` with no button held. `_finger_echo` drops a
-  mouse motion while a finger is down (`fingers_down`); before pass 14 the
+  as an `InputEventMouseMotion` with no button held. `_finger_echo` drops
+  mouse events while a finger is down (`fingers_down`); before pass 14 the
   echo ended a bar's drag at its first touch and lit rows under a scrolling
   finger.
+
+In play, the left stick starts where the thumb lands within its ring and
+gives finer movement near the center. One finger owns movement and another
+owns aim until their lift. A drag beginning on FIRE aims while shooting
+when nobody else is aiming. A canceled contact, lost focus or a change in
+the play area's size clears the affected controls. Touch play releases
+browser pointer lock. A desktop mouse click can take it back.
+
+`SETTINGS → TOUCH → SWIPE AIM SPEED` scales swipe aim in both directions.
+A swipe over the same fraction of the short side turns the same amount
+at different resolutions. `TOUCH BUTTONS → MOVE THEM` still saves the
+player's placement relative to the safe area.
 
 What a finger is told: the hints and footers say TAP where the keys say
 ENTER or ESC (`input_device == "touch"`; `Menu.touch_words`,

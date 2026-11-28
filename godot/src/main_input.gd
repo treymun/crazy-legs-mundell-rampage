@@ -52,14 +52,17 @@ func _on_focus_lost() -> void:
 	# A smoke run or a picture tour plays on while the desktop is used.
 	if smoke or touring:
 		return
+	if touch != null:
+		touch.release()
+	fingers_down.clear()  # a finger lifted while away never says so
+	menu_finger = -1
+	touch_down = false
 	if Time.get_ticks_msec() < focus_grace:
 		return
 	focused = false
 	block_fire = true
 	left_ctrl = false
 	drag_mode = ""
-	fingers_down.clear()  # a finger lifted while away never says so
-	menu_finger = -1
 	apply_master()
 	if state == "play" and game != null:
 		game.player.vx = 0.0
@@ -524,15 +527,12 @@ static func _global_key(code: int) -> bool:
 func _finger_echo(event: InputEvent) -> bool:
 	if event is InputEventScreenTouch:
 		var finger := event as InputEventScreenTouch
-		if finger.pressed:
+		if finger.pressed and not finger.canceled:
 			fingers_down[finger.index] = true
 		else:
 			fingers_down.erase(finger.index)
 		return false
-	if event is InputEventMouseButton:
-		fingers_down.clear()  # a real mouse: no finger is left on the glass
-		return false
-	return event is InputEventMouseMotion and not fingers_down.is_empty()
+	return event is InputEventMouse and not fingers_down.is_empty()
 
 
 ## Whether a finger's event belongs to the finger driving the menus: the first
@@ -559,6 +559,12 @@ func _menu_finger(event: InputEvent) -> bool:
 func _input(event: InputEvent) -> void:
 	if _finger_echo(event):
 		return
+	if event is InputEventScreenTouch and event.is_pressed():
+		input_device = "touch"
+		if touch != null:
+			touch.active = true
+		if lock_wanted:
+			grab(false)
 	if ui != null and ui.handles(state) and _to_screen(event):
 		return
 	if opener.playing and (event is InputEventMouseButton or event is InputEventScreenTouch):
@@ -610,7 +616,6 @@ func _input(event: InputEvent) -> void:
 			key_echo = false
 	elif event is InputEventScreenTouch:
 		var finger := event as InputEventScreenTouch
-		input_device = "touch"
 		if touch.editing:
 			touch.touch(finger)
 		elif state == "play" and CountyScreens.covering(game):
@@ -618,10 +623,10 @@ func _input(event: InputEvent) -> void:
 			if finger.pressed and fingers_down.size() == 1:
 				CountyInput.tap(self, picture_point(finger.position))
 		elif state != "play":
-			touch.active = true
 			_touch_menu(finger)
 		else:
-			touch.touch(finger)
+			var tap_only := TallyCard.up(game) or (game != null and game.defeated())
+			touch.touch(finger, tap_only)
 	elif event is InputEventScreenDrag:
 		if state == "play" or touch.editing:
 			touch.drag(event as InputEventScreenDrag)
@@ -629,7 +634,11 @@ func _input(event: InputEvent) -> void:
 			_touch_drag(event as InputEventScreenDrag)
 	elif event is InputEventMouseMotion:
 		var moved := event as InputEventMouseMotion
-		if state == "play" and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+		if (
+			state == "play"
+			and input_device != "touch"
+			and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED
+		):
 			mouse_rel += moved.relative
 		elif state == "play" and TacticalScreens.open:
 			TacticalScreens.hover(picture_point(moved.position))
@@ -696,7 +705,24 @@ func _input(event: InputEvent) -> void:
 			elif state != "play":
 				_wheel(-1 if button.button_index == MOUSE_BUTTON_WHEEL_UP else 1, button.position)
 			return
+		var restore_mouse := (
+			touch.active
+			and not mobile
+			and state == "play"
+			and game != null
+			and not game.showing_tally
+			and not game.defeated()
+			and not TacticalScreens.open
+			and not BenchScreen.open
+			and not CountyScreens.covering(game)
+			and button.button_index == MOUSE_BUTTON_LEFT
+		)
 		input_device = "keys"
+		if restore_mouse:
+			touch.release()
+			touch.active = false
+			grab(true)
+			block_fire = true
 		if (
 			web
 			and state == "play"
@@ -769,6 +795,10 @@ func _wheel(step: int, position: Vector2) -> void:
 ## the finger driving the menus counts (_menu_finger).
 func _touch_menu(finger: InputEventScreenTouch) -> void:
 	if not _menu_finger(finger):
+		return
+	if finger.canceled:
+		touch_down = false
+		drag_mode = ""
 		return
 	if state != "setup":
 		if finger.pressed:
@@ -1246,7 +1276,9 @@ func _controls(dt: float, pad: Dictionary, fingers: Dictionary) -> Game.Controls
 	controls.strafe = clampf(strafe + pad_strafe + finger_strafe, -1.0, 1.0)
 	var pad_turn: float = pad["turn"]
 	var finger_turn: float = fingers["turn"]
-	controls.turn = mouse_rel.x * .0034 * sensitivity + turn + pad_turn + finger_turn
+	var touch_speed: float = options.get("touch_speed", 100)
+	touch_speed /= 100.0
+	controls.turn = mouse_rel.x * .0034 * sensitivity + turn + pad_turn + finger_turn * touch_speed
 	# A scope up (scope.gd) slows the turn by its zoom, so aim keeps its feel.
 	controls.turn *= View.fov_focal / maxf(1.0, View.base_focal)
 	var invert := 1.0 if _option_on("invert") else -1.0
@@ -1255,7 +1287,10 @@ func _controls(dt: float, pad: Dictionary, fingers: Dictionary) -> Game.Controls
 	var pad_look: float = pad["look"]
 	var finger_look: float = fingers["look"]
 	controls.look = (
-		mouse_rel.y * .24 * vertical * invert + look + pad_look + finger_look * vertical * invert
+		mouse_rel.y * .24 * vertical * invert
+		+ look
+		+ pad_look
+		+ finger_look * touch_speed * vertical * invert
 	)
 	var pad_run: bool = pad["run"]
 	controls.running = sprint or pad_run

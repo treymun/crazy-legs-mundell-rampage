@@ -521,8 +521,8 @@ func _apply_view() -> void:
 	view.position = rect.position
 	view.size = rect.size
 	touch.layout(safe_rect())
-	var covered := CountyScreens.covering(game) or TallyCard.up(game)  # their own taps
-	touch.set_showing(state == "play" and not covered)
+	var covered := CountyScreens.covering(game) or TallyCard.up(game)
+	touch.set_showing(state == "play" and not covered and (game == null or not game.defeated()))
 
 
 func change_window_mode(mode: int) -> void:
@@ -545,8 +545,8 @@ func change_window_mode(mode: int) -> void:
 func grab(value: bool) -> void:
 	if smoke:
 		return
-	# A phone has no pointer to capture.
-	var capture := value and not mobile
+	# A touch player never needs pointer lock, including on a hybrid browser.
+	var capture := value and not mobile and input_device != "touch"
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED if capture else Input.MOUSE_MODE_VISIBLE
 	lock_wanted = capture
 	lock_seen = false

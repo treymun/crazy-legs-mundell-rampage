@@ -126,11 +126,12 @@ func _send(event: InputEvent) -> void:
 
 
 ## A finger down (or up) at the window's point `w`.
-func _finger(w: Vector2, pressed: bool, index := FINGER) -> void:
+func _finger(w: Vector2, pressed: bool, index := FINGER, canceled := false) -> void:
 	var touch := InputEventScreenTouch.new()
 	touch.index = index
 	touch.position = w
 	touch.pressed = pressed
+	touch.canceled = canceled
 	_last = w
 	await _send(touch)
 
@@ -373,6 +374,8 @@ func _play() -> void:
 		await _button(str(button[0]), button[1])
 	await _stick()
 	await _turn()
+	await _multi_touch()
+	await _swipe_scale()
 	main.state = "play"
 	touch.release()
 	main.game = null
@@ -543,18 +546,114 @@ func _turn() -> void:
 	touch.release()
 
 
-## A phone held upright (a browser): the top row's rings stay apart.
-func _upright() -> void:
-	print("\nA PHONE HELD UPRIGHT")
+func _multi_touch() -> void:
+	print("\nSIMULTANEOUS MOVEMENT, AIM AND FIRE")
 	var touch: TouchControls = main.touch
-	touch.layout(Rect2(0, 0, 390, 844), true)
-	var worst := INF
-	for a: Array in touch.buttons:
-		for b: Array in touch.buttons:
-			if str(a[0]) < str(b[0]):
-				var ca: Vector2 = a[1]
-				var cb: Vector2 = b[1]
-				var gap: float = ca.distance_to(cb) - float(a[2]) - float(b[2])
-				worst = minf(worst, gap)
-	_check(worst >= 0.0, "no two buttons overlap at 390x844 (closest gap %.1f px)" % worst)
+	touch.layout(Rect2(0, 0, 844, 390), true)
+	var move_at := touch.stick_center + Vector2(20, 12)
+	var aim_at := Vector2(470, 150)
+	var fire_at := _button_at("fire")
+	await _finger(move_at, true, 0)
+	var now: Dictionary = touch.state()
+	_check(now["forward"] == 0.0 and now["strafe"] == 0.0, "an off-center thumb starts neutral")
+	await _slide(move_at + Vector2(0, -40), 0)
+	await _finger(touch.stick_center, true, 29)
+	await _slide(touch.stick_center + Vector2(45, 0), 29)
+	await _finger(touch.stick_center + Vector2(45, 0), false, 29)
+	now = touch.state()
+	_check(now["forward"] > .5 and now["strafe"] == 0.0, "only the first thumb steers the stick")
+	_check(now["turn"] == 0.0 and main.mouse_rel == Vector2.ZERO, "moving cannot turn the player")
+	await _finger(aim_at, true, 63)
+	await _finger(fire_at, true, 144)
+	await _slide(fire_at + Vector2(-35, 18), 144)
+	now = touch.state()
+	_check(now["fire"] and now["turn"] == 0.0 and now["look"] == 0.0, "FIRE cannot steal aim")
+	await _slide(aim_at + Vector2(35, 15), 63)
+	now = touch.state()
+	_check(
+		now["fire"] and now["forward"] > .5 and now["turn"] > .1 and now["look"] > 1.0,
+		"one finger moves, another aims, and a third fires"
+	)
+	await _slide(aim_at + Vector2(65, 20), 63)
+	await _finger(aim_at, false, 63, true)
+	await _finger(fire_at, false, 144)
+	await _finger(move_at, false, 0, true)
+	now = touch.state()
+	_check(
+		now["forward"] == 0.0 and now["turn"] == 0.0 and not now["fire"],
+		"canceled touches clear movement and queued aim"
+	)
+	_check(touch.consume_tap() == null, "control touches do not tap through to the game")
+	await _finger(aim_at, true, 63)
+	await _slide(aim_at + Vector2(4, 0), 63)
+	await _finger(aim_at + Vector2(4, 0), false, 63)
+	_check(touch.consume_tap() == null, "a short aim swipe does not also tap the game")
+	touch.state()
+	await _finger(fire_at, true, 27)
+	await _slide(fire_at + Vector2(-20, -20), 27)
+	now = touch.state()
+	_check(now["fire"] and now["turn"] < 0.0 and now["look"] < 0.0, "drag FIRE to aim and shoot")
+	await _slide(fire_at + Vector2(-35, -25), 27)
+	touch.layout(Rect2(12, 0, 390, 820))
+	await _slide(fire_at + Vector2(-60, -40), 27)
+	now = touch.state()
+	_check(not now["fire"] and now["turn"] == 0.0, "rotation drops held buttons and old drags")
+	await _finger(fire_at, false, 27)
+	touch.layout(Rect2(0, 0, 844, 390))
+	await _finger(fire_at, true, 27)
+	await _slide(fire_at + Vector2(-20, 0), 27)
+	var pause_before: Variant = main.options["focus_pause"]
+	main.options["focus_pause"] = false
+	main.focus_grace = 0
+	main._on_focus_lost()
+	now = touch.state()
+	_check(
+		not now["fire"] and now["turn"] == 0.0 and main.fingers_down.is_empty(),
+		"losing focus releases the aiming and firing finger"
+	)
+	main._on_focus_gained()
+	main.options["focus_pause"] = pause_before
+	touch.layout(main.safe_rect(), true)
+
+
+func _swipe_scale() -> void:
+	var touch: TouchControls = main.touch
+	var base := Vector2.ZERO
+	for scale_factor: float in [1.0, 3.0]:
+		touch.layout(Rect2(0, 0, 844 * scale_factor, 390 * scale_factor), true)
+		var at := Vector2(470, 150) * scale_factor
+		await _finger(at, true, 217)
+		await _slide(at + Vector2(42.0, 24.0) * scale_factor, 217)
+		var now: Dictionary = touch.state()
+		var moved := Vector2(now["turn"], now["look"])
+		if scale_factor == 1.0:
+			base = moved
+		else:
+			_check(base.is_equal_approx(moved), "the same swipe aims the same at 1x and 3x")
+		await _finger(at, false, 217)
+	touch.layout(main.safe_rect(), true)
+
+
+## Compact and tall phones, with browser chrome or a display inset.
+func _upright() -> void:
+	print("\nTOUCH LAYOUT AT PHONE SIZES")
+	var touch: TouchControls = main.touch
+	for safe: Rect2 in [Rect2(0, 12, 360, 608), Rect2(24, 0, 792, 390), Rect2(0, 0, 800, 800)]:
+		touch.layout(safe, true)
+		var worst := INF
+		var in_bounds := true
+		for a: Array in touch.buttons:
+			var center: Vector2 = a[1]
+			var radius: float = a[2]
+			var pad := Vector2.ONE * radius
+			in_bounds = in_bounds and safe.encloses(Rect2(center - pad, pad * 2.0))
+			worst = minf(
+				worst, center.distance_to(touch.stick_center) - radius - touch.stick_radius * 1.30
+			)
+			for b: Array in touch.buttons:
+				if str(a[0]) < str(b[0]):
+					var other: Vector2 = b[1]
+					var other_radius: float = b[2]
+					worst = minf(worst, center.distance_to(other) - radius - other_radius)
+		_check(in_bounds and worst >= 0.0, "controls fit %s (gap %.1f px)" % [safe, worst])
 	touch.layout(main.safe_rect(), true)
