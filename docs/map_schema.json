@@ -550,6 +550,60 @@
             "additionalProperties": false
           },
           {
+            "title": "lamp",
+            "description": "A fixed 3D light at absolute z. RGB channels run from 0 to 1.",
+            "type": "object",
+            "required": [
+              "id",
+              "type",
+              "at",
+              "z"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]*$"
+              },
+              "type": {
+                "const": "lamp"
+              },
+              "at": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 2,
+                "maxItems": 3
+              },
+              "z": {
+                "type": "number"
+              },
+              "reach": {
+                "type": "number"
+              },
+              "amount": {
+                "type": "number"
+              },
+              "rgb": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "minItems": 3,
+                "maxItems": 3
+              },
+              "electric": {
+                "type": "boolean"
+              }
+            },
+            "patternProperties": {
+              "^_": {}
+            },
+            "additionalProperties": false
+          },
+          {
             "title": "door",
             "description": "A door in a wall cell (a grid door: 1 cell wide, 1.85 high).",
             "type": "object",
@@ -1584,7 +1638,7 @@
           },
           {
             "title": "sign",
-            "description": "A flat picture standing at `at` (a sign, a board).",
+            "description": "A board facing the player, or fixed with angle (0 faces south). Hung uses its own support.",
             "type": "object",
             "required": [
               "id",
@@ -1620,6 +1674,62 @@
               },
               "glow": {
                 "type": "boolean"
+              },
+              "angle": {
+                "type": "number"
+              },
+              "hung": {
+                "type": "boolean"
+              }
+            },
+            "patternProperties": {
+              "^_": {}
+            },
+            "additionalProperties": false
+          },
+          {
+            "title": "ground_mark",
+            "description": "An unobstructing floor decal. Angle turns east to south, reach and width are half extents.",
+            "type": "object",
+            "required": [
+              "id",
+              "type",
+              "image",
+              "at"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]*$"
+              },
+              "type": {
+                "const": "ground_mark"
+              },
+              "image": {
+                "type": "string"
+              },
+              "at": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 2,
+                "maxItems": 3
+              },
+              "angle": {
+                "type": "number"
+              },
+              "z": {
+                "type": "number"
+              },
+              "reach": {
+                "type": "number"
+              },
+              "width": {
+                "type": "number"
+              },
+              "draw_distance": {
+                "type": "number"
               }
             },
             "patternProperties": {

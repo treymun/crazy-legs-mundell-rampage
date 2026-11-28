@@ -294,6 +294,7 @@ move with it, and their ids become `<prefab id>_<id>`.
 | `deck`, `block`, `ramp`, `stairs` | no | floors walked on and under; solid floors; slopes (to 45 degrees walked, 76 not, `walk: false`); stairs |
 | `wall` | no | a free wall a to b with `openings` (doors, windows, v2 `pane`), raked tops (`z1b`), v2 `curve` |
 | `rail`, `cover`, `balcony`, `bridge`, `ceiling`, `fixture` | no | rails; low cover; railed decks; overhead surfaces; furniture |
+| `lamp`, `ground_mark` | no | a colored 3D light; a floor decal with no collision |
 | `prop`, `sign`, `enemy`, `pickup`, `station`, `exit`, `spawn_point`, `label`, `allow_overlap` | no | things, hands, loot, objectives, the exit, playtest places, automap names, intended overlaps |
 | `via` (v2) | no | a nav point by hand |
 
@@ -303,6 +304,17 @@ line (the nav graph walks middle to middle; v2 maps add a via in every
 doorway, so off-grid doorways work there). Doors (t4): a door's leaf stands
 on its cell's middle line; `span` 2 hinged is a pair, `span` 3 sliding a
 barn door; an upper door needs the wall it stands in on that floor.
+
+A `lamp` uses absolute `z`, `reach`, `amount` and `rgb` channels from 0 to 1.
+Set `electric: false` for a lantern that stays lit in a blackout. Use `light`
+for the baked grid brightness when dynamic lights are turned down.
+
+A `ground_mark` uses the floor at its center by default. Set `z` to a deck's
+height when placing a mark on it. Keep the decal on one flat surface. Its
+`reach` and `width` are half extents, `angle: 0` points east, and
+`draw_distance` sets how far away it enters the view. A `sign` normally faces
+the viewer. Give it an `angle` to set its plane (0 faces south) and
+`hung: true` when it already has a wall or beam to mount to.
 
 ## Making a multiplayer map that ships in the game
 

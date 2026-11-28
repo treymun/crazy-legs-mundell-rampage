@@ -109,6 +109,13 @@ const TYPES_V1 := {
 		"opt": {"reach": 4.0, "amount": .25},
 		"doc": "A pool of lamp light on the cells round `at`.",
 	},
+	"lamp":
+	{
+		"grid": false,
+		"req": ["at", "z"],
+		"opt": {"reach": 4.0, "amount": .65, "rgb": [1.0, .75, .48], "electric": true},
+		"doc": "A fixed 3D light at absolute z. RGB channels run from 0 to 1.",
+	},
 	"door":
 	{
 		"grid": true,
@@ -305,8 +312,17 @@ const TYPES_V1 := {
 	{
 		"grid": false,
 		"req": ["image", "at", "height"],
-		"opt": {"z": 0.0, "glow": false},
-		"doc": "A flat picture standing at `at` (a sign, a board).",
+		"opt": {"z": 0.0, "glow": false, "angle": 0.0, "hung": false},
+		"doc":
+		"A board facing the player, or fixed with angle (0 faces south). Hung uses its own support.",
+	},
+	"ground_mark":
+	{
+		"grid": false,
+		"req": ["image", "at"],
+		"opt": {"angle": 0.0, "z": 0.0, "reach": 0.85, "width": 0.45, "draw_distance": 14.0},
+		"doc":
+		"An unobstructing floor decal. Angle turns east to south, reach and width are half extents.",
 	},
 	"enemy":
 	{
@@ -670,6 +686,12 @@ static func _check_values(
 	districts: Dictionary
 ) -> void:
 	var spec: Dictionary = TYPES[type]
+	if type == "lamp":
+		var rgb: Variant = o.get("rgb", spec["opt"]["rgb"])
+		if not rgb is Array or rgb.size() != 3 or not rgb.all(_lamp_channel):
+			out.append(_issue("error", "rgb", where, "rgb must contain three numbers in 0..1", ""))
+		if float(o.get("reach", 4.0)) <= 0.0 or float(o.get("amount", .65)) <= 0.0:
+			out.append(_issue("error", "lamp", where, "reach and amount must be positive", ""))
 	if o.has("rect"):
 		var r = o["rect"]
 		if not (r is Array) or (r as Array).size() != 4:
@@ -842,6 +864,10 @@ static func _check_values(
 				"split it into two objects"
 			)
 		)
+
+
+static func _lamp_channel(value: Variant) -> bool:
+	return (value is float or value is int) and float(value) >= 0.0 and float(value) <= 1.0
 
 
 static func _mid(r: Array) -> Array:

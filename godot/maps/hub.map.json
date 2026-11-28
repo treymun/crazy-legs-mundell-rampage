@@ -17,6 +17,12 @@
     {"id": "county_info_label", "type": "label", "at": [48, 54], "text": "COUNTY INFORMATION"},
     {"id": "crash_approach_silt", "type": "paint", "rect": [48, 13, 52, 16], "floor": "derby_mud"},
     {"id": "crash_team_spool", "type": "prop", "name": "cable_spool", "at": [50.32, 16.35]},
-    {"id": "crash_team_lamps", "type": "light", "at": [49.55, 15.35], "reach": 4.4, "amount": 0.28}
+    {"id": "crash_team_lamps", "type": "light", "at": [49.55, 15.35], "reach": 4.4, "amount": 0.28},
+    {"id": "route_board", "type": "sign", "image": "route_board_hub", "at": [47.85, 56.53], "z": 2.04, "height": 0.52, "angle": 0, "hung": true},
+    {"id": "route_guide_1", "type": "ground_mark", "image": "route_mark_chalk", "at": [45.3, 58.65], "angle": -55, "reach": 1.02, "width": 0.52},
+    {"id": "route_guide_2", "type": "ground_mark", "image": "route_mark_chalk", "at": [47.03, 56.7], "angle": -90, "reach": 1.02, "width": 0.52},
+    {"id": "route_guide_3", "type": "ground_mark", "image": "route_mark_chalk", "at": [47.1, 53.72], "angle": -90, "reach": 1.02, "width": 0.52},
+    {"id": "route_lamp_1", "type": "lamp", "at": [47.35, 55.85], "z": 2.28, "reach": 5.3, "amount": 1.35, "rgb": [1, 0.81, 0.51]},
+    {"id": "route_lamp_2", "type": "lamp", "at": [49.5, 54.05], "z": 1.95, "reach": 4.7, "amount": 1.05, "rgb": [1, 0.81, 0.51]}
   ]
 }

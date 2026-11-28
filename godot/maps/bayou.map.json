@@ -11,12 +11,21 @@
     {"id": "bait_landing_shade_post_ne", "type": "fixture", "rect": [70.39, 83.39, 70.61, 83.61], "top": 2.43, "side": "bayou_stilts", "cap": "counter_top"},
     {"id": "bait_landing_shade_post_sw", "type": "fixture", "rect": [66.39, 86.39, 66.61, 86.61], "top": 2.43, "side": "bayou_stilts", "cap": "counter_top"},
     {"id": "bait_landing_shade_post_se", "type": "fixture", "rect": [70.39, 86.39, 70.61, 86.61], "top": 2.43, "side": "bayou_stilts", "cap": "counter_top"},
-    {"id": "bait_landing_barrel", "type": "prop", "name": "mash_barrel", "at": [66.5, 85.8]},
+    {"id": "bait_landing_barrel", "type": "prop", "name": "mash_barrel", "at": [66.5, 85.13]},
     {"id": "bait_landing_sign", "type": "sign", "image": "bayou_bait_sign", "at": [67.5, 87.18], "z": 1.8, "height": 0.48, "glow": true},
     {"id": "bait_landing_glow", "type": "light", "at": [67.8, 85.7], "reach": 4.6, "amount": 0.35},
     {"id": "west_boardwalk_bait_stack", "type": "fixture", "rect": [25.14, 47.14, 25.86, 47.86], "top": 0.86, "side": "bayou_shack", "cap": "bayou_planks"},
     {"id": "west_boardwalk_repair_stack", "type": "fixture", "rect": [11.14, 52.14, 11.86, 52.86], "top": 0.86, "side": "bayou_shack", "cap": "bayou_planks"},
     {"id": "king_walk_dock_lantern", "type": "light", "at": [111.5, 17.5], "reach": 4.0, "amount": 0.26},
-    {"id": "inlet_jug_crate", "type": "fixture", "rect": [28.14, 53.14, 28.86, 53.86], "top": 0.94, "side": "bayou_shack", "cap": "bayou_planks"}
+    {"id": "inlet_jug_crate", "type": "fixture", "rect": [28.14, 53.14, 28.86, 53.86], "top": 0.94, "side": "bayou_shack", "cap": "bayou_planks"},
+    {"id": "route_board", "type": "sign", "image": "route_board_bayou", "at": [68.28, 86.53], "z": 1.85, "height": 0.44, "angle": 0, "hung": true},
+    {"id": "route_guide_1", "type": "ground_mark", "image": "route_mark_tide", "at": [66.2, 88.3], "angle": -66, "reach": 1.02, "width": 0.52},
+    {"id": "route_guide_2", "type": "ground_mark", "image": "route_mark_tide", "at": [67.55, 84.5], "angle": -90, "reach": 1.02, "width": 0.52},
+    {"id": "route_guide_3", "type": "ground_mark", "image": "route_mark_tide", "at": [106.97, 19.83], "angle": -90, "reach": 1.02, "width": 0.52},
+    {"id": "route_guide_4", "type": "ground_mark", "image": "route_mark_tide", "at": [109.8, 16.67], "angle": 0, "reach": 1.02, "width": 0.52},
+    {"id": "route_lamp_1", "type": "lamp", "at": [68.3, 85.8], "z": 2.08, "reach": 5.4, "amount": 1.27, "rgb": [1, 0.69, 0.37]},
+    {"id": "route_lamp_2", "type": "lamp", "at": [109.2, 17.5], "z": 1.6, "reach": 4.35, "amount": 1.12, "rgb": [1, 0.69, 0.37]},
+    {"id": "route_boathouse_cover", "type": "fixture", "rect": [107.15, 19.14, 107.85, 19.86], "top": 1.08, "side": "bayou_shack", "cap": "bayou_planks"},
+    {"id": "route_bait_stock_screen", "type": "fixture", "rect": [66.17, 85.58, 66.83, 86.05], "top": 1.31, "side": "bayou_shack", "cap": "bayou_planks"}
   ]
 }

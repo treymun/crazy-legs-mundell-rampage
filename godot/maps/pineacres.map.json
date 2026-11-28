@@ -12,9 +12,16 @@
     {"id": "picnic_terrace_roof_post_sw", "type": "fixture", "rect": [16.39, 27.39, 16.61, 27.61], "top": 2.43, "side": "kit_clapboard", "cap": "counter_top"},
     {"id": "picnic_terrace_roof_post_se", "type": "fixture", "rect": [20.39, 27.39, 20.61, 27.61], "top": 2.43, "side": "kit_clapboard", "cap": "counter_top"},
     {"id": "picnic_terrace_counter", "type": "fixture", "rect": [16.88, 26.14, 18.12, 26.86], "top": 0.91, "side": "kit_clapboard", "cap": "counter_top"},
-    {"id": "picnic_terrace_screen", "type": "fixture", "rect": [21.11, 26.92, 21.89, 28.08], "top": 1.09, "side": "trailer", "cap": "wood"},
+    {"id": "picnic_terrace_screen", "type": "fixture", "rect": [21.11, 26.92, 21.89, 27.86], "top": 1.09, "side": "trailer", "cap": "wood"},
     {"id": "picnic_terrace_grill", "type": "prop", "name": "burn_barrel", "at": [15.52, 25.5]},
     {"id": "picnic_terrace_wall_light", "type": "light", "at": [18.3, 26.8], "reach": 3.75, "amount": 0.3},
-    {"id": "picnic_terrace_label", "type": "label", "at": [18, 26], "text": "PICNIC TERRACE"}
+    {"id": "picnic_terrace_label", "type": "label", "at": [18, 26], "text": "PICNIC TERRACE"},
+    {"id": "route_board", "type": "sign", "image": "route_board_pineacres", "at": [18.42, 27.53], "z": 1.74, "height": 0.44, "angle": 0, "hung": true},
+    {"id": "route_guide_1", "type": "ground_mark", "image": "route_mark_chalk", "at": [18.65, 29.2], "angle": -90, "reach": 1.02, "width": 0.52},
+    {"id": "route_guide_2", "type": "ground_mark", "image": "route_mark_chalk", "at": [19.58, 26.92], "angle": -90, "reach": 1.02, "width": 0.52},
+    {"id": "route_guide_3", "type": "ground_mark", "image": "route_mark_chalk", "at": [19.7, 24.2], "angle": 0, "reach": 1.02, "width": 0.52},
+    {"id": "route_guide_4", "type": "ground_mark", "image": "route_mark_chalk", "at": [22.9, 24.35], "angle": 0, "reach": 1.02, "width": 0.52},
+    {"id": "route_lamp_1", "type": "lamp", "at": [18.8, 27.38], "z": 2.04, "reach": 4.75, "amount": 1.05, "rgb": [1, 0.73, 0.46]},
+    {"id": "route_lamp_2", "type": "lamp", "at": [22.3, 25.1], "z": 1.62, "reach": 4.5, "amount": 0.9, "rgb": [1, 0.73, 0.46]}
   ]
 }

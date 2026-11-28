@@ -28,6 +28,13 @@
     {"id": "midway_lost_ticket_stock", "type": "fixture", "rect": [64.13, 52.17, 64.87, 52.83], "top": 0.94, "side": "fair_booth", "cap": "counter_top"},
     {"id": "midway_east_return_stock", "type": "fixture", "rect": [66.14, 45.16, 66.86, 45.84], "top": 0.93, "side": "detail_wall_raffle_stripes", "cap": "counter_top"},
     {"id": "pavilion_loading_screen", "type": "fixture", "rect": [64.12, 8.21, 64.88, 8.79], "top": 1.04, "side": "fair_booth", "cap": "counter_top"},
-    {"id": "pavilion_stage_box", "type": "fixture", "rect": [67.13, 11.1, 67.87, 11.9], "top": 0.9, "side": "fair_booth", "cap": "counter_top"}
+    {"id": "pavilion_stage_box", "type": "fixture", "rect": [67.13, 11.1, 67.87, 11.9], "top": 0.9, "side": "fair_booth", "cap": "counter_top"},
+    {"id": "route_board", "type": "sign", "image": "route_board_fair", "at": [66.55, 37.9], "z": 1.22, "height": 0.52, "angle": 0, "glow": true},
+    {"id": "route_guide_1", "type": "ground_mark", "image": "route_mark_fair", "at": [65.03, 47.28], "angle": -90, "reach": 1.02, "width": 0.52},
+    {"id": "route_guide_2", "type": "ground_mark", "image": "route_mark_fair", "at": [64.15, 43.8], "angle": -90, "reach": 1.02, "width": 0.52},
+    {"id": "route_guide_3", "type": "ground_mark", "image": "route_mark_fair", "at": [65.4, 33.1], "angle": -90, "reach": 1.02, "width": 0.52},
+    {"id": "route_guide_4", "type": "ground_mark", "image": "route_mark_fair", "at": [103.65, 32.65], "angle": -90, "reach": 1.02, "width": 0.52},
+    {"id": "route_lamp_1", "type": "lamp", "at": [64.6, 40.32], "z": 2.36, "reach": 5.4, "amount": 1.5, "rgb": [1, 0.5, 0.55]},
+    {"id": "route_lamp_2", "type": "lamp", "at": [66.4, 36.9], "z": 2.25, "reach": 4.8, "amount": 1.2, "rgb": [1, 0.5, 0.55]}
   ]
 }

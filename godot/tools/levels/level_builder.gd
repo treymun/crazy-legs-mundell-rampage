@@ -58,6 +58,7 @@ var stations: Array = []
 var notes: Array = []
 var interiors: Array = []
 var dress_marks: Array = []
+var lamps: Array = []
 var triggers: Array = []
 var exchanges: Array = []
 var hidden_rooms: Array = []
@@ -513,10 +514,22 @@ func react(kind: String, x: float, y: float, height: float, o := {}) -> void:
 
 
 ## A decal on the ground: oil, grain, tyre wear.
-func mark(image: String, x: float, y: float, angle: float, reach: float, width: float) -> void:
-	dress_marks.append(
-		[snappedf(x, .01), snappedf(y, .01), .003, snappedf(angle, .01), reach, width, image]
-	)
+func mark(
+	image: String,
+	x: float,
+	y: float,
+	angle: float,
+	reach: float,
+	width: float,
+	z := 0.0,
+	draw_distance := 0.0
+) -> void:
+	var row := [
+		snappedf(x, .01), snappedf(y, .01), z + .003, snappedf(angle, .01), reach, width, image
+	]
+	if draw_distance > 0.0:
+		row.append(clampf(draw_distance, 1.0, 26.0))
+	dress_marks.append(row)
 
 
 func label(text: String, x: int, y: int) -> void:
@@ -1234,6 +1247,8 @@ func finish(spawn: Array) -> Dictionary:
 		"boss_decoys": meta.get("boss_decoys", []),
 		"lap_cars": meta.get("lap_cars", {}),
 	}
+	if not lamps.is_empty():
+		out["lamps"] = lamps
 	if meta.has("vehicles"):
 		# What the player can drive (features/vehicles.gd): [kind, x, y, heading].
 		out["vehicles"] = meta["vehicles"]
@@ -1306,6 +1321,8 @@ func problems(spawn: Array) -> Array:
 	for m: Array in dress_marks:
 		if not art.has(String(m[6])):
 			out.append("mark at %.2f, %.2f: no picture %s" % [m[0], m[1], m[6]])
+		if float(m[4]) <= 0.0 or float(m[5]) <= 0.0:
+			out.append("mark at %.2f, %.2f: reach and width must be positive" % [m[0], m[1]])
 	# Paths are planned cell to cell (src/flow_field.gd: a cell is open when a
 	# body fits at its middle). A thin piece across the line between two open
 	# middles stops whoever walks it, the player's pin and the enemies alike.

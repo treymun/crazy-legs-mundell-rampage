@@ -292,6 +292,8 @@ static func example(type: String) -> Dictionary:
 		e[key] = fill.get(key, "")
 	if type == "pickup":
 		e["name"] = "shells"
+	if type == "ground_mark":
+		e["image"] = "route_mark_hazard"
 	if type == "wall":
 		e["openings"] = [
 			{"id": "front_door", "at": 2.5, "width": 1.0},
@@ -486,6 +488,16 @@ static func write_schema(path: String, result: Dictionary) -> int:
 	(known["openings"]["items"]["properties"] as Dictionary)["pane"] = {"type": "boolean"}
 	var dressing: Dictionary = MapLooksGrid.tuning()
 	var named := {
+		"lamp":
+		{
+			"rgb":
+			{
+				"type": "array",
+				"items": {"type": "number", "minimum": 0, "maximum": 1},
+				"minItems": 3,
+				"maxItems": 3
+			},
+		},
 		"foliage": {"kind": {"enum": (dressing.get("foliage", {}) as Dictionary).keys()}},
 		"dress": {"theme": {"enum": dressing.get("themes", [])}},
 		"vignette":

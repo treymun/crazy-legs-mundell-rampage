@@ -1071,7 +1071,7 @@ func hazard_cause(hazard: Hazard) -> String:
 
 
 ## Mirrors Game.ground_marks: decals, hazard rings, boss telegraphs, actor
-## shadows. `dress_marks` rows stay raw JSON ([x,y,z,angle,reach,width,image]).
+## shadows. `dress_marks` rows may append a draw distance after the image.
 func ground_marks() -> Array:
 	var p := player
 	var marks: Array = []
@@ -1090,7 +1090,10 @@ func ground_marks() -> Array:
 			dress_list.append(View.GroundMark.new(r0, r1, r2, r3, r4, r5, image))
 			dress_at.append(r0)
 			dress_at.append(r1)
-			dress_at.append(14.0 if image == "fx_shadow" else 9.49)
+			var draw_distance := 14.0 if image == "fx_shadow" else 9.49
+			if row.size() > 7:
+				draw_distance = clampf(LevelData._float(row[7]), 1.0, 26.0)
+			dress_at.append(draw_distance)
 	# (The player's place read once: these loops run for every mark every frame.)
 	var px := p.x
 	var py := p.y

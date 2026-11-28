@@ -15,6 +15,13 @@
     {"id": "stripout_spares", "type": "fixture", "rect": [34.94, 25.12, 36.06, 25.88], "top": 1.05, "side": "junk_stack", "cap": "tin"},
     {"id": "stripout_shop_cart", "type": "prop", "name": "wheelbarrow", "at": [35.8, 23.5]},
     {"id": "stripout_welding_pool", "type": "light", "at": [35.5, 24.8], "reach": 3.1, "amount": 0.23},
-    {"id": "inspection_label", "type": "label", "at": [46, 24], "text": "INSPECTION GANTRY"}
+    {"id": "inspection_label", "type": "label", "at": [46, 24], "text": "INSPECTION GANTRY"},
+    {"id": "route_board", "type": "sign", "image": "route_board_salvage", "at": [46.55, 24.2], "z": 2.45, "height": 0.44, "angle": -90, "hung": true},
+    {"id": "route_guide_1", "type": "ground_mark", "image": "route_mark_hazard", "at": [49.6, 25.5], "angle": 180, "reach": 1.02, "width": 0.52},
+    {"id": "route_guide_2", "type": "ground_mark", "image": "route_mark_hazard", "at": [43.95, 25.5], "angle": 180, "reach": 1.02, "width": 0.52},
+    {"id": "route_guide_3", "type": "ground_mark", "image": "route_mark_hazard", "at": [38.8, 25.5], "angle": 180, "reach": 1.02, "width": 0.52},
+    {"id": "route_guide_4", "type": "ground_mark", "image": "route_mark_hazard", "at": [33.0, 25.67], "angle": 0, "reach": 1.02, "width": 0.52},
+    {"id": "route_lamp_1", "type": "lamp", "at": [47.1, 24.6], "z": 2.33, "reach": 5.25, "amount": 1.35, "rgb": [0.62, 0.91, 1]},
+    {"id": "route_lamp_2", "type": "lamp", "at": [35.55, 24.75], "z": 1.72, "reach": 4.7, "amount": 1.05, "rgb": [0.62, 0.91, 1]}
   ]
 }

@@ -82,6 +82,12 @@ static func _gather(g: GameView) -> Array:
 	var powered := county == null or county.darkness() < .3
 	if county != null:
 		found.append_array(county.lights(p))
+	for lamp: Array in g.world.lamps:
+		var dx: float = lamp[0] - p.x
+		var dy: float = lamp[1] - p.y
+		var reach: float = lamp[3] + 8.0
+		if (powered or not lamp[8]) and dx * dx + dy * dy < reach * reach:
+			found.append(lamp)
 	for spr: View.Sprite in g.lamp_props:
 		if powered and absf(spr.x - p.x) < 12.0 and absf(spr.y - p.y) < 12.0:
 			found.append(Effects.light("lamp", spr.x, spr.y, spr.z, 1.0, g.clock))

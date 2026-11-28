@@ -200,6 +200,9 @@ static func _apply(b, o: Dictionary, ctx: Dictionary) -> void:
 		"light":
 			var at := _v(v["at"])
 			b.glow(at.x, at.y, float(v["reach"]), float(v["amount"]))
+		"lamp":
+			var at := _v(v["at"])
+			b.lamps.append([at.x, at.y, v["z"], v["reach"], v["rgb"], v["amount"], v["electric"]])
 		"door":
 			var cell: Array = v["cell"]
 			var opts := {
@@ -333,8 +336,21 @@ static func _apply(b, o: Dictionary, ctx: Dictionary) -> void:
 		"sign":
 			var at := _v(v["at"])
 			var lift := float(v["z"]) - _ground(b, at)
-			b.board(
-				String(v["image"]), at.x, at.y, float(v["height"]), {"z": lift, "glow": v["glow"]}
+			var options := {"z": lift, "glow": v["glow"], "hung": v["hung"]}
+			if o.has("angle"):
+				options["plane"] = deg_to_rad(float(v["angle"]))
+			b.board(String(v["image"]), at.x, at.y, float(v["height"]), options)
+		"ground_mark":
+			var at := _v(v["at"])
+			b.mark(
+				String(v["image"]),
+				at.x,
+				at.y,
+				deg_to_rad(float(v["angle"])),
+				float(v["reach"]),
+				float(v["width"]),
+				float(v["z"]) if o.has("z") else _ground(b, at),
+				float(v["draw_distance"])
 			)
 		"enemy":
 			var at := _v(v["at"])

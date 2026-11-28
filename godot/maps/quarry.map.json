@@ -17,6 +17,15 @@
     {"id": "weather_hood_lamp", "type": "light", "at": [70.5, 77.5], "reach": 4.0, "amount": 0.24},
     {"id": "haul_trail_chalk_crate", "type": "fixture", "rect": [97.14, 29.14, 97.86, 29.86], "top": 0.92, "side": "quarry_shed", "cap": "tin"},
     {"id": "haul_trail_spare_ore", "type": "fixture", "rect": [101.14, 30.14, 101.86, 30.86], "top": 0.87, "side": "quarry_iron", "cap": "tin"},
-    {"id": "condenser_spare_cart_shield", "type": "fixture", "rect": [100.14, 22.14, 100.86, 22.86], "top": 1.11, "side": "quarry_shed", "cap": "tin"}
+    {"id": "condenser_spare_cart_shield", "type": "fixture", "rect": [100.14, 22.14, 100.86, 22.86], "top": 1.11, "side": "quarry_shed", "cap": "tin"},
+    {"id": "route_board", "type": "sign", "image": "route_board_quarry", "at": [71, 78.53], "z": 2.29, "height": 0.5, "angle": 0, "hung": true},
+    {"id": "route_guide_1", "type": "ground_mark", "image": "route_mark_hazard", "at": [66.9, 81.5], "angle": -32, "reach": 1.02, "width": 0.52},
+    {"id": "route_guide_2", "type": "ground_mark", "image": "route_mark_hazard", "at": [71, 80.15], "angle": -90, "reach": 1.02, "width": 0.52},
+    {"id": "route_guide_3", "type": "ground_mark", "image": "route_mark_hazard", "at": [96.7, 30.63], "angle": 0, "reach": 1.02, "width": 0.52},
+    {"id": "route_guide_4", "type": "ground_mark", "image": "route_mark_hazard", "at": [101.7, 28.6], "angle": -90, "reach": 1.02, "width": 0.52},
+    {"id": "route_lamp_1", "type": "lamp", "at": [70.7, 78.6], "z": 2.47, "reach": 5.5, "amount": 1.45, "rgb": [1, 0.73, 0.4]},
+    {"id": "route_lamp_2", "type": "lamp", "at": [99.5, 29.9], "z": 1.8, "reach": 5, "amount": 0.8, "rgb": [1, 0.73, 0.4]},
+    {"id": "route_weigh_scale_screen", "type": "fixture", "rect": [69.14, 81.14, 69.86, 81.86], "top": 1.32, "side": "quarry_iron", "cap": "tin"},
+    {"id": "route_court_shells", "type": "pickup", "name": "shells", "at": [70.5, 14.5], "z": 0.48}
   ]
 }

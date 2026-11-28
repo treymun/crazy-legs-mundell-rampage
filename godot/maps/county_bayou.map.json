@@ -11,6 +11,14 @@
     {"id": "mud_flat_lookout_boarding", "type": "paint", "rect": [22, 10, 24, 13], "floor": "bayou_planks"},
     {"id": "mud_flat_float_storage", "type": "prop", "name": "net_rack", "at": [23.5, 9.8]},
     {"id": "mud_flat_boardwalk_label", "type": "label", "at": [28, 12], "text": "MUD FLAT WALK"},
-    {"id": "mud_flat_lookout_landing", "type": "deck", "rect": [21.9, 12.03, 23.96, 14.1], "top": 0.02, "tile": "bayou_planks", "under": "bayou_planks", "edge": "wood", "thick": 0.15}
+    {"id": "mud_flat_lookout_landing", "type": "deck", "rect": [21.9, 12.03, 23.96, 14.1], "top": 0.02, "tile": "bayou_planks", "under": "bayou_planks", "edge": "wood", "thick": 0.15},
+    {"id": "route_board", "type": "sign", "image": "route_board_county_bayou", "at": [24.49, 12.35], "z": 0.84, "height": 0.31, "angle": 90, "hung": true},
+    {"id": "route_guide_1", "type": "ground_mark", "image": "route_mark_tide", "at": [22.55, 11.5], "angle": 90, "reach": 1.02, "width": 0.52},
+    {"id": "route_guide_2", "type": "ground_mark", "image": "route_mark_tide", "at": [22.55, 14.07], "angle": 54, "reach": 1.02, "width": 0.52},
+    {"id": "route_guide_3", "type": "ground_mark", "image": "route_mark_tide", "at": [24.55, 15.48], "angle": 0, "reach": 1.02, "width": 0.52},
+    {"id": "route_guide_4", "type": "ground_mark", "image": "route_mark_tide", "at": [26.05, 15.48], "angle": 0, "reach": 1.02, "width": 0.52},
+    {"id": "route_lamp_1", "type": "lamp", "at": [24.43, 12.45], "z": 1.6, "reach": 5.35, "amount": 1.18, "rgb": [1, 0.69, 0.38], "electric": false},
+    {"id": "route_lamp_2", "type": "lamp", "at": [25.05, 15.65], "z": 1.4, "reach": 4.6, "amount": 1.08, "rgb": [1, 0.69, 0.38], "electric": false},
+    {"id": "route_low_water_shore_walk", "type": "paint", "rect": [21, 12, 24, 16], "floor": "bayou_planks"}
   ]
 }

@@ -15,6 +15,12 @@
     {"id": "bench_ore_deflector", "type": "fixture", "rect": [61.14, 42.14, 61.86, 42.86], "top": 0.98, "side": "quarry_face", "cap": "quarry_dust"},
     {"id": "bench_cage_cart", "type": "prop", "name": "cable_spool", "at": [65.5, 41.5]},
     {"id": "bench_cage_backlight", "type": "light", "at": [64.5, 42.5], "reach": 4.64, "amount": 0.27},
-    {"id": "bench_cage_label", "type": "label", "at": [65, 41], "text": "ORE CHECKPOINT"}
+    {"id": "bench_cage_label", "type": "label", "at": [65, 41], "text": "ORE CHECKPOINT"},
+    {"id": "route_board", "type": "sign", "image": "route_board_county_quarry", "at": [64.95, 42.51], "z": 2.47, "height": 0.41, "angle": 0, "hung": true},
+    {"id": "route_guide_1", "type": "ground_mark", "image": "route_mark_hazard", "at": [63.75, 44.4], "angle": -70, "reach": 1.02, "width": 0.52},
+    {"id": "route_guide_2", "type": "ground_mark", "image": "route_mark_hazard", "at": [67.03, 42.25], "angle": -90, "reach": 1.02, "width": 0.52},
+    {"id": "route_guide_3", "type": "ground_mark", "image": "route_mark_hazard", "at": [67.05, 39.75], "angle": -90, "reach": 1.02, "width": 0.52},
+    {"id": "route_lamp_1", "type": "lamp", "at": [64.85, 42.12], "z": 2.66, "reach": 5.4, "amount": 1.52, "rgb": [1, 0.78, 0.42]},
+    {"id": "route_lamp_2", "type": "lamp", "at": [66.2, 40.08], "z": 2.5, "reach": 4.2, "amount": 0.93, "rgb": [1, 0.78, 0.42]}
   ]
 }

@@ -406,6 +406,8 @@ var scenery: Array = []
 var stations: Array = []
 var fuel_drums: Array = []
 var dress_marks: Array = []
+## Authored 3D lamps, using the view's light rows with an electric flag appended.
+var lamps: Array = []
 var interior_art: Array = []
 
 var tile_names: PackedStringArray

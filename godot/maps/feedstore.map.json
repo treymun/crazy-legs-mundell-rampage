@@ -18,8 +18,8 @@
     {"id": "partition", "type": "wall", "a": [10, 5.4], "b": [10, 11], "z0": 0, "z1": 1.55, "thick": 0.12, "tile": "plaster", "openings": [{"id": "stock_door", "at": 2.1, "width": 1}, {"id": "stock_window", "at": 4.6, "width": 1, "sill": 0.9, "head": 1.45}], "district": "store"},
     {"id": "office", "type": "room_poly", "points": [[18, 2], [24, 2], [26, 6], [18, 6]], "floor": "floor_tile", "roof": 2.4, "wall": "plaster", "openings": [[3, {"id": "office_door", "at": 1.5, "width": 1}]], "district": "office"},
     {"id": "dock", "type": "block", "rect": [17, 8, 22, 12], "top": 0.9, "tile": "porch", "edge": "barn"},
-    {"id": "dock_ramp", "type": "ramp", "rect": [17.5, 12, 19.5, 15], "from": 0, "to": 0.9, "toward": "n", "tile": "porch", "edge": "barn"},
-    {"id": "dock_crates", "type": "cover", "a": [19.5, 9.2], "b": [21.5, 9.2], "z": 0.9, "height": 0.8, "thick": 0.4, "tile": "crate_side"},
+    {"id": "dock_ramp", "type": "ramp", "rect": [17.25, 12, 20.0, 15], "from": 0, "to": 0.9, "toward": "n", "tile": "porch", "edge": "barn"},
+    {"id": "dock_crates", "type": "cover", "a": [19.75, 9.2], "b": [21.5, 9.2], "z": 0.9, "height": 0.8, "thick": 0.4, "tile": "crate_side"},
     {"id": "yard_crates", "type": "cover", "a": [6, 15], "b": [9, 15], "height": 1, "thick": 0.35, "tile": "crate_side"},
     {"id": "yard_crates_east", "type": "cover", "a": [20, 17], "b": [20, 19.5], "height": 1, "thick": 0.35, "tile": "crate_side"},
     {"id": "chute_lever", "type": "station", "at": [14.3, 5], "z": 1.7, "label": "THROW THE GRAIN CHUTE", "message": "FEED ALL OVER BILLY'S TRUCK", "prop": "quest_switch"},
@@ -44,6 +44,13 @@
     {"id": "chute_inspection_frame_north", "type": "fixture", "rect": [22.38, 14.38, 22.62, 14.62], "top": 2.8, "side": "mill_tin", "cap": "tin"},
     {"id": "chute_inspection_frame_south", "type": "fixture", "rect": [22.38, 17.38, 22.62, 17.62], "top": 2.8, "side": "mill_tin", "cap": "tin"},
     {"id": "chute_inspection_yard_light", "type": "light", "at": [23.5, 15.1], "reach": 4.2, "amount": 0.29},
-    {"id": "chute_inspection_label", "type": "label", "at": [23, 15], "text": "CHUTE INSPECTION"}
+    {"id": "chute_inspection_label", "type": "label", "at": [23, 15], "text": "CHUTE INSPECTION"},
+    {"id": "route_board", "type": "sign", "image": "route_board_feedstore", "at": [18.82, 11.77], "z": 1.08, "height": 0.52, "angle": 0},
+    {"id": "route_guide_1", "type": "ground_mark", "image": "route_mark_chalk", "at": [19.5, 15.8], "angle": -104, "reach": 1.02, "width": 0.52},
+    {"id": "route_guide_2", "type": "ground_mark", "image": "route_mark_chalk", "at": [18.45, 10.64], "angle": 0, "reach": 1.02, "width": 0.52, "z": 0.9},
+    {"id": "route_guide_3", "type": "ground_mark", "image": "route_mark_chalk", "at": [11.5, 6.1], "angle": 0, "reach": 1.02, "width": 0.52, "z": 1.7},
+    {"id": "route_lamp_1", "type": "lamp", "at": [19.16, 12.02], "z": 2.22, "reach": 5.7, "amount": 1.55, "rgb": [1, 0.72, 0.41]},
+    {"id": "route_lamp_2", "type": "lamp", "at": [11.64, 5.45], "z": 2.62, "reach": 4.0, "amount": 1.1, "rgb": [1, 0.72, 0.41]},
+    {"id": "route_yard_walk", "type": "paint", "rect": [17, 15, 20, 19], "floor": "gravel"}
   ]
 }

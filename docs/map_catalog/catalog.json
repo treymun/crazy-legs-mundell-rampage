@@ -216,6 +216,37 @@
    }
   },
   {
+   "id": "lamp",
+   "kind": "component",
+   "version": 1,
+   "kit_piece": false,
+   "changes_cells": false,
+   "required": [
+    "at",
+    "z"
+   ],
+   "optional": {
+    "reach": 4.0,
+    "amount": 0.65,
+    "rgb": [
+     1.0,
+     0.75,
+     0.48
+    ],
+    "electric": true
+   },
+   "doc": "A fixed 3D light at absolute z. RGB channels run from 0 to 1.",
+   "example": {
+    "id": "example_lamp",
+    "type": "lamp",
+    "at": [
+     6.5,
+     5.5
+    ],
+    "z": 2.4
+   }
+  },
+  {
    "id": "door",
    "kind": "component",
    "version": 1,
@@ -769,9 +800,11 @@
    ],
    "optional": {
     "z": 0.0,
-    "glow": false
+    "glow": false,
+    "angle": 0.0,
+    "hung": false
    },
-   "doc": "A flat picture standing at `at` (a sign, a board).",
+   "doc": "A board facing the player, or fixed with angle (0 faces south). Hung uses its own support.",
    "example": {
     "id": "example_sign",
     "type": "sign",
@@ -781,6 +814,34 @@
      5.5
     ],
     "height": 1.0
+   }
+  },
+  {
+   "id": "ground_mark",
+   "kind": "component",
+   "version": 1,
+   "kit_piece": false,
+   "changes_cells": false,
+   "required": [
+    "image",
+    "at"
+   ],
+   "optional": {
+    "angle": 0.0,
+    "z": 0.0,
+    "reach": 0.85,
+    "width": 0.45,
+    "draw_distance": 14.0
+   },
+   "doc": "An unobstructing floor decal. Angle turns east to south, reach and width are half extents.",
+   "example": {
+    "id": "example_ground_mark",
+    "type": "ground_mark",
+    "image": "route_mark_hazard",
+    "at": [
+     6.5,
+     5.5
+    ]
    }
   },
   {
@@ -6085,6 +6146,23 @@
    "thumb": "thumbs/prop_escape_outhouse.png"
   },
   {
+   "id": "fair_midway_marquee",
+   "kind": "prop",
+   "width": 6.03,
+   "height": 4.37,
+   "collision": "none unless the plan gives it a base (prop objects stand free; add a fixture to block)",
+   "example": {
+    "id": "my_fair_midway_marquee",
+    "type": "prop",
+    "name": "fair_midway_marquee",
+    "at": [
+     10.5,
+     8.5
+    ]
+   },
+   "thumb": "thumbs/prop_fair_midway_marquee.png"
+  },
+  {
    "id": "ferris_wheel",
    "kind": "prop",
    "width": 4.25,
@@ -6355,6 +6433,23 @@
     ]
    },
    "thumb": "thumbs/prop_giant_hog.png"
+  },
+  {
+   "id": "grainyard_scale_portal",
+   "kind": "prop",
+   "width": 4.29,
+   "height": 3.8,
+   "collision": "none unless the plan gives it a base (prop objects stand free; add a fixture to block)",
+   "example": {
+    "id": "my_grainyard_scale_portal",
+    "type": "prop",
+    "name": "grainyard_scale_portal",
+    "at": [
+     10.5,
+     8.5
+    ]
+   },
+   "thumb": "thumbs/prop_grainyard_scale_portal.png"
   },
   {
    "id": "grill",
@@ -9332,6 +9427,23 @@
    "thumb": "thumbs/prop_ship_engine.png"
   },
   {
+   "id": "ship_sorter_pod",
+   "kind": "prop",
+   "width": 2.11,
+   "height": 2.25,
+   "collision": "none unless the plan gives it a base (prop objects stand free; add a fixture to block)",
+   "example": {
+    "id": "my_ship_sorter_pod",
+    "type": "prop",
+    "name": "ship_sorter_pod",
+    "at": [
+     10.5,
+     8.5
+    ]
+   },
+   "thumb": "thumbs/prop_ship_sorter_pod.png"
+  },
+  {
    "id": "skiff",
    "kind": "prop",
    "width": 3.49,
@@ -9415,6 +9527,23 @@
     ]
    },
    "thumb": "thumbs/prop_specimen_jar_broken.png"
+  },
+  {
+   "id": "speedway_tech_board",
+   "kind": "prop",
+   "width": 1.48,
+   "height": 3.13,
+   "collision": "none unless the plan gives it a base (prop objects stand free; add a fixture to block)",
+   "example": {
+    "id": "my_speedway_tech_board",
+    "type": "prop",
+    "name": "speedway_tech_board",
+    "at": [
+     10.5,
+     8.5
+    ]
+   },
+   "thumb": "thumbs/prop_speedway_tech_board.png"
   },
   {
    "id": "still",

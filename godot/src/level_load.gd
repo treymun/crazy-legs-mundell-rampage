@@ -455,6 +455,21 @@ static func from_dict(j: Dictionary, assets: Assets) -> LevelData:
 		lv.scenery.append(prop)
 	lv.fuel_drums = j.get("fuel_drums", [])
 	lv.dress_marks = j.get("dress_marks", [])
+	for row: Array in j.get("lamps", []):
+		var rgb: Array = row[4]
+		lv.lamps.append(
+			[
+				row[0],
+				row[1],
+				row[2],
+				row[3],
+				Color(LevelData._float(rgb[0]), LevelData._float(rgb[1]), LevelData._float(rgb[2])),
+				row[5],
+				0,
+				0.0,
+				row[6]
+			]
+		)
 	for i: Variant in j.get("interiors", []):
 		var room := LevelData.Interior.new()
 		room.art = str(i[0])

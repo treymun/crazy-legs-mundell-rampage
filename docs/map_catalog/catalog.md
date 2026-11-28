@@ -14,6 +14,7 @@ Made by `godot --headless --path godot --script res://tools/map.gd -- catalog`; 
 | `paint` | 1 | yes | rect, floor | A floor tile over cells (a path, a rug, mud). | `{"id": "example_paint", "type": "paint", "rect": [4, 4, 8, 7], "floor": "dirt"}` |
 | `raise` | 1 | yes | rect, ground | Cells' ground raised (or sunk) to `ground` (a step up needs <= .245). | `{"id": "example_raise", "type": "raise", "rect": [4, 4, 8, 7], "ground": 0.2}` |
 | `light` | 1 | yes | at | A pool of lamp light on the cells round `at`. | `{"id": "example_light", "type": "light", "at": [6.5, 5.5]}` |
+| `lamp` | 1 | no | at, z | A fixed 3D light at absolute z. RGB channels run from 0 to 1. | `{"id": "example_lamp", "type": "lamp", "at": [6.5, 5.5], "z": 2.4}` |
 | `door` | 1 | yes | cell | A door in a wall cell (a grid door: 1 cell wide, 1.85 high). | `{"id": "example_door", "type": "door", "cell": [6, 4]}` |
 | `gap` | 1 | yes | cell, from | An open doorway in a wall cell, no door. | `{"id": "example_gap", "type": "gap", "cell": [6, 4], "from": "s"}` |
 | `pane` | 1 | yes | cell | A breakable glass pane across a cell. | `{"id": "example_pane", "type": "pane", "cell": [6, 4]}` |
@@ -31,7 +32,8 @@ Made by `godot --headless --path godot --script res://tools/map.gd -- catalog`; 
 | `corridor` | 1 | yes | points, floor | A roofed passage `width` cells wide along a path of cell centres (straight legs, n/s/e/w). | `{"id": "example_corridor", "type": "corridor", "points": [[4, 5], [12, 5]], "floor": "dirt"}` |
 | `fixture` | 1 | no | rect, top | A box of furniture (a counter, a crate stack): stops bodies; not walked on. | `{"id": "example_fixture", "type": "fixture", "rect": [4, 4, 8, 7], "top": 1.6}` |
 | `prop` | 1 | no | name, at | A modelled prop (town_props.json names) standing at `at`. | `{"id": "example_prop", "type": "prop", "name": "outhouse", "at": [6.5, 5.5]}` |
-| `sign` | 1 | no | image, at, height | A flat picture standing at `at` (a sign, a board). | `{"id": "example_sign", "type": "sign", "image": "wanted", "at": [6.5, 5.5], "height": 1}` |
+| `sign` | 1 | no | image, at, height | A board facing the player, or fixed with angle (0 faces south). Hung uses its own support. | `{"id": "example_sign", "type": "sign", "image": "wanted", "at": [6.5, 5.5], "height": 1}` |
+| `ground_mark` | 1 | no | image, at | An unobstructing floor decal. Angle turns east to south, reach and width are half extents. | `{"id": "example_ground_mark", "type": "ground_mark", "image": "route_mark_hazard", "at": [6.5, 5.5]}` |
 | `enemy` | 1 | no | kind, at | A hand of `kind` (enemies.cfg) standing at `at`, on the floor at or under z. | `{"id": "example_enemy", "type": "enemy", "kind": "billy", "at": [6.5, 5.5]}` |
 | `pickup` | 1 | no | name, at | A pickup lying at `at`. | `{"id": "example_pickup", "type": "pickup", "name": "shells", "at": [6.5, 5.5]}` |
 | `station` | 1 | no | at, label | An objective: a quest station used at `at`; `opens` door cells; `prop` a town_quest_<name>. | `{"id": "example_station", "type": "station", "at": [6.5, 5.5], "label": "THROW THE RELAY"}` |
@@ -419,6 +421,7 @@ Each kit piece also takes at, w, d, face, turn, mirror, style, variant and distr
 | ![](thumbs/prop_engine_hoist.png) | `engine_hoist` | prop, 2.3 high, 1.81 wide |
 | ![](thumbs/prop_engine_stand.png) | `engine_stand` | prop, 1.2 high, 0.99 wide |
 | ![](thumbs/prop_escape_outhouse.png) | `escape_outhouse` | prop, 2.99 high, 1.65 wide |
+| ![](thumbs/prop_fair_midway_marquee.png) | `fair_midway_marquee` | prop, 4.37 high, 6.03 wide |
 | ![](thumbs/prop_ferris_wheel.png) | `ferris_wheel` | prop, 5.83 high, 4.25 wide |
 | ![](thumbs/prop_flag_stand.png) | `flag_stand` | prop, 3.47 high, 2.04 wide |
 | ![](thumbs/prop_flamingo.png) | `flamingo` | prop, 1.02 high, 0.51 wide |
@@ -435,6 +438,7 @@ Each kit piece also takes at, w, d, face, turn, mirror, style, variant and distr
 | ![](thumbs/prop_generator.png) | `generator` | prop, 1.48 high, 1.75 wide |
 | ![](thumbs/prop_giant_gator.png) | `giant_gator` | prop, 1.32 high, 4.8 wide |
 | ![](thumbs/prop_giant_hog.png) | `giant_hog` | prop, 2.42 high, 2.99 wide |
+| ![](thumbs/prop_grainyard_scale_portal.png) | `grainyard_scale_portal` | prop, 3.8 high, 4.29 wide |
 | ![](thumbs/prop_grill.png) | `grill` | prop, 1.42 high, 1.09 wide |
 | ![](thumbs/prop_hay_wagon.png) | `hay_wagon` | prop, 1.43 high, 2.05 wide |
 | ![](thumbs/prop_headrig.png) | `headrig` | prop, 2.14 high, 3.95 wide |
@@ -610,11 +614,13 @@ Each kit piece also takes at, w, d, face, turn, mirror, style, variant and distr
 | ![](thumbs/prop_semi_tractor.png) | `semi_tractor` | prop, 3.05 high, 3.29 wide |
 | ![](thumbs/prop_shine_tank.png) | `shine_tank` | prop, 1.81 high, 1.93 wide |
 | ![](thumbs/prop_ship_engine.png) | `ship_engine` | prop, 2.7 high, 1.95 wide |
+| ![](thumbs/prop_ship_sorter_pod.png) | `ship_sorter_pod` | prop, 2.25 high, 2.11 wide |
 | ![](thumbs/prop_skiff.png) | `skiff` | prop, 0.93 high, 3.49 wide |
 | ![](thumbs/prop_skull_post.png) | `skull_post` | prop, 1.37 high, 0.68 wide |
 | ![](thumbs/prop_sorting_table.png) | `sorting_table` | prop, 1.23 high, 2.75 wide |
 | ![](thumbs/prop_specimen_jar.png) | `specimen_jar` | prop, 1.35 high, 0.54 wide |
 | ![](thumbs/prop_specimen_jar_broken.png) | `specimen_jar_broken` | prop, 1.16 high, 0.99 wide |
+| ![](thumbs/prop_speedway_tech_board.png) | `speedway_tech_board` | prop, 3.13 high, 1.48 wide |
 | ![](thumbs/prop_still.png) | `still` | prop, 1.3 high, 1.49 wide |
 | ![](thumbs/prop_stock_car.png) | `stock_car` | prop, 1.05 high, 2.71 wide |
 | ![](thumbs/prop_stock_car_b.png) | `stock_car_b` | prop, 1.14 high, 2.49 wide |

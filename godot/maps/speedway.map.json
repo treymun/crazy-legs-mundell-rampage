@@ -22,6 +22,12 @@
     {"id": "scrutineering_tech_beacon", "type": "prop", "name": "speedway_tech_board", "at": [14.55, 97.4], "angle": -12},
     {"id": "scrutineering_tech_beacon_base", "type": "fixture", "rect": [14.34, 97.19, 14.76, 97.61], "top": 0.17, "side": "concrete", "cap": "concrete"},
     {"id": "truck_lot_chock_cart", "type": "fixture", "rect": [39.14, 87.14, 39.86, 87.86], "top": 1.04, "side": "tire_wall", "cap": "tin"},
-    {"id": "crusher_pit_tow_box", "type": "fixture", "rect": [138.14, 28.14, 138.86, 28.86], "top": 1.04, "side": "junk_stack", "cap": "tin"}
+    {"id": "crusher_pit_tow_box", "type": "fixture", "rect": [138.14, 28.14, 138.86, 28.86], "top": 1.04, "side": "junk_stack", "cap": "tin"},
+    {"id": "route_board", "type": "sign", "image": "route_board_speedway", "at": [15.63, 96.56], "z": 2.18, "height": 0.45, "angle": 0, "hung": true, "glow": true},
+    {"id": "route_guide_1", "type": "ground_mark", "image": "route_mark_pit", "at": [12.6, 99.45], "angle": -65, "reach": 1.02, "width": 0.52},
+    {"id": "route_guide_2", "type": "ground_mark", "image": "route_mark_pit", "at": [15.45, 94.75], "angle": -90, "reach": 1.02, "width": 0.52},
+    {"id": "route_guide_3", "type": "ground_mark", "image": "route_mark_pit", "at": [15.45, 92.95], "angle": -90, "reach": 1.02, "width": 0.52},
+    {"id": "route_lamp_1", "type": "lamp", "at": [15.1, 96.25], "z": 2.5, "reach": 5.3, "amount": 1.7, "rgb": [1, 0.49, 0.32]},
+    {"id": "route_lamp_2", "type": "lamp", "at": [10.6, 97.8], "z": 1.75, "reach": 4.6, "amount": 0.85, "rgb": [1, 0.49, 0.32]}
   ]
 }
