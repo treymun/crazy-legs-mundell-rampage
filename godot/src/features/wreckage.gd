@@ -348,13 +348,24 @@ func _tick(dt: float) -> void:
 		# One piece at rest a tick is asked whether it still lies on something.
 		_wake_at = (_wake_at + 1) % wrecks.size()
 		var asked: Wreck = wrecks[_wake_at]
-		if not asked.body.awake and not asked.wedged and physics.unsupported(asked.body):
-			# Once until it is knocked again: one wedged against a wall stays.
-			asked.wedged = true
-			asked.body.wake()
-		elif physics.topples(asked.body):
-			# Left standing on its end when what it leaned on went: over it goes.
-			asked.body.wake()
+		_check_support(asked)
+		if flying > 0 and not physics.moving():
+			# The last piece may have moved out from under one already asleep.
+			for resting: Wreck in wrecks:
+				_check_support(resting, true)
+
+
+func _check_support(w: Wreck, settling := false) -> void:
+	if w.body.awake or w.fading >= 0.0:
+		return
+	if (settling or not w.wedged) and physics.unsupported(w.body):
+		if w.wedged:
+			w.fading = game.clock
+		else:
+			w.wedged = true
+			w.body.wake()
+	elif physics.topples(w.body):
+		w.body.wake()
 
 
 func _watch() -> void:

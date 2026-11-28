@@ -936,7 +936,7 @@ func livestock_lots() -> void:
 			.8
 		)
 	b.board("wing_town_rail", 89.0, 4.96, .78, {"z": 1.23, "plane": 0.0})
-	poles([Vector2(68.4, 21.4), Vector2(80.0, 16.0), Vector2(93.6, 16.0)])
+	poles([Vector2(68.4, 21.4), Vector2(80.0, 16.0), Vector2(93.6, 16.45)])
 	streetlamp(80.0, 14.0)
 
 
@@ -1295,8 +1295,8 @@ func dressing() -> void:
 	streetlamp(70.0, 4.0)
 	streetlamp(90.0, 20.0)
 	# The pasture: a light in the pen, the alien glow off the wreck.
-	b.board("hub_lamp", 139.4, 9.0, 2.52, {"glow": true})
-	b.glow(139.0, 9.0, 4.0, .25)
+	b.board("hub_lamp", 139.4, 9.4, 2.52, {"glow": true})
+	b.glow(139.0, 9.4, 4.0, .25)
 
 
 ## The third pass: the town's modelled props where people left them, and

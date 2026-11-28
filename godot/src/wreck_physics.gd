@@ -724,6 +724,11 @@ func _sleep(b: Body) -> void:
 	b.held = 0.0
 	b.creeping = 0.0
 	var turn := Basis(b.q)
+	if b.tipping >= TIP_MOST and not b.propped:
+		b.turn = turn
+		if standing(b):
+			b.stuck = true
+			return
 	for k in 2:
 		var lift := 0.0
 		var out := Vector3.ZERO

@@ -539,8 +539,8 @@ func the_blacktop() -> void:
 		Vector2(30.0, 59.6),
 		Vector2(56.0, 59.6),
 		Vector2(80.0, 59.6),
-		Vector2(98.0, 35.4),
-		Vector2(60.0, 35.4),
+		Vector2(98.0, 36.55),
+		Vector2(60.0, 36.55),
 		Vector2(26.0, 35.4)
 	]:
 		b.prop("utilitypole", p.x, p.y)
