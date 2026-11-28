@@ -89,7 +89,15 @@ runs:
       uses: actions/cache/restore@v4
       with:
         path: godot/assets_gen
-        key: packs-${{ hashFiles('assets/art/**', 'assets/tiles/**', 'audio_src/manifest.json', 'audio_src/final/sfx/**', 'godot/assets/music/**', 'godot/assets_gen/tiles_index.json', 'godot/tools/pack_assets.gd', 'godot/src/assets.gd') }}
+        # Prop homes depend on their use in shipped levels, scripts, tuning and model metadata.
+        key: >-
+          packs-${{ hashFiles(
+          'assets/art/**', 'assets/tiles/**', 'audio_src/manifest.json', 'audio_src/final/sfx/**',
+          'godot/assets/music/**', 'godot/assets_gen/tiles_index.json',
+          'godot/tools/pack_assets.gd', 'godot/tools/prop_homes.gd',
+          'godot/data/*.json', 'godot/data/tuning/**/*.cfg', 'godot/data/tuning/**/*.json',
+          'godot/assets3d/**/*.json', 'godot/src/**/*.gd', 'godot/src/**/*.gdshader',
+          'godot/src/**/*.gdshaderinc') }}
 
     - name: Pack the assets
       if: steps.packs.outputs.cache-hit != 'true'
