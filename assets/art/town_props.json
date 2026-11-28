@@ -331,6 +331,14 @@
 		0.8,
 		3.28
 	],
+	"holler_curing_rack": [
+		3.64,
+		3.41
+	],
+	"hub_saucer_crane": [
+		3.39,
+		3.48
+	],
 	"hubcap_board": [
 		1.84,
 		1.0
@@ -366,6 +374,10 @@
 	"junk_bench": [
 		1.86,
 		2.05
+	],
+	"landing_fish_scale": [
+		3.74,
+		3.35
 	],
 	"lantern_post": [
 		0.45,

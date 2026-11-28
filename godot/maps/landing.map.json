@@ -3,7 +3,7 @@
   "version": 2,
   "id": "landing",
   "base": {"plan": "landing"},
-  "meta": {"layout": 3},
+  "meta": {"layout": 3, "sky": "vista_landing_sky"},
   "objects": [
     {"id": "net_landing_apron", "type": "paint", "rect": [6, 3, 12, 8], "floor": "bayou_planks"},
     {"id": "net_drying_shelter_roof", "type": "roof", "at": [9, 4], "w": 4, "d": 4, "kind": "shed", "style": "plank", "eave": 2.46, "pitch": 0.32, "ends": false},
@@ -24,11 +24,12 @@
     {"id": "route_lamp_1", "type": "lamp", "at": [9.65, 5.82], "z": 2.04, "reach": 4.85, "amount": 1.32, "rgb": [1, 0.75, 0.46]},
     {"id": "route_lamp_2", "type": "lamp", "at": [12, 5.55], "z": 1.84, "reach": 4.6, "amount": 1.02, "rgb": [1, 0.75, 0.46]},
     {"id": "scene_cleaning_deck", "type": "paint", "rect": [23, 13, 27, 16], "floor": "bayou_planks"},
-    {"id": "scene_fish_scale", "type": "prop", "name": "swamp_net_hoist", "at": [25.9, 14.57], "angle": 90, "z": 0},
+    {"id": "scene_fish_scale", "type": "prop", "name": "landing_fish_scale", "at": [25.9, 14.57], "angle": 90, "z": 0},
     {"id": "scene_fish_scale_bank_post", "type": "fixture", "rect": [25.43, 12.44, 26.07, 12.91], "top": 0.54, "side": "bayou_stilts", "cap": "bayou_planks", "bottom": 0},
     {"id": "scene_fish_scale_pier_post", "type": "fixture", "rect": [25.43, 16.21, 26.07, 16.56], "top": 0.54, "side": "bayou_stilts", "cap": "bayou_planks", "bottom": 0},
     {"id": "scene_cleaning_chute_lantern", "type": "lamp", "at": [25.97, 14.24], "z": 2.11, "reach": 6.4, "amount": 1.35, "rgb": [1, 0.76, 0.41], "electric": false},
     {"id": "scene_cleaning_hall_cool", "type": "lamp", "at": [26.85, 15.32], "z": 1.49, "reach": 5.1, "amount": 1.14, "rgb": [0.43, 0.78, 0.73], "electric": false},
-    {"id": "scene_cleaning_scuffs", "type": "ground_mark", "image": "detail_wear_silt", "at": [24.25, 15.1], "angle": -12, "reach": 1.17, "width": 0.5}
+    {"id": "scene_cleaning_scuffs", "type": "ground_mark", "image": "detail_wear_silt", "at": [24.25, 15.1], "angle": -12, "reach": 1.17, "width": 0.5},
+    {"id": "south_landing_lantern", "type": "prop_place", "image": "town_lantern_post", "from_at": [16.5, 23.5], "at": [16.5, 24.5], "move_base": true}
   ]
 }

@@ -297,6 +297,7 @@ move with it, and their ids become `<prefab id>_<id>`.
 | `lamp`, `ground_mark` | no | a colored 3D light; a floor decal with no collision |
 | `prop`, `sign`, `enemy`, `pickup`, `station`, `exit`, `spawn_point`, `label`, `allow_overlap` | no | things, hands, loot, objectives, the exit, playtest places, automap names, intended overlaps |
 | `enemy_start` | no | an existing enemy moved to another position |
+| `prop_place` | no | an existing prop moved or turned |
 | `via` (v2) | no | a nav point by hand |
 
 Notes: a deck or slope may have up to 8 cut lines `[nx, ny, c]` (inside
@@ -317,9 +318,17 @@ height when placing a mark on it. Keep the decal on one flat surface. Its
 the viewer. Give it an `angle` to set its plane (0 faces south) and
 `hung: true` when it already has a wall or beam to mount to.
 
+Set `meta.sky` to a panorama name such as `vista_fair_sky`. The asset pack
+includes 512 by 116 panoramas named `vista_*_sky.png` from `assets/tiles`.
+The bundled vistas can be rebuilt with `tools/art/build_vista_skies.gd`.
+
 An `enemy_start` finds the existing `enemy` by its id and moves it to `at`
 with an optional absolute `z`. Use it after the enemy it moves, or over a
 base plan. Its encounter assignment and patrol stay attached to the same id.
+
+A `prop_place` finds the existing `image` at `from_at` and moves it to
+`at`. Set `angle` to turn the prop, or `move_base` to move a matching low
+fixture under it. An editor move changes `at` and keeps the original anchor.
 
 ## Making a multiplayer map that ships in the game
 

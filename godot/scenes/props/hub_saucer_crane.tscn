@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/view3d/prop_view.gd" id="1_2klny"]
+[ext_resource type="PackedScene" path="res://assets3d/props/hub_saucer_crane.glb" id="2_1g1mk"]
+
+[node name="HubSaucerCrane" type="Node3D" unique_id=286959623]
+script = ExtResource("1_2klny")
+prop = "hub_saucer_crane"
+
+[node name="Model" type="Node3D" parent="." unique_id=490600463 instance=ExtResource("2_1g1mk")]

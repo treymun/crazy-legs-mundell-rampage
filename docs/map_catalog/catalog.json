@@ -894,6 +894,36 @@
    }
   },
   {
+   "id": "prop_place",
+   "kind": "component",
+   "version": 1,
+   "kit_piece": false,
+   "changes_cells": false,
+   "required": [
+    "image",
+    "from_at",
+    "at"
+   ],
+   "optional": {
+    "angle": 0.0,
+    "move_base": false
+   },
+   "doc": "Move or turn an existing prop by image and position. A low base can move with it.",
+   "example": {
+    "id": "example_prop_place",
+    "type": "prop_place",
+    "image": "town_lantern_post",
+    "from_at": [
+     5.5,
+     5.5
+    ],
+    "at": [
+     6.5,
+     5.5
+    ]
+   }
+  },
+  {
    "id": "pickup",
    "kind": "component",
    "version": 1,
@@ -6629,6 +6659,40 @@
    "thumb": "thumbs/prop_high_striker.png"
   },
   {
+   "id": "holler_curing_rack",
+   "kind": "prop",
+   "width": 3.64,
+   "height": 3.41,
+   "collision": "none unless the plan gives it a base (prop objects stand free; add a fixture to block)",
+   "example": {
+    "id": "my_holler_curing_rack",
+    "type": "prop",
+    "name": "holler_curing_rack",
+    "at": [
+     10.5,
+     8.5
+    ]
+   },
+   "thumb": "thumbs/prop_holler_curing_rack.png"
+  },
+  {
+   "id": "hub_saucer_crane",
+   "kind": "prop",
+   "width": 3.39,
+   "height": 3.48,
+   "collision": "none unless the plan gives it a base (prop objects stand free; add a fixture to block)",
+   "example": {
+    "id": "my_hub_saucer_crane",
+    "type": "prop",
+    "name": "hub_saucer_crane",
+    "at": [
+     10.5,
+     8.5
+    ]
+   },
+   "thumb": "thumbs/prop_hub_saucer_crane.png"
+  },
+  {
    "id": "hubcap_board",
    "kind": "prop",
    "width": 1.84,
@@ -6780,6 +6844,23 @@
     ]
    },
    "thumb": "thumbs/prop_junk_bench.png"
+  },
+  {
+   "id": "landing_fish_scale",
+   "kind": "prop",
+   "width": 3.74,
+   "height": 3.35,
+   "collision": "none unless the plan gives it a base (prop objects stand free; add a fixture to block)",
+   "example": {
+    "id": "my_landing_fish_scale",
+    "type": "prop",
+    "name": "landing_fish_scale",
+    "at": [
+     10.5,
+     8.5
+    ]
+   },
+   "thumb": "thumbs/prop_landing_fish_scale.png"
   },
   {
    "id": "lantern_post",

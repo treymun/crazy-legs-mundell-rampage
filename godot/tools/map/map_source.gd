@@ -338,6 +338,13 @@ const TYPES_V1 := {
 		"opt": {"z": 0.0},
 		"doc": "Move an existing enemy by id, keeping its kind, patrol and encounter assignments.",
 	},
+	"prop_place":
+	{
+		"grid": false,
+		"req": ["image", "from_at", "at"],
+		"opt": {"angle": 0.0, "move_base": false},
+		"doc": "Move or turn an existing prop by image and position. A low base can move with it.",
+	},
 	"pickup":
 	{
 		"grid": false,
@@ -391,8 +398,8 @@ static var TYPES: Dictionary = _all_types()
 const TILE_KEYS := [
 	"floor", "tile", "wall", "edge", "under", "side", "cap", "ceiling", "skin", "rail_tile"
 ]
-## Keys whose values are positions (move shifts these).
-const POINT_KEYS := ["at", "a", "b", "cell"]
+## Keys whose values are positions.
+const POINT_KEYS := ["at", "from_at", "a", "b", "cell"]
 
 
 static func _all_types() -> Dictionary:

@@ -463,10 +463,17 @@ func _music() -> void:
 func _skies() -> void:
 	var index := {}
 	var blob := PackedByteArray()
-	for name: String in SKIES:
+	var names := PackedStringArray(SKIES)
+	for file: String in _sorted_files("assets/tiles", "png"):
+		if file.begins_with("vista_") and file.ends_with("_sky.png"):
+			names.append(file.get_basename())
+	for name: String in names:
 		var image := _image(repo.path_join("assets/tiles/%s.png" % name), Image.FORMAT_RGB8)
 		if image == null:
 			_fail("missing sky " + name)
+			continue
+		if image.get_size() != Vector2i(512, 116):
+			_fail("sky %s must be 512 by 116" % name)
 			continue
 		index[name] = {"offset": blob.size(), "w": image.get_width(), "h": image.get_height()}
 		blob.append_array(image.get_data())

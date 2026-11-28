@@ -242,7 +242,8 @@ static func _shift(o: Dictionary, by: Vector3) -> void:
 		var r: Array = o["rect"]
 		o["rect"] = [float(r[0]) + by.x, float(r[1]) + by.y, float(r[2]) + by.x, float(r[3]) + by.y]
 	for key: String in Source.POINT_KEYS:
-		if o.has(key):
+		# The source of a relocation stays anchored to the original prop.
+		if key != "from_at" and o.has(key):
 			var p: Array = (o[key] as Array).duplicate()
 			p[0] = float(p[0]) + by.x
 			p[1] = float(p[1]) + by.y

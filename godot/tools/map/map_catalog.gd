@@ -273,6 +273,7 @@ static func example(type: String) -> Dictionary:
 		"a": [4, 4],
 		"b": [10, 4],
 		"at": [6.5, 5.5],
+		"from_at": [5.5, 5.5],
 		"cell": [6, 4],
 		"tile": "plaster",
 		"ground": .2,
@@ -295,6 +296,8 @@ static func example(type: String) -> Dictionary:
 		e["name"] = "shells"
 	if type == "ground_mark":
 		e["image"] = "route_mark_hazard"
+	if type == "prop_place":
+		e["image"] = "town_lantern_post"
 	if type == "wall":
 		e["openings"] = [
 			{"id": "front_door", "at": 2.5, "width": 1.0},
@@ -430,6 +433,7 @@ static func write_schema(path: String, result: Dictionary) -> int:
 	var known := {
 		"rect": rect,
 		"at": point,
+		"from_at": point,
 		"a": point,
 		"b": point,
 		"cell": {"type": "array", "items": {"type": "integer"}, "minItems": 2, "maxItems": 2},

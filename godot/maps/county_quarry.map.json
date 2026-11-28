@@ -3,7 +3,7 @@
   "version": 2,
   "id": "county_quarry",
   "base": {"plan": "county_quarry"},
-  "meta": {"layout": 3},
+  "meta": {"layout": 3, "sky": "vista_county_quarry_sky"},
   "objects": [
     {"id": "bench_turnout_pad", "type": "paint", "rect": [60, 39, 68, 45], "floor": "quarry_dust"},
     {"id": "bench_cage_shed_roof", "type": "roof", "at": [63, 39], "w": 4, "d": 4, "kind": "shed", "style": "tin", "eave": 2.57, "pitch": 0.32, "ends": false},

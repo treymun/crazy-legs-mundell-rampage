@@ -3,7 +3,7 @@
   "version": 1,
   "id": "pumpngo",
   "base": {"plan": "pumpngo"},
-  "meta": {"layout": 3},
+  "meta": {"layout": 3, "sky": "vista_pumpngo_sky"},
   "objects": [
     {"id": "service_island_apron", "type": "paint", "rect": [5, 12, 10, 18], "floor": "oil_asphalt"},
     {"id": "service_island_stripe", "type": "wall", "a": [7.5, 12.3], "b": [7.5, 17], "z0": 2.47, "z1": 2.74, "tile": "warning", "thick": 0.09},
@@ -22,7 +22,7 @@
     {"id": "route_lamp_2", "type": "lamp", "at": [10.4, 15.45], "z": 1.62, "reach": 4.3, "amount": 1.06, "rgb": [0.71, 0.85, 1]},
     {"id": "scene_garage_lift", "type": "prop", "name": "pump_service_lift", "at": [26.22, 15.97], "angle": 0, "z": 0},
     {"id": "scene_garage_lift_pedestal", "type": "fixture", "rect": [27.29, 15.43, 27.64, 16.09], "top": 0.55, "side": "diner_steel", "cap": "tin", "bottom": 0},
-    {"id": "scene_garage_service_cart", "type": "prop", "name": "wheelbarrow", "at": [27.35, 14.75], "angle": 90, "z": 0},
+    {"id": "scene_garage_service_cart", "type": "prop", "name": "wheelbarrow", "at": [28.45, 16.65], "angle": 45, "z": 0},
     {"id": "scene_painted_service_return", "type": "paint", "rect": [23, 15, 28, 18], "floor": "oil_asphalt"},
     {"id": "scene_garage_fluorescent", "type": "lamp", "at": [25.67, 16.44], "z": 2.44, "reach": 6.2, "amount": 1.6, "rgb": [0.56, 0.79, 1], "electric": true},
     {"id": "scene_garage_inspection_drop", "type": "lamp", "at": [27.36, 17.22], "z": 1.31, "reach": 4.8, "amount": 1.14, "rgb": [1, 0.59, 0.3], "electric": true},

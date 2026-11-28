@@ -237,6 +237,101 @@ def range_drill_board():
     return 3.25, 2.79
 
 
+def holler_curing_rack():
+    timber = mat(118, 86, 51, planks=5, grime=.60)
+    shake = mat(81, 68, 47, planks=7, grime=.57)
+    leaves = [mat(*colour, grime=.51) for colour in (
+        (121, 79, 38), (161, 102, 48), (189, 137, 64), (126, 116, 49),
+    )]
+    twine = mat(175, 147, 97, grime=.54)
+    paint = mat(234, 198, 135, grime=.40, emit=.16)
+    for x in (-1.56, 1.56):
+        box(.25, .31, 2.79, (x, 0, 1.395), timber)
+        beam((x, 0, 2.08), (x*.72, 0, 2.56), .10, shake)
+    box(3.47, .38, .22, (0, 0, 2.71), timber)
+    for side in (-1, 1):
+        for plank in range(16):
+            x = (plank - 7.5) * .225
+            box(.22, .54, .075, (x, side*.238, 2.99), shake, (-side*25, 0, 0))
+    box(3.56, .12, .11, (0, 0, 3.13), timber)
+    box(2.02, .096, .32, (0, -.291, 2.67), shake)
+    sign_letters("CURING SHED", -.35, 2.67, .245, paint)
+    for side in (-1, 1):
+        for bundle in range(3):
+            x = side * (1.2 + .19*bundle)
+            y = .045 * (-1)**bundle
+            cyl(.018, .30, (x, y, 2.49), twine, seg=8)
+            for fold in range(4):
+                ball(.24, (x + .054*(fold - 1.5), y + .025*fold, 2.12+.055*fold),
+                     leaves[(fold+bundle)%len(leaves)], (.26, .13, 1.1),
+                     (9+fold*8, side*(14+fold*9), fold*22), seg=10)
+    return 3.64, 3.21
+
+
+def landing_fish_scale():
+    timber = mat(94, 75, 58, planks=5, grime=.63)
+    teal = mat(53, 115, 107, metal=.44, grime=.62)
+    iron = rusted_steel()
+    rim = mat(165, 129, 70, metal=.42, grime=.44)
+    dial = mat(224, 210, 161, grime=.30, emit=.21)
+    ink = mat(127, 52, 37, metal=.23, grime=.52)
+    for x in (-1.83, 1.83):
+        box(.34, .44, .13, (x, 0, .065), iron)
+        box(.23, .31, 2.64, (x, 0, 1.43), teal)
+        beam((x, 0, 1.99), (x*.68, 0, 2.68), .11, iron)
+    box(4.02, .33, .23, (0, 0, 2.74), teal)
+    box(2.36, .12, .34, (-.29, -.16, 2.96), timber)
+    sign_letters("FISH WEIGH", -.236, 2.96, .26, dial)
+    cyl(.41, .16, (1.23, -.20, 2.91), rim, (90, 0, 0), seg=28)
+    cyl(.345, .05, (1.23, -.30, 2.91), dial, (90, 0, 0), seg=28)
+    for i in range(11):
+        a = math.radians(215 - 25*i)
+        beam((1.23+.278*math.cos(a), -.333, 2.91+.278*math.sin(a)),
+             (1.23+.315*math.cos(a), -.333, 2.91+.315*math.sin(a)), .014, iron)
+    beam((1.23, -.345, 2.91), (1.06, -.345, 3.095), .024, ink)
+    ball(.042, (1.23, -.352, 2.91), iron, seg=10)
+    for offset in (-.29, .29):
+        beam((1.33, .02, 2.6), (1.33+offset, .02, 1.75), .024, iron)
+    box(.60, .43, .079, (1.33, .02, 1.71), rim)
+    for x in (1.04, 1.62):
+        box(.053, .43, .102, (x, .02, 1.77), iron)
+    return 4.04, 3.34
+
+
+def hub_saucer_crane():
+    iron = rusted_steel()
+    yellow = mat(194, 134, 47, metal=.52, grime=.56)
+    stripe = mat(43, 41, 38, metal=.42, grime=.54)
+    cable = mat(108, 118, 115, metal=.54, grime=.50)
+    beacon = mat(230, 121, 38, emit=.51, grime=.34)
+    white = mat(235, 203, 133, emit=.21, grime=.43)
+    box(.62, .61, .19, (-1.36, 0, .095), iron)
+    for x in (-1.55, -1.17):
+        beam((x, 0, .19), (x, 0, 2.56), .114, yellow)
+    for z in (.46, 1.15, 1.85, 2.54):
+        box(.47, .29, .091, (-1.36, 0, z), yellow)
+        if z < 2:
+            beam((-1.55, 0, z), (-1.17, 0, z + .66), .066, iron)
+    beam((-1.36, 0, 2.52), (1.64, 0, 3.57), .16, yellow)
+    beam((-1.36, 0, 2.79), (1.64, 0, 3.57), .11, yellow)
+    beam((-1.22, 0, 1.79), (.27, 0, 3.07), .13, iron)
+    for i in range(5):
+        x = -.99 + .51*i
+        beam((x, 0, 2.65+.36*(x+1.0)), (x+.22, 0, 2.9+.30*(x+1.0)), .052, cable)
+    box(.90, .39, .37, (-1.13, .085, 2.33), stripe)
+    sign_letters("SALVAGE", -.122, 2.33, .148, white)
+    ball(.097, (-1.26, .065, 2.97), beacon, seg=12)
+    cyl(.13, .104, (1.59, -.035, 3.49), iron, (90, 0, 0), seg=14)
+    cyl(.023, 1.05, (1.59, 0, 2.90), cable, seg=10)
+    cyl(.15, .17, (1.59, 0, 2.35), yellow, seg=14)
+    cyl(.37, .17, (1.59, 0, 2.23), iron, seg=20)
+    for i in range(8):
+        a = i*math.tau/8
+        ball(.038, (1.59+.322*math.cos(a), .322*math.sin(a), 2.306),
+             yellow, seg=8)
+    return 3.87, 3.66
+
+
 MORE.update({
     "quarry_ore_gate": quarry_ore_gate,
     "mill_saw_gantry": mill_saw_gantry,
@@ -250,4 +345,7 @@ MORE.update({
     "feed_grain_auger": feed_grain_auger,
     "grain_transfer_bridge": grain_transfer_bridge,
     "range_drill_board": range_drill_board,
+    "holler_curing_rack": holler_curing_rack,
+    "landing_fish_scale": landing_fish_scale,
+    "hub_saucer_crane": hub_saucer_crane,
 })

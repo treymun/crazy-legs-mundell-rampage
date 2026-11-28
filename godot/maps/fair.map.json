@@ -3,7 +3,7 @@
   "version": 2,
   "id": "fair",
   "base": {"plan": "fair"},
-  "meta": {"layout": 8},
+  "meta": {"layout": 8, "sky": "vista_fair_sky"},
   "objects": [
     {"id": "arcade_walk", "type": "paint", "rect": [60, 33, 69, 42], "floor": "porch"},
     {"id": "arcade_left_post", "type": "fixture", "rect": [60.36, 39.36, 60.64, 39.64], "top": 2.88, "side": "fair_booth"},

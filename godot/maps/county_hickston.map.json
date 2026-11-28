@@ -3,7 +3,7 @@
   "version": 2,
   "id": "county_hickston",
   "base": {"plan": "county_hickston"},
-  "meta": {"layout": 4},
+  "meta": {"layout": 4, "sky": "vista_county_hickston_sky"},
   "objects": [
     {"id": "depot_rally_pad", "type": "paint", "rect": [58, 34, 64, 39], "floor": "tracks"},
     {"id": "depot_resupply_porch_roof", "type": "roof", "at": [57, 34], "w": 4, "d": 5, "kind": "gable", "style": "barn_red", "eave": 2.58, "pitch": 0.32, "ends": false},

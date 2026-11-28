@@ -3,7 +3,7 @@
   "version": 1,
   "id": "bayou",
   "base": {"plan": "bayou"},
-  "meta": {"layout": 7},
+  "meta": {"layout": 7, "sky": "vista_bayou_sky"},
   "objects": [
     {"id": "launch_landing_boards", "type": "paint", "rect": [62, 83, 70, 88], "floor": "bayou_planks"},
     {"id": "bait_landing_shade_roof", "type": "ceiling", "rect": [65.84, 82.84, 71.16, 87.16], "z": 2.43, "tile": "bayou_planks", "light": 0.88},

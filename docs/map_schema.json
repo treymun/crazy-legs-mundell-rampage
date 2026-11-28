@@ -1817,6 +1817,56 @@
             "additionalProperties": false
           },
           {
+            "title": "prop_place",
+            "description": "Move or turn an existing prop by image and position. A low base can move with it.",
+            "type": "object",
+            "required": [
+              "id",
+              "type",
+              "image",
+              "from_at",
+              "at"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]*$"
+              },
+              "type": {
+                "const": "prop_place"
+              },
+              "image": {
+                "type": "string"
+              },
+              "from_at": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 2,
+                "maxItems": 3
+              },
+              "at": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 2,
+                "maxItems": 3
+              },
+              "angle": {
+                "type": "number"
+              },
+              "move_base": {
+                "type": "boolean"
+              }
+            },
+            "patternProperties": {
+              "^_": {}
+            },
+            "additionalProperties": false
+          },
+          {
             "title": "pickup",
             "description": "A pickup lying at `at`.",
             "type": "object",

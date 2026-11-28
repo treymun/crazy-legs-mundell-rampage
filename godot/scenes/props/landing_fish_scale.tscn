@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/view3d/prop_view.gd" id="1_5lg4o"]
+[ext_resource type="PackedScene" path="res://assets3d/props/landing_fish_scale.glb" id="2_syt5x"]
+
+[node name="LandingFishScale" type="Node3D" unique_id=1099149997]
+script = ExtResource("1_5lg4o")
+prop = "landing_fish_scale"
+
+[node name="Model" type="Node3D" parent="." unique_id=1336472781 instance=ExtResource("2_syt5x")]

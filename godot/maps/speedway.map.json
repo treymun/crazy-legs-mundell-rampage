@@ -3,7 +3,7 @@
   "version": 2,
   "id": "speedway",
   "base": {"plan": "speedway"},
-  "meta": {"layout": 7},
+  "meta": {"layout": 7, "sky": "vista_speedway_sky"},
   "objects": [
     {"id": "scrutineering_asphalt", "type": "paint", "rect": [8, 94, 15, 99], "floor": "oil_asphalt"},
     {"id": "scrutineering_jersey_barrier", "type": "fixture", "rect": [9.82, 97.15, 11.18, 97.85], "top": 1.5, "side": "quarry_iron", "cap": "concrete"},
@@ -19,8 +19,8 @@
     {"id": "hauler_tool_cover", "type": "fixture", "rect": [41.14, 94.14, 41.86, 94.86], "top": 1.01, "side": "crash_wall", "cap": "tin"},
     {"id": "hauler_service_step", "type": "stairs", "rect": [6.1, 18.4, 7.8, 23.8], "from": 0, "to": 2.7, "toward": "n", "tile": "steel_mesh", "edge": "quarry_iron"},
     {"id": "hauler_tire_cover", "type": "fixture", "rect": [44.14, 92.14, 44.86, 92.86], "top": 0.8, "side": "tire_wall", "cap": "tin"},
-    {"id": "scrutineering_tech_beacon", "type": "prop", "name": "speedway_tech_board", "at": [14.55, 97.4], "angle": -12},
-    {"id": "scrutineering_tech_beacon_base", "type": "fixture", "rect": [14.34, 97.19, 14.76, 97.61], "top": 0.17, "side": "concrete", "cap": "concrete"},
+    {"id": "scrutineering_tech_beacon", "type": "prop", "name": "speedway_tech_board", "at": [14.55, 97.74], "angle": -12},
+    {"id": "scrutineering_tech_beacon_base", "type": "fixture", "rect": [14.34, 97.53, 14.76, 97.95], "top": 0.17, "side": "concrete", "cap": "concrete"},
     {"id": "truck_lot_chock_cart", "type": "fixture", "rect": [39.14, 87.14, 39.86, 87.86], "top": 1.04, "side": "tire_wall", "cap": "tin"},
     {"id": "crusher_pit_tow_box", "type": "fixture", "rect": [138.14, 28.14, 138.86, 28.86], "top": 1.04, "side": "junk_stack", "cap": "tin"},
     {"id": "route_board", "type": "sign", "image": "route_board_speedway", "at": [15.63, 96.56], "z": 2.18, "height": 0.45, "angle": 0, "hung": true, "glow": true},
@@ -37,6 +37,8 @@
     {"id": "scene_timing_red", "type": "lamp", "at": [41.25, 91.12], "z": 2.55, "reach": 6.8, "amount": 1.55, "rgb": [1, 0.33, 0.23], "electric": true},
     {"id": "scene_bay_work_light", "type": "lamp", "at": [39.25, 89.55], "z": 2.07, "reach": 5, "amount": 1.12, "rgb": [0.6, 0.81, 1], "electric": true},
     {"id": "scene_timing_entries", "type": "ground_mark", "image": "route_mark_pit", "at": [40.5, 93.15], "angle": -90, "reach": 1.19, "width": 0.58},
-    {"id": "scene_lane_coot", "type": "enemy_start", "enemy": "lane-coot", "at": [93.5, 18.65]}
+    {"id": "scene_lane_coot", "type": "enemy_start", "enemy": "lane-coot", "at": [93.5, 18.65]},
+    {"id": "scrap_lane_hubcap_rack", "type": "prop_place", "image": "town_hubcap_board", "from_at": [135, 41.94], "at": [134.15, 42.08], "angle": 0},
+    {"id": "hauler_pit_tool_chest", "type": "prop_place", "image": "town_tool_chest", "from_at": [6.5, 20.5], "at": [5.35, 20.5], "move_base": true}
   ]
 }

@@ -4,7 +4,7 @@
   "id": "feedstore",
   "size": [28, 22],
   "border": "hedgerow",
-  "meta": {"title": "MUNDELL FEED & SEED", "sky": "sky", "layout": 2, "intro": "BILLY PARKED HIS TRUCK UNDER THE GRAIN CHUTE. HELP HIM OUT."},
+  "meta": {"title": "MUNDELL FEED & SEED", "sky": "vista_feedstore_sky", "layout": 2, "intro": "BILLY PARKED HIS TRUCK UNDER THE GRAIN CHUTE. HELP HIM OUT."},
   "districts": [{"id": "outside", "name": "FEED YARD"}, {"id": "store", "name": "FEED STORE", "tint": [1, 0.94, 0.84]}, {"id": "office", "name": "OFFICE", "tint": [0.92, 0.96, 1]}],
   "spawn": {"at": [3.5, 18.5], "angle": -40},
   "objects": [

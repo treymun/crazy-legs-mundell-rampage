@@ -333,6 +333,8 @@ static func _apply(b, o: Dictionary, ctx: Dictionary) -> void:
 			)
 		"prop":
 			_prop(b, v, o.has("angle"))
+		"prop_place":
+			_prop_place(b, v, o.has("angle"), ctx["issues"])
 		"sign":
 			var at := _v(v["at"])
 			var lift := float(v["z"]) - _ground(b, at)
@@ -451,6 +453,42 @@ static func _prop(b, v: Dictionary, has_angle: bool) -> void:
 		options["plane"] = deg_to_rad(float(v["angle"]))
 		options["hung"] = true
 	b.town(name, at.x, at.y, options)
+
+
+## Relocate a native prop without rebuilding its appearance or interaction.
+static func _prop_place(b, v: Dictionary, has_angle: bool, issues: Array) -> void:
+	var from_at := _v(v["from_at"])
+	var at := _v(v["at"]).snapped(Vector2(.01, .01))
+	var matches: Array[Dictionary] = []
+	for prop: Dictionary in b.billboards:
+		if prop["image"] == v["image"] and Vector2(prop["x"], prop["y"]).distance_to(from_at) < .03:
+			matches.append(prop)
+	if matches.size() != 1:
+		issues.append(
+			_issue("prop_match", v["id"], "Expected one %s at %s" % [v["image"], from_at])
+		)
+		return
+	var prop: Dictionary = matches[0]
+	if v["move_base"]:
+		var origin := Vector2(prop["x"], prop["y"])
+		var bases: Array[Array] = []
+		for f: Array in b.fixtures:
+			var center := Vector2((f[0] + f[2]) * .5, (f[1] + f[3]) * .5)
+			if f[4] <= .05 and center.distance_to(origin) < .015:
+				bases.append(f)
+		if bases.size() != 1:
+			issues.append(_issue("prop_base", v["id"], "Expected one low base at %s" % origin))
+			return
+		var base := bases[0]
+		var delta := at - origin
+		for i in [0, 2]:
+			base[i] = snappedf(base[i] + delta.x, .01)
+			base[i + 1] = snappedf(base[i + 1] + delta.y, .01)
+	prop["x"] = snappedf(at.x, .01)
+	prop["y"] = snappedf(at.y, .01)
+	if has_angle:
+		prop["plane"] = deg_to_rad(float(v["angle"]))
+		prop["hung"] = true
 
 
 ## A passage along cell centres: each straight leg a room `width` cells wide.

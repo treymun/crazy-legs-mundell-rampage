@@ -3,10 +3,10 @@
   "version": 1,
   "id": "county_bayou",
   "base": {"plan": "county_bayou"},
-  "meta": {"layout": 3},
+  "meta": {"layout": 3, "sky": "vista_county_bayou_sky"},
   "objects": [
-    {"id": "mud_flat_wick_post", "type": "prop", "name": "lantern_post", "at": [24.55, 12.38]},
-    {"id": "mud_flat_tie_off", "type": "prop", "name": "lantern_post", "at": [31.58, 12.38]},
+    {"id": "mud_flat_wick_post", "type": "prop", "name": "lantern_post", "at": [24.55, 12.38], "z": -0.48},
+    {"id": "mud_flat_tie_off", "type": "prop", "name": "lantern_post", "at": [31.58, 12.38], "z": -0.48},
     {"id": "mud_flat_lantern_pool", "type": "light", "at": [27.5, 11.5], "reach": 4.3, "amount": 0.31},
     {"id": "mud_flat_lookout_boarding", "type": "paint", "rect": [22, 10, 24, 13], "floor": "bayou_planks"},
     {"id": "mud_flat_float_storage", "type": "prop", "name": "net_rack", "at": [23.5, 9.8]},

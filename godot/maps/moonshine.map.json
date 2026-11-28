@@ -3,7 +3,7 @@
   "version": 2,
   "id": "moonshine",
   "base": {"plan": "moonshine"},
-  "meta": {"layout": 3},
+  "meta": {"layout": 3, "sky": "vista_moonshine_sky"},
   "objects": [
     {"id": "farm_truck_pullout", "type": "paint", "rect": [5, 89, 10, 93], "floor": "gravel"},
     {"id": "farm_firewood_cover", "type": "fixture", "rect": [6.99, 90.08, 8.01, 90.92], "top": 1.18, "side": "barn", "cap": "wood"},

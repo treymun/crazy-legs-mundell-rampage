@@ -3,7 +3,7 @@
   "version": 1,
   "id": "quarry",
   "base": {"plan": "quarry"},
-  "meta": {"layout": 8},
+  "meta": {"layout": 8, "sky": "vista_quarry_sky"},
   "objects": [
     {"id": "truck_scale_entry", "type": "paint", "rect": [67, 79, 72, 84], "floor": "quarry_dust"},
     {"id": "weigh_station_barrel", "type": "prop", "name": "burn_barrel", "at": [69.5, 82.6]},

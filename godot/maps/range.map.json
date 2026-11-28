@@ -3,7 +3,7 @@
   "version": 2,
   "id": "range",
   "base": {"plan": "range"},
-  "meta": {"layout": 6},
+  "meta": {"layout": 6, "sky": "vista_range_sky"},
   "objects": [
     {"id": "instruction_bench_floor", "type": "paint", "rect": [61, 77, 70, 81], "floor": "porch"},
     {"id": "range_instruction_shelter_roof", "type": "roof", "at": [61, 77], "w": 9, "d": 4, "kind": "gable", "style": "plank", "eave": 2.7, "pitch": 0.32, "ends": false, "variant": 2},
@@ -30,6 +30,15 @@
     {"id": "scene_range_drill_sawhorse", "type": "prop", "name": "sawhorse", "at": [64.95, 65.6], "angle": 90, "z": 0},
     {"id": "scene_timer_bench", "type": "lamp", "at": [63.4, 67.7], "z": 2.4, "reach": 6.2, "amount": 1.32, "rgb": [1, 0.68, 0.3], "electric": true},
     {"id": "scene_drill_goal_wash", "type": "lamp", "at": [63.72, 65.85], "z": 1.65, "reach": 4.5, "amount": 1.04, "rgb": [0.66, 0.84, 1], "electric": true},
-    {"id": "scene_bullpen_wait", "type": "ground_mark", "image": "route_mark_hazard", "at": [63.23, 69.53], "angle": -90, "reach": 1.1, "width": 0.46}
+    {"id": "scene_bullpen_wait", "type": "ground_mark", "image": "route_mark_hazard", "at": [63.23, 69.53], "angle": -90, "reach": 1.1, "width": 0.46},
+    {"id": "yard_line_floodlight_10", "type": "prop_place", "image": "town_range_floodlight", "from_at": [10.5, 51.6], "at": [11.5, 51.45]},
+    {"id": "yard_line_floodlight_20", "type": "prop_place", "image": "town_range_floodlight", "from_at": [20.5, 51.6], "at": [21.5, 51.45]},
+    {"id": "yard_line_floodlight_30", "type": "prop_place", "image": "town_range_floodlight", "from_at": [30.5, 51.6], "at": [31.5, 51.45]},
+    {"id": "yard_line_floodlight_42", "type": "prop_place", "image": "town_range_floodlight", "from_at": [42.5, 51.6], "at": [43.5, 51.45]},
+    {"id": "yard_line_floodlight_50", "type": "prop_place", "image": "town_range_floodlight", "from_at": [50.5, 51.6], "at": [51.5, 51.45]},
+    {"id": "yard_line_floodlight_60", "type": "prop_place", "image": "town_range_floodlight", "from_at": [60.5, 51.6], "at": [61.5, 51.45]},
+    {"id": "yard_line_floodlight_70", "type": "prop_place", "image": "town_range_floodlight", "from_at": [70.5, 51.6], "at": [71.5, 51.45]},
+    {"id": "tin_targets_west_floodlight", "type": "prop_place", "image": "town_range_floodlight", "from_at": [1.6, 59.6], "at": [2.45, 60.5], "angle": 180},
+    {"id": "tin_targets_east_floodlight", "type": "prop_place", "image": "town_range_floodlight", "from_at": [97.4, 59.6], "at": [96.55, 60.5], "angle": 180}
   ]
 }

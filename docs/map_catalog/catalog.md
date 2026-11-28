@@ -36,6 +36,7 @@ Made by `godot --headless --path godot --script res://tools/map.gd -- catalog`; 
 | `ground_mark` | 1 | no | image, at | An unobstructing floor decal. Angle turns east to south, reach and width are half extents. | `{"id": "example_ground_mark", "type": "ground_mark", "image": "route_mark_hazard", "at": [6.5, 5.5]}` |
 | `enemy` | 1 | no | kind, at | A hand of `kind` (enemies.cfg) standing at `at`, on the floor at or under z. | `{"id": "example_enemy", "type": "enemy", "kind": "billy", "at": [6.5, 5.5]}` |
 | `enemy_start` | 1 | no | enemy, at | Move an existing enemy by id, keeping its kind, patrol and encounter assignments. | `{"id": "example_enemy_start", "type": "enemy_start", "enemy": "yard_billy", "at": [6.5, 5.5]}` |
+| `prop_place` | 1 | no | image, from_at, at | Move or turn an existing prop by image and position. A low base can move with it. | `{"id": "example_prop_place", "type": "prop_place", "image": "town_lantern_post", "from_at": [5.5, 5.5], "at": [6.5, 5.5]}` |
 | `pickup` | 1 | no | name, at | A pickup lying at `at`. | `{"id": "example_pickup", "type": "pickup", "name": "shells", "at": [6.5, 5.5]}` |
 | `station` | 1 | no | at, label | An objective: a quest station used at `at`; `opens` door cells; `prop` a town_quest_<name>. | `{"id": "example_station", "type": "station", "at": [6.5, 5.5], "label": "THROW THE RELAY"}` |
 | `exit` | 1 | no | at, label | The level's exit (extraction) at `at`, open once `shutdown` is done. | `{"id": "example_exit", "type": "exit", "at": [6.5, 5.5], "label": "THROW THE RELAY"}` |
@@ -449,6 +450,8 @@ Each kit piece also takes at, w, d, face, turn, mirror, style, variant and distr
 | ![](thumbs/prop_headrig.png) | `headrig` | prop, 2.14 high, 3.95 wide |
 | ![](thumbs/prop_heron.png) | `heron` | prop, 1.32 high, 0.85 wide |
 | ![](thumbs/prop_high_striker.png) | `high_striker` | prop, 3.28 high, 0.8 wide |
+| ![](thumbs/prop_holler_curing_rack.png) | `holler_curing_rack` | prop, 3.41 high, 3.64 wide |
+| ![](thumbs/prop_hub_saucer_crane.png) | `hub_saucer_crane` | prop, 3.48 high, 3.39 wide |
 | ![](thumbs/prop_hubcap_board.png) | `hubcap_board` | prop, 1.0 high, 1.84 wide |
 | ![](thumbs/prop_hung_lantern.png) | `hung_lantern` | prop, 0.57 high, 0.2 wide |
 | ![](thumbs/prop_hung_pickup.png) | `hung_pickup` | prop, 1.85 high, 2.43 wide |
@@ -458,6 +461,7 @@ Each kit piece also takes at, w, d, face, turn, mirror, style, variant and distr
 | ![](thumbs/prop_jug_stack_broken.png) | `jug_stack_broken` | prop, 0.58 high, 1.11 wide |
 | ![](thumbs/prop_jukebox_rig.png) | `jukebox_rig` | prop, 2.05 high, 1.7 wide |
 | ![](thumbs/prop_junk_bench.png) | `junk_bench` | prop, 2.05 high, 1.86 wide |
+| ![](thumbs/prop_landing_fish_scale.png) | `landing_fish_scale` | prop, 3.35 high, 3.74 wide |
 | ![](thumbs/prop_lantern_post.png) | `lantern_post` | prop, 1.6 high, 0.45 wide |
 | ![](thumbs/prop_laundry.png) | `laundry` | prop, 0.93 high, 2.6 wide |
 | ![](thumbs/prop_log_loader.png) | `log_loader` | prop, 2.58 high, 3.7 wide |

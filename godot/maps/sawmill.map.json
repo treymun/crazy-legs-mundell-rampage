@@ -3,7 +3,7 @@
   "version": 2,
   "id": "sawmill",
   "base": {"plan": "sawmill"},
-  "meta": {"layout": 10},
+  "meta": {"layout": 10, "sky": "vista_sawmill_sky"},
   "objects": [
     {"id": "grading_asphalt", "type": "paint", "rect": [61, 73, 70, 79], "floor": "mill_grit"},
     {"id": "lumber_grading_shed_roof", "type": "roof", "at": [65, 74], "w": 5, "d": 4, "kind": "gable", "style": "tin", "eave": 2.88, "pitch": 0.32, "ends": false},
@@ -33,6 +33,7 @@
     {"id": "scene_chain_task_light", "type": "lamp", "at": [108.4, 39.3], "z": 2.36, "reach": 6.5, "amount": 1.5, "rgb": [1, 0.72, 0.33], "electric": true},
     {"id": "scene_sorting_cold_lamp", "type": "lamp", "at": [110.45, 36.9], "z": 2.04, "reach": 5, "amount": 1.05, "rgb": [0.5, 0.83, 0.8], "electric": true},
     {"id": "scene_sorting_sawdust", "type": "ground_mark", "image": "detail_wear_grain", "at": [106.2, 39.25], "angle": 0, "reach": 1.8, "width": 0.46},
-    {"id": "scene_shed_guard", "type": "enemy_start", "enemy": "shed-guard", "at": [40.25, 18.35]}
+    {"id": "scene_shed_guard", "type": "enemy_start", "enemy": "shed-guard", "at": [40.25, 18.35]},
+    {"id": "south_yard_log_loader", "type": "prop_place", "image": "town_log_loader", "from_at": [45.5, 82.5], "at": [49.3, 80.4], "move_base": true}
   ]
 }

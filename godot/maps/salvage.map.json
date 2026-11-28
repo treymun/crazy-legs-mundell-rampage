@@ -3,7 +3,7 @@
   "version": 1,
   "id": "salvage",
   "base": {"plan": "salvage"},
-  "meta": {"layout": 4},
+  "meta": {"layout": 4, "sky": "vista_salvage_sky"},
   "objects": [
     {"id": "inspection_pad", "type": "paint", "rect": [44, 22, 49, 27], "floor": "oil_asphalt"},
     {"id": "inspection_baffle", "type": "fixture", "rect": [45.94, 22.98, 47.16, 25.24], "top": 1.64, "side": "junk_stack", "cap": "tin"},
