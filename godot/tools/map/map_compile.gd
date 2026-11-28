@@ -357,6 +357,21 @@ static func _apply(b, o: Dictionary, ctx: Dictionary) -> void:
 			b.enemy(String(v["kind"]), at.x, at.y, id, v["route"])
 			if float(v["z"]) > 0.0:
 				b.enemies[b.enemies.size() - 1]["z"] = float(v["z"])
+		"enemy_start":
+			var at := _v(v["at"])
+			var enemy_id := String(v["enemy"])
+			var found := false
+			for enemy: Dictionary in b.enemies:
+				if enemy["id"] != enemy_id:
+					continue
+				enemy["x"] = snappedf(at.x, .01)
+				enemy["y"] = snappedf(at.y, .01)
+				if o.has("z"):
+					enemy["z"] = float(v["z"])
+				found = true
+				break
+			if not found:
+				ctx["issues"].append(_issue("no_enemy", id, "no enemy called %s" % enemy_id))
 		"pickup":
 			var at := _v(v["at"])
 			b.pickup(String(v["name"]), at.x, at.y, float(v["z"]))

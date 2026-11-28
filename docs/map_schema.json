@@ -1779,6 +1779,44 @@
             "additionalProperties": false
           },
           {
+            "title": "enemy_start",
+            "description": "Move an existing enemy by id, keeping its kind, patrol and encounter assignments.",
+            "type": "object",
+            "required": [
+              "id",
+              "type",
+              "enemy",
+              "at"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]*$"
+              },
+              "type": {
+                "const": "enemy_start"
+              },
+              "enemy": {
+                "type": "string"
+              },
+              "at": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 2,
+                "maxItems": 3
+              },
+              "z": {
+                "type": "number"
+              }
+            },
+            "patternProperties": {
+              "^_": {}
+            },
+            "additionalProperties": false
+          },
+          {
             "title": "pickup",
             "description": "A pickup lying at `at`.",
             "type": "object",

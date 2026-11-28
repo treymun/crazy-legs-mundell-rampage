@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/view3d/prop_view.gd" id="1_3ne6m"]
+[ext_resource type="PackedScene" path="res://assets3d/props/fair_ticket_crown.glb" id="2_64bon"]
+
+[node name="FairTicketCrown" type="Node3D" unique_id=902424112]
+script = ExtResource("1_3ne6m")
+prop = "fair_ticket_crown"
+
+[node name="Model" type="Node3D" parent="." unique_id=1510381384 instance=ExtResource("2_64bon")]

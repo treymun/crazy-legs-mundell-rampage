@@ -27,7 +27,7 @@
     {"id": "loft_billy", "type": "enemy", "kind": "billy", "at": [13.5, 6.8], "z": 1.7},
     {"id": "stock_billy", "type": "enemy", "kind": "billy", "at": [12.5, 6]},
     {"id": "dock_billy", "type": "enemy", "kind": "billy", "at": [21, 11], "z": 0.9},
-    {"id": "yard_billy", "type": "enemy", "kind": "billy", "at": [22.5, 15.5]},
+    {"id": "yard_billy", "type": "enemy", "kind": "billy", "at": [23.5, 14.7]},
     {"id": "loft_shells", "type": "pickup", "name": "shells", "at": [11, 7.3], "z": 1.7},
     {"id": "office_beer", "type": "pickup", "name": "beer", "at": [20, 4.5]},
     {"id": "stock_pallets", "type": "prop", "name": "pallet_stack", "at": [13.5, 9.8]},
@@ -39,7 +39,7 @@
     {"id": "chute_inspection_floor", "type": "paint", "rect": [20, 13, 25, 18], "floor": "tracks"},
     {"id": "chute_inspection_sack_stack", "type": "fixture", "rect": [23.14, 15.98, 23.86, 17.02], "top": 1.04, "side": "feed", "cap": "porch"},
     {"id": "chute_inspection_tools", "type": "fixture", "rect": [21.14, 14.14, 21.86, 14.86], "top": 0.95, "side": "mill_tin", "cap": "tin"},
-    {"id": "chute_inspection_supply_cart", "type": "prop", "name": "wheelbarrow", "at": [24.6, 14.3]},
+    {"id": "chute_inspection_supply_cart", "type": "prop", "name": "wheelbarrow", "at": [24.65, 15.25], "angle": -56},
     {"id": "chute_inspection_frame", "type": "wall", "a": [22.4, 14.5], "b": [22.4, 17.5], "z0": 2.42, "z1": 2.81, "tile": "mill_tin", "thick": 0.14},
     {"id": "chute_inspection_frame_north", "type": "fixture", "rect": [22.38, 14.38, 22.62, 14.62], "top": 2.8, "side": "mill_tin", "cap": "tin"},
     {"id": "chute_inspection_frame_south", "type": "fixture", "rect": [22.38, 17.38, 22.62, 17.62], "top": 2.8, "side": "mill_tin", "cap": "tin"},
@@ -51,6 +51,14 @@
     {"id": "route_guide_3", "type": "ground_mark", "image": "route_mark_chalk", "at": [11.5, 6.1], "angle": 0, "reach": 1.02, "width": 0.52, "z": 1.7},
     {"id": "route_lamp_1", "type": "lamp", "at": [19.16, 12.02], "z": 2.22, "reach": 5.7, "amount": 1.55, "rgb": [1, 0.72, 0.41]},
     {"id": "route_lamp_2", "type": "lamp", "at": [11.64, 5.45], "z": 2.62, "reach": 4, "amount": 1.1, "rgb": [1, 0.72, 0.41]},
-    {"id": "route_yard_walk", "type": "paint", "rect": [17, 15, 20, 19], "floor": "gravel"}
+    {"id": "route_yard_walk", "type": "paint", "rect": [17, 15, 20, 19], "floor": "gravel"},
+    {"id": "scene_transfer_walk", "type": "paint", "rect": [20, 13, 23, 17], "floor": "gravel"},
+    {"id": "scene_grain_counterweight", "type": "prop", "name": "feed_grain_auger", "at": [22.3, 12.3], "angle": -5, "z": 0},
+    {"id": "scene_grain_jib_base", "type": "fixture", "rect": [20.69, 12.13, 21.17, 12.5], "top": 0.49, "side": "barn", "cap": "wood", "bottom": 0},
+    {"id": "scene_grain_counterweight_spares", "type": "prop", "name": "pallet_stack", "at": [23.9, 12], "angle": 6, "z": 0},
+    {"id": "scene_grain_yard_lamp", "type": "lamp", "at": [21.73, 12.8], "z": 2.65, "reach": 5.7, "amount": 1.42, "rgb": [1, 0.67, 0.34], "electric": true},
+    {"id": "scene_grain_loft_window", "type": "lamp", "at": [19.5, 11.5], "z": 2.06, "reach": 4.6, "amount": 1.22, "rgb": [0.55, 0.76, 1], "electric": true},
+    {"id": "scene_grain_spillage", "type": "ground_mark", "image": "detail_wear_grain", "at": [21.9, 13.05], "angle": 38, "reach": 1.32, "width": 0.43},
+    {"id": "scene_dock_side_stairs", "type": "stairs", "rect": [22, 10.15, 24.6, 11.6], "from": 0, "to": 0.9, "toward": "w", "tile": "porch", "edge": "barn"}
   ]
 }

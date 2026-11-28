@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/view3d/prop_view.gd" id="1_imc2e"]
+[ext_resource type="PackedScene" path="res://assets3d/props/feed_grain_auger.glb" id="2_ju1qt"]
+
+[node name="FeedGrainAuger" type="Node3D" unique_id=1686820647]
+script = ExtResource("1_imc2e")
+prop = "feed_grain_auger"
+
+[node name="Model" type="Node3D" parent="." unique_id=2143032902 instance=ExtResource("2_ju1qt")]

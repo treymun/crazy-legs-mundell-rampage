@@ -391,6 +391,8 @@ static func _rename(doc: Dictionary, rest: Array) -> String:
 		return "an object %s exists already" % rest[1]
 	doc["objects"][i]["id"] = String(rest[1])
 	for o in doc["objects"]:
+		if o is Dictionary and o.get("type") == "enemy_start" and o.get("enemy") == rest[0]:
+			o["enemy"] = String(rest[1])
 		if o is Dictionary and o.has("objects"):
 			var names: Array = o["objects"]
 			for k in names.size():

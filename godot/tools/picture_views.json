@@ -954,5 +954,77 @@
   "unlock": true,
   "x": 11.6,
   "y": 101.25
+ },
+ {
+  "actors": [],
+  "angle": -1.17809729035646,
+  "level": "fair",
+  "motion": 2,
+  "pitch": 20,
+  "tag": "encounter_fair",
+  "unlock": true,
+  "x": 61.62,
+  "y": 68.92,
+  "z": 0.0
+ },
+ {
+  "actors": [],
+  "angle": 0.78539807910375,
+  "level": "quarry",
+  "motion": 2,
+  "pitch": 30,
+  "tag": "encounter_quarry",
+  "unlock": true,
+  "x": 94.55,
+  "y": 24.42,
+  "z": 0.48
+ },
+ {
+  "actors": [],
+  "angle": -1.9634954135768,
+  "level": "bayou",
+  "motion": 2,
+  "pitch": 28,
+  "tag": "encounter_bayou",
+  "unlock": true,
+  "x": 20.7,
+  "y": 56.71,
+  "z": 0.0
+ },
+ {
+  "actors": [],
+  "angle": -1.5707963267948966,
+  "level": "speedway",
+  "motion": 2,
+  "pitch": 30,
+  "tag": "encounter_speedway",
+  "unlock": true,
+  "x": 40.5,
+  "y": 97.5,
+  "z": 0
+ },
+ {
+  "actors": [],
+  "angle": 3.141592653589793,
+  "level": "mothership",
+  "motion": 2,
+  "pitch": 38,
+  "tag": "encounter_mothership",
+  "unlock": true,
+  "x": 89.68,
+  "y": 50.5,
+  "z": -0.48
+ },
+ {
+  "actors": [],
+  "angle": -1.57079628308351,
+  "level": "holler",
+  "motion": 2,
+  "pitch": 32,
+  "tag": "encounter_holler",
+  "unlock": true,
+  "x": 26.35,
+  "y": 52.45,
+  "z": 0.0
  }
 ]

@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/view3d/prop_view.gd" id="1_5835h"]
+[ext_resource type="PackedScene" path="res://assets3d/props/mill_saw_gantry.glb" id="2_dp66n"]
+
+[node name="MillSawGantry" type="Node3D" unique_id=1629715545]
+script = ExtResource("1_5835h")
+prop = "mill_saw_gantry"
+
+[node name="Model" type="Node3D" parent="." unique_id=1692628312 instance=ExtResource("2_dp66n")]

@@ -22,6 +22,13 @@
     {"id": "route_guide_3", "type": "ground_mark", "image": "route_mark_chalk", "at": [19.7, 24.2], "angle": 0, "reach": 1.02, "width": 0.52},
     {"id": "route_guide_4", "type": "ground_mark", "image": "route_mark_chalk", "at": [22.9, 24.35], "angle": 0, "reach": 1.02, "width": 0.52},
     {"id": "route_lamp_1", "type": "lamp", "at": [18.8, 27.38], "z": 2.04, "reach": 4.75, "amount": 1.05, "rgb": [1, 0.73, 0.46]},
-    {"id": "route_lamp_2", "type": "lamp", "at": [22.3, 25.1], "z": 1.62, "reach": 4.5, "amount": 0.9, "rgb": [1, 0.73, 0.46]}
+    {"id": "route_lamp_2", "type": "lamp", "at": [22.3, 25.1], "z": 1.62, "reach": 4.5, "amount": 0.9, "rgb": [1, 0.73, 0.46]},
+    {"id": "scene_laundry_walk", "type": "paint", "rect": [18, 12, 24, 17], "floor": "porch"},
+    {"id": "scene_washing_line", "type": "prop", "name": "laundry", "at": [20.8, 13.2], "angle": 0, "z": 0},
+    {"id": "scene_laundry_wash_tubs", "type": "prop", "name": "mash_barrel", "at": [22.65, 13.5], "angle": -4, "z": 0},
+    {"id": "scene_porch_laundry_bins", "type": "fixture", "rect": [18.19, 12.2, 18.91, 12.9], "top": 0.78, "side": "kit_clapboard", "cap": "wood", "bottom": 0},
+    {"id": "scene_trailer_laundry_amber", "type": "lamp", "at": [19.2, 13.45], "z": 1.8, "reach": 5.2, "amount": 1.3, "rgb": [1, 0.72, 0.37], "electric": true},
+    {"id": "scene_trailer_blue_tv", "type": "lamp", "at": [22.6, 14.25], "z": 1.51, "reach": 4.85, "amount": 1.04, "rgb": [0.48, 0.72, 1], "electric": true},
+    {"id": "scene_trailer_lane", "type": "ground_mark", "image": "detail_wear_silt", "at": [20.4, 15.45], "angle": 0, "reach": 1.45, "width": 0.44}
   ]
 }

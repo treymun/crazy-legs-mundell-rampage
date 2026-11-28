@@ -35,6 +35,16 @@
     {"id": "route_guide_3", "type": "ground_mark", "image": "route_mark_fair", "at": [65.4, 33.1], "angle": -90, "reach": 1.02, "width": 0.52},
     {"id": "route_guide_4", "type": "ground_mark", "image": "route_mark_fair", "at": [103.65, 32.65], "angle": -90, "reach": 1.02, "width": 0.52},
     {"id": "route_lamp_1", "type": "lamp", "at": [64.6, 40.32], "z": 2.36, "reach": 5.4, "amount": 1.5, "rgb": [1, 0.5, 0.55]},
-    {"id": "route_lamp_2", "type": "lamp", "at": [66.4, 36.9], "z": 2.25, "reach": 4.8, "amount": 1.2, "rgb": [1, 0.5, 0.55]}
+    {"id": "route_lamp_2", "type": "lamp", "at": [66.4, 36.9], "z": 2.25, "reach": 4.8, "amount": 1.2, "rgb": [1, 0.5, 0.55]},
+    {"id": "scene_sideshow_aisle", "type": "paint", "rect": [61, 61, 68, 65], "floor": "fair_gravel"},
+    {"id": "scene_ticket_crown", "type": "prop", "name": "fair_ticket_crown", "at": [64.3, 62.45], "angle": 0, "z": 0},
+    {"id": "scene_ticket_crown_west", "type": "fixture", "rect": [62.47, 62.3, 62.78, 62.61], "top": 0.54, "side": "fair_booth", "cap": "fair_booth", "bottom": 0},
+    {"id": "scene_ticket_crown_east", "type": "fixture", "rect": [65.44, 62.27, 66.14, 62.65], "top": 0.54, "side": "fair_booth", "cap": "fair_booth", "bottom": 0},
+    {"id": "scene_teddy_prizes", "type": "prop", "name": "prize_bear", "at": [61.48, 62.35], "angle": 17, "z": 0},
+    {"id": "scene_lost_balloons", "type": "prop", "name": "balloons", "at": [67.5, 61.31], "angle": -17, "z": 0},
+    {"id": "scene_crown_bulbs", "type": "lamp", "at": [64.35, 62.99], "z": 2.7, "reach": 6.5, "amount": 1.45, "rgb": [1, 0.42, 0.5], "electric": true},
+    {"id": "scene_sideshow_blue", "type": "lamp", "at": [66.35, 61.95], "z": 1.76, "reach": 5.3, "amount": 1.15, "rgb": [0.5, 0.63, 1], "electric": true},
+    {"id": "scene_sideshow_tears", "type": "ground_mark", "image": "route_mark_fair", "at": [64.3, 65.5], "angle": -90, "reach": 1.15, "width": 0.54},
+    {"id": "scene_wave_guard", "type": "enemy_start", "enemy": "wave-guard", "at": [69.5, 19.5]}
   ]
 }

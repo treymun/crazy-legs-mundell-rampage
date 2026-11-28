@@ -22,6 +22,13 @@
     {"id": "route_guide_3", "type": "ground_mark", "image": "route_mark_hazard", "at": [38.8, 25.5], "angle": 180, "reach": 1.02, "width": 0.52},
     {"id": "route_guide_4", "type": "ground_mark", "image": "route_mark_hazard", "at": [33, 25.67], "angle": 0, "reach": 1.02, "width": 0.52},
     {"id": "route_lamp_1", "type": "lamp", "at": [47.1, 24.6], "z": 2.33, "reach": 5.25, "amount": 1.35, "rgb": [0.62, 0.91, 1]},
-    {"id": "route_lamp_2", "type": "lamp", "at": [35.55, 24.75], "z": 1.72, "reach": 4.7, "amount": 1.05, "rgb": [0.62, 0.91, 1]}
+    {"id": "route_lamp_2", "type": "lamp", "at": [35.55, 24.75], "z": 1.72, "reach": 4.7, "amount": 1.05, "rgb": [0.62, 0.91, 1]},
+    {"id": "scene_tow_turnout", "type": "paint", "rect": [26, 22, 33, 26], "floor": "oil_asphalt"},
+    {"id": "scene_scrap_hoist", "type": "prop", "name": "county_tow_jib", "at": [30.2, 23.2], "angle": 180, "z": 0},
+    {"id": "scene_scrap_hoist_foot", "type": "fixture", "rect": [31.25, 22.89, 31.87, 23.51], "top": 1.12, "side": "junk_stack", "cap": "tin", "bottom": 0},
+    {"id": "scene_tow_axles", "type": "prop", "name": "tire_stack", "at": [29.22, 22.3], "angle": 21, "z": 0},
+    {"id": "scene_hot_cutting_light", "type": "lamp", "at": [30.96, 23.38], "z": 2.38, "reach": 6.6, "amount": 1.46, "rgb": [1, 0.52, 0.28], "electric": true},
+    {"id": "scene_tow_lot_seam", "type": "lamp", "at": [28.22, 24.2], "z": 1.72, "reach": 5.15, "amount": 1.21, "rgb": [0.4, 0.69, 1], "electric": true},
+    {"id": "scene_tow_stain", "type": "ground_mark", "image": "detail_wear_oil", "at": [30.23, 24.55], "angle": 10, "reach": 1.48, "width": 0.47}
   ]
 }

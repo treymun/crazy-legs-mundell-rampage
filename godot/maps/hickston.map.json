@@ -31,6 +31,14 @@
     {"id": "route_pump_alcove", "type": "sign", "image": "route_board_service", "at": [139.5, 1.04], "z": 1.09, "height": 0.4, "angle": 0, "hung": true},
     {"id": "route_parts_shells", "type": "pickup", "name": "shells", "at": [126.5, 67.5], "z": 0},
     {"id": "route_pump_rinds", "type": "pickup", "name": "rinds", "at": [138.5, 2.5], "z": 0},
-    {"id": "route_parts_lamp", "type": "lamp", "at": [125.6, 67.82], "z": 1.48, "rgb": [1, 0.73, 0.44], "reach": 3.7, "amount": 0.85, "electric": true}
+    {"id": "route_parts_lamp", "type": "lamp", "at": [125.6, 67.82], "z": 1.48, "rgb": [1, 0.73, 0.44], "reach": 3.7, "amount": 0.85, "electric": true},
+    {"id": "scene_tow_pad", "type": "paint", "rect": [20, 40, 26, 45], "floor": "oil_asphalt"},
+    {"id": "scene_tow_jib", "type": "prop", "name": "county_tow_jib", "at": [22.78, 41.45], "angle": 0, "z": 0},
+    {"id": "scene_tow_jib_base", "type": "fixture", "rect": [21.11, 41.14, 21.73, 41.76], "top": 1.1, "side": "junk_stack", "cap": "tin", "bottom": 0},
+    {"id": "scene_tow_bins", "type": "prop", "name": "gas_cans", "at": [21.43, 41.47], "angle": 0, "z": 1.1},
+    {"id": "scene_work_light", "type": "lamp", "at": [22.3, 42.13], "z": 2.31, "reach": 5.7, "amount": 1.34, "rgb": [1, 0.73, 0.37], "electric": true},
+    {"id": "scene_inspection_light", "type": "lamp", "at": [25.2, 43.65], "z": 1.93, "reach": 4.5, "amount": 1.21, "rgb": [0.45, 0.77, 1], "electric": true},
+    {"id": "scene_tow_scars", "type": "ground_mark", "image": "detail_wear_oil", "at": [22.45, 43.65], "angle": 0, "reach": 1.15, "width": 0.48},
+    {"id": "scene_junk_coot", "type": "enemy_start", "enemy": "junk-coot", "at": [22.5, 42.5], "z": 0}
   ]
 }

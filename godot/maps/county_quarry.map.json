@@ -21,6 +21,14 @@
     {"id": "route_guide_2", "type": "ground_mark", "image": "route_mark_hazard", "at": [67.03, 42.25], "angle": -90, "reach": 1.02, "width": 0.52},
     {"id": "route_guide_3", "type": "ground_mark", "image": "route_mark_hazard", "at": [67.05, 39.75], "angle": -90, "reach": 1.02, "width": 0.52},
     {"id": "route_lamp_1", "type": "lamp", "at": [64.85, 42.12], "z": 2.66, "reach": 5.4, "amount": 1.52, "rgb": [1, 0.78, 0.42]},
-    {"id": "route_lamp_2", "type": "lamp", "at": [66.2, 40.08], "z": 2.5, "reach": 4.2, "amount": 0.93, "rgb": [1, 0.78, 0.42]}
+    {"id": "route_lamp_2", "type": "lamp", "at": [66.2, 40.08], "z": 2.5, "reach": 4.2, "amount": 0.93, "rgb": [1, 0.78, 0.42]},
+    {"id": "scene_ore_bench_pad", "type": "paint", "rect": [61, 46, 68, 53], "floor": "quarry_dust"},
+    {"id": "scene_upper_ore_scale", "type": "prop", "name": "quarry_ore_gate", "at": [64.3, 49.4], "angle": 0, "z": 0.48},
+    {"id": "scene_upper_ore_scale_west", "type": "fixture", "rect": [62.1, 49.24, 62.41, 49.55], "top": 1.02, "side": "quarry_iron", "cap": "quarry_iron", "bottom": 0.48},
+    {"id": "scene_upper_ore_scale_east", "type": "fixture", "rect": [66.19, 49.24, 66.5, 49.55], "top": 1.02, "side": "quarry_iron", "cap": "quarry_iron", "bottom": 0.48},
+    {"id": "scene_scale_spool", "type": "prop", "name": "cable_spool", "at": [66.85, 48.38], "angle": 10, "z": 0.48},
+    {"id": "scene_bench_hoist_warm", "type": "lamp", "at": [63.3, 49.2], "z": 2.85, "reach": 6.35, "amount": 1.46, "rgb": [1, 0.71, 0.36], "electric": true},
+    {"id": "scene_bench_scale_wash", "type": "lamp", "at": [66.45, 47.9], "z": 2.42, "reach": 5.3, "amount": 0.93, "rgb": [0.53, 0.72, 1], "electric": true},
+    {"id": "scene_ore_skip_trail", "type": "ground_mark", "image": "route_mark_hazard", "at": [64.3, 51.63], "angle": -90, "reach": 1.18, "width": 0.49}
   ]
 }

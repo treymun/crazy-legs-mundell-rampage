@@ -35,6 +35,7 @@ Made by `godot --headless --path godot --script res://tools/map.gd -- catalog`; 
 | `sign` | 1 | no | image, at, height | A board facing the player, or fixed with angle (0 faces south). Hung uses its own support. | `{"id": "example_sign", "type": "sign", "image": "wanted", "at": [6.5, 5.5], "height": 1}` |
 | `ground_mark` | 1 | no | image, at | An unobstructing floor decal. Angle turns east to south, reach and width are half extents. | `{"id": "example_ground_mark", "type": "ground_mark", "image": "route_mark_hazard", "at": [6.5, 5.5]}` |
 | `enemy` | 1 | no | kind, at | A hand of `kind` (enemies.cfg) standing at `at`, on the floor at or under z. | `{"id": "example_enemy", "type": "enemy", "kind": "billy", "at": [6.5, 5.5]}` |
+| `enemy_start` | 1 | no | enemy, at | Move an existing enemy by id, keeping its kind, patrol and encounter assignments. | `{"id": "example_enemy_start", "type": "enemy_start", "enemy": "yard_billy", "at": [6.5, 5.5]}` |
 | `pickup` | 1 | no | name, at | A pickup lying at `at`. | `{"id": "example_pickup", "type": "pickup", "name": "shells", "at": [6.5, 5.5]}` |
 | `station` | 1 | no | at, label | An objective: a quest station used at `at`; `opens` door cells; `prop` a town_quest_<name>. | `{"id": "example_station", "type": "station", "at": [6.5, 5.5], "label": "THROW THE RELAY"}` |
 | `exit` | 1 | no | at, label | The level's exit (extraction) at `at`, open once `shutdown` is done. | `{"id": "example_exit", "type": "exit", "at": [6.5, 5.5], "label": "THROW THE RELAY"}` |
@@ -399,6 +400,7 @@ Each kit piece also takes at, w, d, face, turn, mirror, style, variant and distr
 | ![](thumbs/prop_copper_vat.png) | `copper_vat` | prop, 2.25 high, 1.74 wide |
 | ![](thumbs/prop_corn_tray.png) | `corn_tray` | prop, 2.2 high, 1.48 wide |
 | ![](thumbs/prop_cotton_candy.png) | `cotton_candy` | prop, 1.93 high, 1.3 wide |
+| ![](thumbs/prop_county_tow_jib.png) | `county_tow_jib` | prop, 3.35 high, 3.17 wide |
 | ![](thumbs/prop_cow_tube.png) | `cow_tube` | prop, 2.74 high, 1.32 wide |
 | ![](thumbs/prop_cow_tube_broken.png) | `cow_tube_broken` | prop, 2.82 high, 2.0 wide |
 | ![](thumbs/prop_crane_hook.png) | `crane_hook` | prop, 3.49 high, 4.06 wide |
@@ -422,6 +424,8 @@ Each kit piece also takes at, w, d, face, turn, mirror, style, variant and distr
 | ![](thumbs/prop_engine_stand.png) | `engine_stand` | prop, 1.2 high, 0.99 wide |
 | ![](thumbs/prop_escape_outhouse.png) | `escape_outhouse` | prop, 2.99 high, 1.65 wide |
 | ![](thumbs/prop_fair_midway_marquee.png) | `fair_midway_marquee` | prop, 4.37 high, 6.03 wide |
+| ![](thumbs/prop_fair_ticket_crown.png) | `fair_ticket_crown` | prop, 3.82 high, 3.43 wide |
+| ![](thumbs/prop_feed_grain_auger.png) | `feed_grain_auger` | prop, 2.77 high, 3.26 wide |
 | ![](thumbs/prop_ferris_wheel.png) | `ferris_wheel` | prop, 5.83 high, 4.25 wide |
 | ![](thumbs/prop_flag_stand.png) | `flag_stand` | prop, 3.47 high, 2.04 wide |
 | ![](thumbs/prop_flamingo.png) | `flamingo` | prop, 1.02 high, 0.51 wide |
@@ -438,6 +442,7 @@ Each kit piece also takes at, w, d, face, turn, mirror, style, variant and distr
 | ![](thumbs/prop_generator.png) | `generator` | prop, 1.48 high, 1.75 wide |
 | ![](thumbs/prop_giant_gator.png) | `giant_gator` | prop, 1.32 high, 4.8 wide |
 | ![](thumbs/prop_giant_hog.png) | `giant_hog` | prop, 2.42 high, 2.99 wide |
+| ![](thumbs/prop_grain_transfer_bridge.png) | `grain_transfer_bridge` | prop, 3.46 high, 4.29 wide |
 | ![](thumbs/prop_grainyard_scale_portal.png) | `grainyard_scale_portal` | prop, 3.8 high, 4.29 wide |
 | ![](thumbs/prop_grill.png) | `grill` | prop, 1.42 high, 1.09 wide |
 | ![](thumbs/prop_hay_wagon.png) | `hay_wagon` | prop, 1.43 high, 2.05 wide |
@@ -465,8 +470,10 @@ Each kit piece also takes at, w, d, face, turn, mirror, style, variant and distr
 | ![](thumbs/prop_marina_pump.png) | `marina_pump` | prop, 1.87 high, 0.71 wide |
 | ![](thumbs/prop_mash_barrel.png) | `mash_barrel` | prop, 1.63 high, 1.63 wide |
 | ![](thumbs/prop_mash_barrel_broken.png) | `mash_barrel_broken` | prop, 0.79 high, 2.0 wide |
+| ![](thumbs/prop_mill_saw_gantry.png) | `mill_saw_gantry` | prop, 3.78 high, 3.51 wide |
 | ![](thumbs/prop_mine_cart.png) | `mine_cart` | prop, 1.14 high, 2.43 wide |
 | ![](thumbs/prop_monster_truck.png) | `monster_truck` | prop, 2.71 high, 3.13 wide |
+| ![](thumbs/prop_moonshine_bell_frame.png) | `moonshine_bell_frame` | prop, 3.5 high, 3.04 wide |
 | ![](thumbs/prop_net_rack.png) | `net_rack` | prop, 2.12 high, 1.79 wide |
 | ![](thumbs/prop_nitro_rack.png) | `nitro_rack` | prop, 1.29 high, 0.93 wide |
 | ![](thumbs/prop_nitro_rack_broken.png) | `nitro_rack_broken` | prop, 1.37 high, 1.06 wide |
@@ -487,7 +494,9 @@ Each kit piece also takes at, w, d, face, turn, mirror, style, variant and distr
 | ![](thumbs/prop_probe_table.png) | `probe_table` | prop, 2.06 high, 1.98 wide |
 | ![](thumbs/prop_propane_tank.png) | `propane_tank` | prop, 1.21 high, 1.79 wide |
 | ![](thumbs/prop_propane_tank_broken.png) | `propane_tank_broken` | prop, 1.27 high, 1.78 wide |
+| ![](thumbs/prop_pump_service_lift.png) | `pump_service_lift` | prop, 2.88 high, 2.98 wide |
 | ![](thumbs/prop_pylon.png) | `pylon` | prop, 1.55 high, 0.44 wide |
+| ![](thumbs/prop_quarry_ore_gate.png) | `quarry_ore_gate` | prop, 4.41 high, 4.49 wide |
 | ![](thumbs/prop_quest_bell_off.png) | `quest_bell_off` | prop, 1.49 high, 1.02 wide |
 | ![](thumbs/prop_quest_bell_on.png) | `quest_bell_on` | prop, 1.49 high, 1.02 wide |
 | ![](thumbs/prop_quest_bell_rope_off.png) | `quest_bell_rope_off` | prop, 1.67 high, 0.47 wide |
@@ -563,6 +572,7 @@ Each kit piece also takes at, w, d, face, turn, mirror, style, variant and distr
 | ![](thumbs/prop_range_ammo_crate_broken.png) | `range_ammo_crate_broken` | prop, 0.51 high, 1.79 wide |
 | ![](thumbs/prop_range_bench.png) | `range_bench` | prop, 1.05 high, 1.52 wide |
 | ![](thumbs/prop_range_cow_target.png) | `range_cow_target` | prop, 1.3 high, 1.64 wide |
+| ![](thumbs/prop_range_drill_board.png) | `range_drill_board` | prop, 2.97 high, 2.9 wide |
 | ![](thumbs/prop_range_duck.png) | `range_duck` | prop, 0.56 high, 0.72 wide |
 | ![](thumbs/prop_range_dummy.png) | `range_dummy` | prop, 1.72 high, 1.28 wide |
 | ![](thumbs/prop_range_floodlight.png) | `range_floodlight` | prop, 4.39 high, 1.2 wide |
@@ -613,6 +623,7 @@ Each kit piece also takes at, w, d, face, turn, mirror, style, variant and distr
 | ![](thumbs/prop_searchlight.png) | `searchlight` | prop, 1.33 high, 0.95 wide |
 | ![](thumbs/prop_semi_tractor.png) | `semi_tractor` | prop, 3.05 high, 3.29 wide |
 | ![](thumbs/prop_shine_tank.png) | `shine_tank` | prop, 1.81 high, 1.93 wide |
+| ![](thumbs/prop_ship_coupler_ring.png) | `ship_coupler_ring` | prop, 3.13 high, 3.59 wide |
 | ![](thumbs/prop_ship_engine.png) | `ship_engine` | prop, 2.7 high, 1.95 wide |
 | ![](thumbs/prop_ship_sorter_pod.png) | `ship_sorter_pod` | prop, 2.25 high, 2.11 wide |
 | ![](thumbs/prop_skiff.png) | `skiff` | prop, 0.93 high, 3.49 wide |
@@ -620,6 +631,7 @@ Each kit piece also takes at, w, d, face, turn, mirror, style, variant and distr
 | ![](thumbs/prop_sorting_table.png) | `sorting_table` | prop, 1.23 high, 2.75 wide |
 | ![](thumbs/prop_specimen_jar.png) | `specimen_jar` | prop, 1.35 high, 0.54 wide |
 | ![](thumbs/prop_specimen_jar_broken.png) | `specimen_jar_broken` | prop, 1.16 high, 0.99 wide |
+| ![](thumbs/prop_speedway_split_clock.png) | `speedway_split_clock` | prop, 3.53 high, 3.85 wide |
 | ![](thumbs/prop_speedway_tech_board.png) | `speedway_tech_board` | prop, 3.13 high, 1.48 wide |
 | ![](thumbs/prop_still.png) | `still` | prop, 1.3 high, 1.49 wide |
 | ![](thumbs/prop_stock_car.png) | `stock_car` | prop, 1.05 high, 2.71 wide |
@@ -627,6 +639,7 @@ Each kit piece also takes at, w, d, face, turn, mirror, style, variant and distr
 | ![](thumbs/prop_stone_blocks.png) | `stone_blocks` | prop, 1.88 high, 2.51 wide |
 | ![](thumbs/prop_stone_sledge.png) | `stone_sledge` | prop, 1.33 high, 2.75 wide |
 | ![](thumbs/prop_strongbox.png) | `strongbox` | prop, 0.61 high, 0.72 wide |
+| ![](thumbs/prop_swamp_net_hoist.png) | `swamp_net_hoist` | prop, 3.51 high, 3.76 wide |
 | ![](thumbs/prop_tire_pile.png) | `tire_pile` | prop, 1.23 high, 1.92 wide |
 | ![](thumbs/prop_tire_stack.png) | `tire_stack` | prop, 0.89 high, 0.75 wide |
 | ![](thumbs/prop_tnt_crate.png) | `tnt_crate` | prop, 0.9 high, 0.99 wide |

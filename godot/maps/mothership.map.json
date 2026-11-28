@@ -38,6 +38,14 @@
     {"id": "route_ring_east_shells", "type": "pickup", "name": "shells", "at": [70.5, 61.5], "z": 0},
     {"id": "route_engine_shells", "type": "pickup", "name": "shells", "at": [82.5, 50.5], "z": 0},
     {"id": "route_core_south_shells", "type": "pickup", "name": "shells", "at": [63.5, 63.5], "z": 0},
-    {"id": "route_pit_entry_lamp", "type": "lamp", "at": [89.75, 49.5], "z": 1.46, "rgb": [0.31, 0.71, 1], "reach": 5.2, "amount": 1.21, "electric": false}
+    {"id": "route_pit_entry_lamp", "type": "lamp", "at": [89.75, 49.5], "z": 1.46, "rgb": [0.31, 0.71, 1], "reach": 5.2, "amount": 1.21, "electric": false},
+    {"id": "scene_coupler", "type": "prop", "name": "ship_coupler_ring", "at": [85.5, 50.5], "angle": 90, "z": 0},
+    {"id": "scene_coupler_west", "type": "fixture", "rect": [85.29, 48.43, 85.71, 49.06], "top": 0.54, "side": "ship_rib", "cap": "ship_rib", "bottom": 0},
+    {"id": "scene_coupler_east", "type": "fixture", "rect": [85.29, 51.94, 85.71, 52.57], "top": 0.54, "side": "ship_rib", "cap": "ship_rib", "bottom": 0},
+    {"id": "scene_coupler_deck", "type": "paint", "rect": [81, 50, 87, 51], "floor": "ship_grate"},
+    {"id": "scene_coupler_plasma", "type": "lamp", "at": [85.35, 50.45], "z": 2.43, "reach": 6.35, "amount": 1.68, "rgb": [0.31, 0.77, 1], "electric": false},
+    {"id": "scene_engine_return", "type": "lamp", "at": [86.1, 50.55], "z": 1.44, "reach": 5.1, "amount": 1.51, "rgb": [0.92, 0.38, 0.22], "electric": false},
+    {"id": "scene_coupler_in", "type": "ground_mark", "image": "route_mark_ship", "at": [82.15, 50.5], "angle": 0, "reach": 1.02, "width": 0.44},
+    {"id": "scene_engine_guard_a", "type": "enemy_start", "enemy": "engine-guard-a", "at": [88.65, 40.55]}
   ]
 }

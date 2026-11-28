@@ -296,6 +296,7 @@ move with it, and their ids become `<prefab id>_<id>`.
 | `rail`, `cover`, `balcony`, `bridge`, `ceiling`, `fixture` | no | rails; low cover; railed decks; overhead surfaces; furniture |
 | `lamp`, `ground_mark` | no | a colored 3D light; a floor decal with no collision |
 | `prop`, `sign`, `enemy`, `pickup`, `station`, `exit`, `spawn_point`, `label`, `allow_overlap` | no | things, hands, loot, objectives, the exit, playtest places, automap names, intended overlaps |
+| `enemy_start` | no | an existing enemy moved to another position |
 | `via` (v2) | no | a nav point by hand |
 
 Notes: a deck or slope may have up to 8 cut lines `[nx, ny, c]` (inside
@@ -315,6 +316,10 @@ height when placing a mark on it. Keep the decal on one flat surface. Its
 `draw_distance` sets how far away it enters the view. A `sign` normally faces
 the viewer. Give it an `angle` to set its plane (0 faces south) and
 `hung: true` when it already has a wall or beam to mount to.
+
+An `enemy_start` finds the existing `enemy` by its id and moves it to `at`
+with an optional absolute `z`. Use it after the enemy it moves, or over a
+base plan. Its encounter assignment and patrol stay attached to the same id.
 
 ## Making a multiplayer map that ships in the game
 

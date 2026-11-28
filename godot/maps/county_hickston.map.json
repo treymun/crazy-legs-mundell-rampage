@@ -27,6 +27,13 @@
     {"id": "route_pump_alcove", "type": "sign", "image": "route_board_service", "at": [139.5, 1.04], "z": 1.09, "height": 0.4, "angle": 0, "hung": true},
     {"id": "route_records_alcove", "type": "sign", "image": "route_board_records", "at": [108.5, 40.95], "z": 1.09, "height": 0.4, "angle": 180, "hung": true},
     {"id": "route_parts_lamp", "type": "lamp", "at": [125.6, 67.82], "z": 1.48, "rgb": [1, 0.73, 0.44], "reach": 3.7, "amount": 0.85, "electric": true},
-    {"id": "route_registry_lamp", "type": "lamp", "at": [108.55, 39.25], "z": 1.7, "rgb": [0.84, 0.91, 1], "reach": 4.1, "amount": 0.91, "electric": true}
+    {"id": "route_registry_lamp", "type": "lamp", "at": [108.55, 39.25], "z": 1.7, "rgb": [0.84, 0.91, 1], "reach": 4.1, "amount": 0.91, "electric": true},
+    {"id": "scene_market_split", "type": "paint", "rect": [57, 28, 62, 33], "floor": "porch"},
+    {"id": "scene_market_roof_rig", "type": "prop", "name": "hay_wagon", "at": [58.3, 28.95], "angle": 13, "z": 0},
+    {"id": "scene_market_roof_post", "type": "fixture", "rect": [57.8, 28.23, 58.77, 29.67], "top": 0.32, "side": "wood", "cap": "wood", "bottom": 0},
+    {"id": "scene_market_stock_hay", "type": "prop", "name": "range_hay_bale", "at": [57.58, 30.8], "angle": 90, "z": 0},
+    {"id": "scene_market_trade_lamp", "type": "lamp", "at": [58.95, 29.92], "z": 2.43, "reach": 6.2, "amount": 1.48, "rgb": [1, 0.63, 0.33], "electric": false},
+    {"id": "scene_market_row_light", "type": "lamp", "at": [61.31, 30.95], "z": 1.64, "reach": 5.1, "amount": 1.04, "rgb": [0.59, 0.76, 1], "electric": true},
+    {"id": "scene_market_lane", "type": "ground_mark", "image": "route_mark_chalk", "at": [60.1, 32.62], "angle": -95, "reach": 1.03, "width": 0.42}
   ]
 }

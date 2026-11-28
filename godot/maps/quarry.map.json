@@ -26,6 +26,15 @@
     {"id": "route_lamp_1", "type": "lamp", "at": [70.7, 78.6], "z": 2.47, "reach": 5.5, "amount": 1.45, "rgb": [1, 0.73, 0.4]},
     {"id": "route_lamp_2", "type": "lamp", "at": [99.5, 29.9], "z": 1.8, "reach": 5, "amount": 0.8, "rgb": [1, 0.73, 0.4]},
     {"id": "route_weigh_scale_screen", "type": "fixture", "rect": [73.1, 80.98, 73.72, 81.76], "top": 1.52, "side": "quarry_iron", "cap": "tin"},
-    {"id": "route_court_shells", "type": "pickup", "name": "shells", "at": [70.5, 14.5], "z": 0.48}
+    {"id": "route_court_shells", "type": "pickup", "name": "shells", "at": [70.5, 14.5], "z": 0.48},
+    {"id": "scene_haul_apron", "type": "paint", "rect": [96, 27, 102, 32], "floor": "quarry_dust"},
+    {"id": "scene_ore_gate", "type": "prop", "name": "quarry_ore_gate", "at": [99.5, 29.37], "angle": 90, "z": 0.48},
+    {"id": "scene_ore_gate_west", "type": "fixture", "rect": [99.31, 27.16, 99.69, 27.55], "top": 1.02, "side": "quarry_iron", "cap": "quarry_iron", "bottom": 0.48},
+    {"id": "scene_ore_gate_east", "type": "fixture", "rect": [99.31, 31.23, 99.69, 31.59], "top": 1.02, "side": "quarry_iron", "cap": "quarry_iron", "bottom": 0.48},
+    {"id": "scene_ore_return_cart", "type": "prop", "name": "mine_cart", "at": [101.45, 31.5], "angle": -14, "z": 0.48},
+    {"id": "scene_crusher_lamp", "type": "lamp", "at": [99.2, 28.75], "z": 3, "reach": 6.7, "amount": 1.56, "rgb": [1, 0.6, 0.3], "electric": true},
+    {"id": "scene_crusher_edge", "type": "lamp", "at": [101.3, 30.95], "z": 2, "reach": 4.8, "amount": 1.02, "rgb": [0.71, 0.84, 1], "electric": true},
+    {"id": "scene_miner_walk", "type": "ground_mark", "image": "route_mark_hazard", "at": [97.92, 28.95], "angle": 0, "reach": 0.82, "width": 0.45},
+    {"id": "scene_outcrop_chalk", "type": "enemy_start", "enemy": "outcrop-chalk", "at": [75.55, 43.5]}
   ]
 }

@@ -16,6 +16,15 @@
     {"id": "route_guide_2", "type": "ground_mark", "image": "route_mark_chalk", "at": [25, 53.9], "angle": -90, "reach": 1.02, "width": 0.52},
     {"id": "route_guide_3", "type": "ground_mark", "image": "route_mark_chalk", "at": [24.95, 51.7], "angle": 0, "reach": 1.02, "width": 0.52},
     {"id": "route_lamp_1", "type": "lamp", "at": [23.8, 55.24], "z": 1.63, "reach": 5.2, "amount": 1.27, "rgb": [1, 0.66, 0.33], "electric": false},
-    {"id": "route_lamp_2", "type": "lamp", "at": [25.45, 53], "z": 1.2, "reach": 4.4, "amount": 0.86, "rgb": [1, 0.66, 0.33], "electric": false}
+    {"id": "route_lamp_2", "type": "lamp", "at": [25.45, 53], "z": 1.2, "reach": 4.4, "amount": 0.86, "rgb": [1, 0.66, 0.33], "electric": false},
+    {"id": "scene_splitter_camp", "type": "paint", "rect": [24, 44, 29, 48], "floor": "gravel"},
+    {"id": "scene_splitter_portal", "type": "prop", "name": "mill_saw_gantry", "at": [26.35, 46.7], "angle": 0, "z": 0},
+    {"id": "scene_splitter_tools", "type": "prop", "name": "wheelbarrow", "at": [24.15, 45.59], "angle": -22, "z": 0},
+    {"id": "scene_splitter_ricks", "type": "prop", "name": "lumber_stack", "at": [28.45, 45.82], "angle": 90, "z": 0},
+    {"id": "scene_splitter_worker_lamp", "type": "lamp", "at": [26.55, 46.75], "z": 2.35, "reach": 5.7, "amount": 1.33, "rgb": [1, 0.62, 0.25], "electric": false},
+    {"id": "scene_splitter_tree_line", "type": "lamp", "at": [24.26, 45.8], "z": 1.82, "reach": 4.45, "amount": 0.83, "rgb": [0.47, 0.64, 0.48], "electric": false},
+    {"id": "scene_splitter_shavings", "type": "ground_mark", "image": "detail_wear_grain", "at": [26.7, 46.4], "angle": 47, "reach": 1.2, "width": 0.4},
+    {"id": "scene_splitter_west_support", "type": "fixture", "rect": [24.64, 46.55, 24.93, 46.85], "top": 0.53, "side": "wood", "cap": "wood", "bottom": 0},
+    {"id": "scene_splitter_east_support", "type": "fixture", "rect": [27.44, 46.44, 28.08, 46.85], "top": 0.53, "side": "wood", "cap": "wood", "bottom": 0}
   ]
 }

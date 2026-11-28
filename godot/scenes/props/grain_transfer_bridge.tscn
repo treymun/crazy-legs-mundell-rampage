@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/view3d/prop_view.gd" id="1_poohp"]
+[ext_resource type="PackedScene" path="res://assets3d/props/grain_transfer_bridge.glb" id="2_stvur"]
+
+[node name="GrainTransferBridge" type="Node3D" unique_id=1098791831]
+script = ExtResource("1_poohp")
+prop = "grain_transfer_bridge"
+
+[node name="Model" type="Node3D" parent="." unique_id=967715935 instance=ExtResource("2_stvur")]

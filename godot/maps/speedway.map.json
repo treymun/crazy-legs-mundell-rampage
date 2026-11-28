@@ -28,6 +28,15 @@
     {"id": "route_guide_2", "type": "ground_mark", "image": "route_mark_pit", "at": [15.45, 94.75], "angle": -90, "reach": 1.02, "width": 0.52},
     {"id": "route_guide_3", "type": "ground_mark", "image": "route_mark_pit", "at": [15.45, 92.95], "angle": -90, "reach": 1.02, "width": 0.52},
     {"id": "route_lamp_1", "type": "lamp", "at": [15.1, 96.25], "z": 2.5, "reach": 5.3, "amount": 1.7, "rgb": [1, 0.49, 0.32]},
-    {"id": "route_lamp_2", "type": "lamp", "at": [10.6, 97.8], "z": 1.75, "reach": 4.6, "amount": 0.85, "rgb": [1, 0.49, 0.32]}
+    {"id": "route_lamp_2", "type": "lamp", "at": [10.6, 97.8], "z": 1.75, "reach": 4.6, "amount": 0.85, "rgb": [1, 0.49, 0.32]},
+    {"id": "scene_pit_timing_apron", "type": "paint", "rect": [37, 88, 44, 93], "floor": "oil_asphalt"},
+    {"id": "scene_timing_clock", "type": "prop", "name": "speedway_split_clock", "at": [40.5, 90.5], "angle": 0, "z": 0},
+    {"id": "scene_timing_clock_west", "type": "fixture", "rect": [38.45, 90.32, 38.83, 90.68], "top": 0.54, "side": "quarry_iron", "cap": "quarry_iron", "bottom": 0},
+    {"id": "scene_timing_clock_east", "type": "fixture", "rect": [42.17, 90.32, 42.55, 90.68], "top": 0.54, "side": "quarry_iron", "cap": "quarry_iron", "bottom": 0},
+    {"id": "scene_chock_spares", "type": "prop", "name": "tire_stack", "at": [43.45, 90.85], "angle": 0, "z": 0},
+    {"id": "scene_timing_red", "type": "lamp", "at": [41.25, 91.12], "z": 2.55, "reach": 6.8, "amount": 1.55, "rgb": [1, 0.33, 0.23], "electric": true},
+    {"id": "scene_bay_work_light", "type": "lamp", "at": [39.25, 89.55], "z": 2.07, "reach": 5, "amount": 1.12, "rgb": [0.6, 0.81, 1], "electric": true},
+    {"id": "scene_timing_entries", "type": "ground_mark", "image": "route_mark_pit", "at": [40.5, 93.15], "angle": -90, "reach": 1.19, "width": 0.58},
+    {"id": "scene_lane_coot", "type": "enemy_start", "enemy": "lane-coot", "at": [93.5, 18.65]}
   ]
 }

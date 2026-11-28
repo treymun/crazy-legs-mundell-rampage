@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/view3d/prop_view.gd" id="1_1wgx1"]
+[ext_resource type="PackedScene" path="res://assets3d/props/ship_coupler_ring.glb" id="2_fu3h3"]
+
+[node name="ShipCouplerRing" type="Node3D" unique_id=474607060]
+script = ExtResource("1_1wgx1")
+prop = "ship_coupler_ring"
+
+[node name="Model" type="Node3D" parent="." unique_id=852336493 instance=ExtResource("2_fu3h3")]

@@ -22,6 +22,14 @@
     {"id": "route_guide_2", "type": "ground_mark", "image": "route_mark_hazard", "at": [66.48, 80], "angle": 90, "reach": 1.02, "width": 0.52},
     {"id": "route_guide_3", "type": "ground_mark", "image": "route_mark_hazard", "at": [66.45, 82.45], "angle": 90, "reach": 1.02, "width": 0.52},
     {"id": "route_lamp_1", "type": "lamp", "at": [65.85, 79.2], "z": 2.35, "reach": 5.6, "amount": 1.38, "rgb": [1, 0.8, 0.54]},
-    {"id": "route_lamp_2", "type": "lamp", "at": [66, 82.33], "z": 1.65, "reach": 4.75, "amount": 0.82, "rgb": [1, 0.8, 0.54]}
+    {"id": "route_lamp_2", "type": "lamp", "at": [66, 82.33], "z": 1.65, "reach": 4.75, "amount": 0.82, "rgb": [1, 0.8, 0.54]},
+    {"id": "scene_bullpen_drill_walk", "type": "paint", "rect": [61, 66, 65, 69], "floor": "porch"},
+    {"id": "scene_drill_frame", "type": "prop", "name": "range_drill_board", "at": [63.25, 67.35], "angle": 0, "z": 0},
+    {"id": "scene_drill_frame_l", "type": "fixture", "rect": [61.67, 67.2, 61.99, 67.5], "top": 0.55, "side": "wood", "cap": "wood", "bottom": 0},
+    {"id": "scene_drill_frame_r", "type": "fixture", "rect": [64.51, 67.2, 64.83, 67.5], "top": 0.55, "side": "wood", "cap": "wood", "bottom": 0},
+    {"id": "scene_range_drill_sawhorse", "type": "prop", "name": "sawhorse", "at": [64.95, 65.6], "angle": 90, "z": 0},
+    {"id": "scene_timer_bench", "type": "lamp", "at": [63.4, 67.7], "z": 2.4, "reach": 6.2, "amount": 1.32, "rgb": [1, 0.68, 0.3], "electric": true},
+    {"id": "scene_drill_goal_wash", "type": "lamp", "at": [63.72, 65.85], "z": 1.65, "reach": 4.5, "amount": 1.04, "rgb": [0.66, 0.84, 1], "electric": true},
+    {"id": "scene_bullpen_wait", "type": "ground_mark", "image": "route_mark_hazard", "at": [63.23, 69.53], "angle": -90, "reach": 1.1, "width": 0.46}
   ]
 }

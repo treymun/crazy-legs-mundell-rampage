@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/view3d/prop_view.gd" id="1_ju1yi"]
+[ext_resource type="PackedScene" path="res://assets3d/props/quarry_ore_gate.glb" id="2_4j5mj"]
+
+[node name="QuarryOreGate" type="Node3D" unique_id=625006784]
+script = ExtResource("1_ju1yi")
+prop = "quarry_ore_gate"
+
+[node name="Model" type="Node3D" parent="." unique_id=2065247495 instance=ExtResource("2_4j5mj")]

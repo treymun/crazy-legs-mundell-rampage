@@ -10,7 +10,7 @@
     {"id": "service_rack_north", "type": "fixture", "rect": [7.38, 12.38, 7.62, 12.62], "top": 2.7, "side": "diner_steel", "cap": "tin"},
     {"id": "service_rack_south", "type": "fixture", "rect": [7.38, 16.38, 7.62, 16.62], "top": 2.7, "side": "diner_steel", "cap": "tin"},
     {"id": "service_spill_kit", "type": "fixture", "rect": [8.13, 12.91, 8.87, 13.86], "top": 0.96, "side": "cinder", "cap": "concrete"},
-    {"id": "service_spill_cans", "type": "prop", "name": "gas_cans", "at": [8.7, 12.65]},
+    {"id": "service_spill_cans", "type": "prop", "name": "gas_cans", "at": [8.45, 12.72], "angle": 90},
     {"id": "service_fluorescent", "type": "light", "at": [8, 14], "reach": 4, "amount": 0.32},
     {"id": "service_tire_screen", "type": "fixture", "rect": [10.14, 16.14, 10.86, 16.86], "top": 1.16, "side": "tire_wall", "cap": "tin"},
     {"id": "service_island_label", "type": "label", "at": [8, 14], "text": "SERVICE ISLAND"},
@@ -19,6 +19,14 @@
     {"id": "route_guide_2", "type": "ground_mark", "image": "route_mark_pit", "at": [8.42, 15.1], "angle": 0, "reach": 1.02, "width": 0.52},
     {"id": "route_guide_3", "type": "ground_mark", "image": "route_mark_pit", "at": [10.85, 15.12], "angle": 0, "reach": 1.02, "width": 0.52},
     {"id": "route_lamp_1", "type": "lamp", "at": [7.5, 14.8], "z": 2.25, "reach": 5.25, "amount": 1.42, "rgb": [0.71, 0.85, 1]},
-    {"id": "route_lamp_2", "type": "lamp", "at": [10.4, 15.45], "z": 1.62, "reach": 4.3, "amount": 1.06, "rgb": [0.71, 0.85, 1]}
+    {"id": "route_lamp_2", "type": "lamp", "at": [10.4, 15.45], "z": 1.62, "reach": 4.3, "amount": 1.06, "rgb": [0.71, 0.85, 1]},
+    {"id": "scene_garage_lift", "type": "prop", "name": "pump_service_lift", "at": [26.22, 15.97], "angle": 0, "z": 0},
+    {"id": "scene_garage_lift_pedestal", "type": "fixture", "rect": [27.29, 15.43, 27.64, 16.09], "top": 0.55, "side": "diner_steel", "cap": "tin", "bottom": 0},
+    {"id": "scene_garage_service_cart", "type": "prop", "name": "wheelbarrow", "at": [27.35, 14.75], "angle": 90, "z": 0},
+    {"id": "scene_painted_service_return", "type": "paint", "rect": [23, 15, 28, 18], "floor": "oil_asphalt"},
+    {"id": "scene_garage_fluorescent", "type": "lamp", "at": [25.67, 16.44], "z": 2.44, "reach": 6.2, "amount": 1.6, "rgb": [0.56, 0.79, 1], "electric": true},
+    {"id": "scene_garage_inspection_drop", "type": "lamp", "at": [27.36, 17.22], "z": 1.31, "reach": 4.8, "amount": 1.14, "rgb": [1, 0.59, 0.3], "electric": true},
+    {"id": "scene_garage_stop_line", "type": "ground_mark", "image": "route_mark_pit", "at": [24.1, 16.56], "angle": 0, "reach": 0.78, "width": 0.44},
+    {"id": "scene_garage_lift_left_arm", "type": "fixture", "rect": [24.82, 15.8, 25.14, 16.14], "top": 0.54, "side": "diner_steel", "cap": "tin"}
   ]
 }

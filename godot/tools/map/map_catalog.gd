@@ -283,6 +283,7 @@ static func example(type: String) -> Dictionary:
 		"image": "wanted",
 		"height": 1.0,
 		"kind": "billy",
+		"enemy": "yard_billy",
 		"label": "THROW THE RELAY",
 		"text": "FEED STORE",
 		"objects": ["a_deck", "a_wall"],
@@ -712,6 +713,8 @@ static func _kit_props(props: Dictionary, piece: String) -> void:
 
 
 static func _default_of(key: String, _spec: Dictionary):
+	if key == "enemy":
+		return ""
 	match key:
 		"floor", "tile", "name", "kind", "image", "label", "text", "open", "reason", "from":
 			return "" if key != "from" else 0.0

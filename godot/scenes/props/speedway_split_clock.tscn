@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/view3d/prop_view.gd" id="1_uvbqv"]
+[ext_resource type="PackedScene" path="res://assets3d/props/speedway_split_clock.glb" id="2_e5r55"]
+
+[node name="SpeedwaySplitClock" type="Node3D" unique_id=833515335]
+script = ExtResource("1_uvbqv")
+prop = "speedway_split_clock"
+
+[node name="Model" type="Node3D" parent="." unique_id=1732601342 instance=ExtResource("2_e5r55")]

@@ -21,6 +21,14 @@
     {"id": "route_guide_2", "type": "ground_mark", "image": "route_mark_chalk", "at": [7.67, 89.04], "angle": -90, "reach": 1.02, "width": 0.52},
     {"id": "route_guide_3", "type": "ground_mark", "image": "route_mark_chalk", "at": [7.65, 87.65], "angle": 0, "reach": 1.02, "width": 0.52},
     {"id": "route_lamp_1", "type": "lamp", "at": [5.3, 91.52], "z": 1.65, "reach": 5.2, "amount": 1.65, "rgb": [1, 0.6, 0.27], "electric": false},
-    {"id": "route_lamp_2", "type": "lamp", "at": [7.75, 88.7], "z": 1.45, "reach": 4.5, "amount": 0.98, "rgb": [1, 0.6, 0.27], "electric": false}
+    {"id": "route_lamp_2", "type": "lamp", "at": [7.75, 88.7], "z": 1.45, "reach": 4.5, "amount": 0.98, "rgb": [1, 0.6, 0.27], "electric": false},
+    {"id": "scene_bethel_landing", "type": "paint", "rect": [51, 72, 56, 74], "floor": "gravel"},
+    {"id": "scene_bell_horse", "type": "prop", "name": "moonshine_bell_frame", "at": [52.7, 73.7], "angle": 0, "z": 0},
+    {"id": "scene_bell_horse_west", "type": "fixture", "rect": [51.11, 73.55, 51.42, 73.86], "top": 0.54, "side": "wood", "cap": "wood", "bottom": 0},
+    {"id": "scene_bell_horse_east", "type": "fixture", "rect": [53.98, 73.55, 54.3, 73.86], "top": 0.54, "side": "wood", "cap": "wood", "bottom": 0},
+    {"id": "scene_bethel_lantern", "type": "prop", "name": "lantern_post", "at": [55.45, 73.45], "angle": -23, "z": 0},
+    {"id": "scene_bell_lantern", "type": "lamp", "at": [53.85, 73.25], "z": 1.72, "reach": 5.7, "amount": 1.33, "rgb": [1, 0.64, 0.27], "electric": false},
+    {"id": "scene_bethel_window", "type": "lamp", "at": [52.25, 71.76], "z": 1.65, "reach": 5.2, "amount": 0.99, "rgb": [0.6, 0.73, 1], "electric": true},
+    {"id": "scene_bethel_track", "type": "ground_mark", "image": "detail_wear_silt", "at": [52.8, 74.6], "angle": -90, "reach": 1.36, "width": 0.54}
   ]
 }

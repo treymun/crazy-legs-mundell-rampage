@@ -19,6 +19,14 @@
     {"id": "route_guide_4", "type": "ground_mark", "image": "route_mark_tide", "at": [26.05, 15.48], "angle": 0, "reach": 1.02, "width": 0.52},
     {"id": "route_lamp_1", "type": "lamp", "at": [24.43, 12.45], "z": 1.6, "reach": 5.35, "amount": 1.18, "rgb": [1, 0.69, 0.38], "electric": false},
     {"id": "route_lamp_2", "type": "lamp", "at": [25.05, 15.65], "z": 1.4, "reach": 4.6, "amount": 1.08, "rgb": [1, 0.69, 0.38], "electric": false},
-    {"id": "route_low_water_shore_walk", "type": "paint", "rect": [21, 12, 24, 16], "floor": "bayou_planks"}
+    {"id": "route_low_water_shore_walk", "type": "paint", "rect": [21, 12, 24, 16], "floor": "bayou_planks"},
+    {"id": "scene_tidewalk_turn", "type": "paint", "rect": [24, 19, 29, 22], "floor": "bayou_planks"},
+    {"id": "scene_tide_hoist", "type": "prop", "name": "swamp_net_hoist", "at": [26.5, 20.5], "angle": 180, "z": 0},
+    {"id": "scene_tide_hoist_west", "type": "fixture", "rect": [28.14, 20.31, 28.52, 20.69], "top": 0.54, "side": "bayou_stilts", "cap": "bayou_stilts", "bottom": 0},
+    {"id": "scene_tide_hoist_east", "type": "fixture", "rect": [24.48, 20.31, 24.86, 20.69], "top": 0.54, "side": "bayou_stilts", "cap": "bayou_stilts", "bottom": 0},
+    {"id": "scene_lowbank_floats", "type": "prop", "name": "net_rack", "at": [28.65, 21.55], "angle": -90, "z": 0},
+    {"id": "scene_tide_lantern", "type": "lamp", "at": [26.15, 20.02], "z": 2.06, "reach": 6.5, "amount": 1.45, "rgb": [1, 0.63, 0.32], "electric": false},
+    {"id": "scene_tide_water_glint", "type": "lamp", "at": [28.24, 21.37], "z": 1.58, "reach": 5.3, "amount": 0.91, "rgb": [0.43, 0.85, 0.72], "electric": false},
+    {"id": "scene_tidewalk_silt", "type": "ground_mark", "image": "detail_wear_silt", "at": [26.48, 19.3], "angle": 90, "reach": 1.39, "width": 0.52}
   ]
 }

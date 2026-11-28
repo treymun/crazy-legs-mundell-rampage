@@ -331,6 +331,13 @@ const TYPES_V1 := {
 		"opt": {"z": 0.0, "route": []},
 		"doc": "A hand of `kind` (enemies.cfg) standing at `at`, on the floor at or under z.",
 	},
+	"enemy_start":
+	{
+		"grid": false,
+		"req": ["enemy", "at"],
+		"opt": {"z": 0.0},
+		"doc": "Move an existing enemy by id, keeping its kind, patrol and encounter assignments.",
+	},
 	"pickup":
 	{
 		"grid": false,
