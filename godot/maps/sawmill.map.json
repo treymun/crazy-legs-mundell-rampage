@@ -13,7 +13,7 @@
     {"id": "lumber_grading_shed_post_se", "type": "fixture", "rect": [69.39, 77.39, 69.61, 77.61], "top": 2.88, "side": "mill_tin", "cap": "counter_top"},
     {"id": "grading_log_stack", "type": "fixture", "rect": [67.78, 75.11, 69.22, 75.89], "top": 1.15, "side": "mill_log", "cap": "porch"},
     {"id": "grading_dolly", "type": "prop", "name": "wheelbarrow", "at": [67.5, 76.5]},
-    {"id": "grading_lamp", "type": "light", "at": [67.4, 76.0], "reach": 4.9, "amount": 0.32},
+    {"id": "grading_lamp", "type": "light", "at": [67.4, 76], "reach": 4.9, "amount": 0.32},
     {"id": "cutting_shield_west", "type": "fixture", "rect": [43.96, 17.17, 45.04, 17.83], "top": 1.05, "side": "mill_tin", "cap": "tin"},
     {"id": "cutting_shield_east", "type": "fixture", "rect": [50.86, 16.15, 52.14, 16.85], "top": 1.05, "side": "mill_log", "cap": "wood"},
     {"id": "cutting_sawdust_trail", "type": "paint", "rect": [46, 14, 51, 17], "floor": "mill_grit"},

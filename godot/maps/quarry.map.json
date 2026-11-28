@@ -7,14 +7,14 @@
   "objects": [
     {"id": "truck_scale_entry", "type": "paint", "rect": [67, 79, 72, 84], "floor": "quarry_dust"},
     {"id": "weigh_station_barrel", "type": "prop", "name": "burn_barrel", "at": [69.5, 82.6]},
-    {"id": "weigh_station_rust_pool", "type": "light", "at": [68.3, 81.6], "reach": 4.0, "amount": 0.28},
+    {"id": "weigh_station_rust_pool", "type": "light", "at": [68.3, 81.6], "reach": 4, "amount": 0.28},
     {"id": "weather_hood_roof", "type": "ceiling", "rect": [68.84, 74.84, 73.16, 79.16], "z": 2.8, "tile": "tin", "light": 0.88},
     {"id": "weather_hood_post_nw", "type": "fixture", "rect": [69.39, 75.39, 69.61, 75.61], "top": 2.8, "side": "quarry_iron", "cap": "counter_top"},
     {"id": "weather_hood_post_ne", "type": "fixture", "rect": [72.39, 75.39, 72.61, 75.61], "top": 2.8, "side": "quarry_iron", "cap": "counter_top"},
     {"id": "weather_hood_post_sw", "type": "fixture", "rect": [69.39, 78.39, 69.61, 78.61], "top": 2.8, "side": "quarry_iron", "cap": "counter_top"},
     {"id": "weather_hood_post_se", "type": "fixture", "rect": [72.39, 78.39, 72.61, 78.61], "top": 2.8, "side": "quarry_iron", "cap": "counter_top"},
     {"id": "weather_hood_workbench", "type": "fixture", "rect": [70.9, 77.14, 72.1, 77.86], "top": 0.88, "side": "quarry_iron", "cap": "wood"},
-    {"id": "weather_hood_lamp", "type": "light", "at": [70.5, 77.5], "reach": 4.0, "amount": 0.24},
+    {"id": "weather_hood_lamp", "type": "light", "at": [70.5, 77.5], "reach": 4, "amount": 0.24},
     {"id": "haul_trail_chalk_crate", "type": "fixture", "rect": [97.14, 29.14, 97.86, 29.86], "top": 0.92, "side": "quarry_shed", "cap": "tin"},
     {"id": "haul_trail_spare_ore", "type": "fixture", "rect": [101.14, 30.14, 101.86, 30.86], "top": 0.87, "side": "quarry_iron", "cap": "tin"},
     {"id": "condenser_spare_cart_shield", "type": "fixture", "rect": [100.14, 22.14, 100.86, 22.86], "top": 1.11, "side": "quarry_shed", "cap": "tin"},
@@ -25,7 +25,7 @@
     {"id": "route_guide_4", "type": "ground_mark", "image": "route_mark_hazard", "at": [101.7, 28.6], "angle": -90, "reach": 1.02, "width": 0.52},
     {"id": "route_lamp_1", "type": "lamp", "at": [70.7, 78.6], "z": 2.47, "reach": 5.5, "amount": 1.45, "rgb": [1, 0.73, 0.4]},
     {"id": "route_lamp_2", "type": "lamp", "at": [99.5, 29.9], "z": 1.8, "reach": 5, "amount": 0.8, "rgb": [1, 0.73, 0.4]},
-    {"id": "route_weigh_scale_screen", "type": "fixture", "rect": [69.14, 81.14, 69.86, 81.86], "top": 1.32, "side": "quarry_iron", "cap": "tin"},
+    {"id": "route_weigh_scale_screen", "type": "fixture", "rect": [73.1, 80.98, 73.72, 81.76], "top": 1.52, "side": "quarry_iron", "cap": "tin"},
     {"id": "route_court_shells", "type": "pickup", "name": "shells", "at": [70.5, 14.5], "z": 0.48}
   ]
 }

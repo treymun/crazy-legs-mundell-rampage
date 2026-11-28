@@ -19,9 +19,9 @@
     {"id": "range_instruction_label", "type": "label", "at": [65, 80], "text": "INSTRUCTION SHELTER"},
     {"id": "route_board", "type": "sign", "image": "route_board_range", "at": [65.38, 79.52], "z": 1.97, "height": 0.41, "angle": 180, "hung": true},
     {"id": "route_guide_1", "type": "ground_mark", "image": "route_mark_hazard", "at": [66.13, 78.07], "angle": 56, "reach": 1.02, "width": 0.52},
-    {"id": "route_guide_2", "type": "ground_mark", "image": "route_mark_hazard", "at": [66.48, 80.0], "angle": 90, "reach": 1.02, "width": 0.52},
+    {"id": "route_guide_2", "type": "ground_mark", "image": "route_mark_hazard", "at": [66.48, 80], "angle": 90, "reach": 1.02, "width": 0.52},
     {"id": "route_guide_3", "type": "ground_mark", "image": "route_mark_hazard", "at": [66.45, 82.45], "angle": 90, "reach": 1.02, "width": 0.52},
     {"id": "route_lamp_1", "type": "lamp", "at": [65.85, 79.2], "z": 2.35, "reach": 5.6, "amount": 1.38, "rgb": [1, 0.8, 0.54]},
-    {"id": "route_lamp_2", "type": "lamp", "at": [66.0, 82.33], "z": 1.65, "reach": 4.75, "amount": 0.82, "rgb": [1, 0.8, 0.54]}
+    {"id": "route_lamp_2", "type": "lamp", "at": [66, 82.33], "z": 1.65, "reach": 4.75, "amount": 0.82, "rgb": [1, 0.8, 0.54]}
   ]
 }

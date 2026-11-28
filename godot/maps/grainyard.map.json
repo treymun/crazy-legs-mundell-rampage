@@ -21,7 +21,7 @@
     {"id": "scale_new_south_post", "type": "fixture", "rect": [16.083, 28.383, 16.317, 28.617], "top": 2.25, "side": "mill_tin", "cap": "mill_tin"},
     {"id": "route_board", "type": "sign", "image": "route_board_grainyard", "at": [22.65, 24.04], "z": 1.34, "height": 0.48, "angle": 0, "hung": true},
     {"id": "route_guide_1", "type": "ground_mark", "image": "route_mark_hazard", "at": [12.8, 26.5], "angle": 0, "reach": 1.02, "width": 0.52},
-    {"id": "route_guide_2", "type": "ground_mark", "image": "route_mark_hazard", "at": [17.77, 27.0], "angle": 0, "reach": 1.02, "width": 0.52},
+    {"id": "route_guide_2", "type": "ground_mark", "image": "route_mark_hazard", "at": [17.77, 27], "angle": 0, "reach": 1.02, "width": 0.52},
     {"id": "route_guide_3", "type": "ground_mark", "image": "route_mark_hazard", "at": [25.13, 26.5], "angle": 0, "reach": 1.02, "width": 0.52},
     {"id": "route_guide_4", "type": "ground_mark", "image": "route_mark_hazard", "at": [33.25, 26.5], "angle": 180, "reach": 1.02, "width": 0.52},
     {"id": "route_lamp_1", "type": "lamp", "at": [16.4, 26.3], "z": 1.98, "reach": 5.2, "amount": 1.3, "rgb": [1, 0.79, 0.43]},

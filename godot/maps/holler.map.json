@@ -16,6 +16,6 @@
     {"id": "route_guide_2", "type": "ground_mark", "image": "route_mark_chalk", "at": [25, 53.9], "angle": -90, "reach": 1.02, "width": 0.52},
     {"id": "route_guide_3", "type": "ground_mark", "image": "route_mark_chalk", "at": [24.95, 51.7], "angle": 0, "reach": 1.02, "width": 0.52},
     {"id": "route_lamp_1", "type": "lamp", "at": [23.8, 55.24], "z": 1.63, "reach": 5.2, "amount": 1.27, "rgb": [1, 0.66, 0.33], "electric": false},
-    {"id": "route_lamp_2", "type": "lamp", "at": [25.45, 53.0], "z": 1.2, "reach": 4.4, "amount": 0.86, "rgb": [1, 0.66, 0.33], "electric": false}
+    {"id": "route_lamp_2", "type": "lamp", "at": [25.45, 53], "z": 1.2, "reach": 4.4, "amount": 0.86, "rgb": [1, 0.66, 0.33], "electric": false}
   ]
 }

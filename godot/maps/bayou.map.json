@@ -16,7 +16,7 @@
     {"id": "bait_landing_glow", "type": "light", "at": [67.8, 85.7], "reach": 4.6, "amount": 0.35},
     {"id": "west_boardwalk_bait_stack", "type": "fixture", "rect": [25.14, 47.14, 25.86, 47.86], "top": 0.86, "side": "bayou_shack", "cap": "bayou_planks"},
     {"id": "west_boardwalk_repair_stack", "type": "fixture", "rect": [11.14, 52.14, 11.86, 52.86], "top": 0.86, "side": "bayou_shack", "cap": "bayou_planks"},
-    {"id": "king_walk_dock_lantern", "type": "light", "at": [111.5, 17.5], "reach": 4.0, "amount": 0.26},
+    {"id": "king_walk_dock_lantern", "type": "light", "at": [111.5, 17.5], "reach": 4, "amount": 0.26},
     {"id": "inlet_jug_crate", "type": "fixture", "rect": [28.14, 53.14, 28.86, 53.86], "top": 0.94, "side": "bayou_shack", "cap": "bayou_planks"},
     {"id": "route_board", "type": "sign", "image": "route_board_bayou", "at": [68.28, 86.53], "z": 1.85, "height": 0.44, "angle": 0, "hung": true},
     {"id": "route_guide_1", "type": "ground_mark", "image": "route_mark_tide", "at": [66.2, 88.3], "angle": -66, "reach": 1.02, "width": 0.52},
