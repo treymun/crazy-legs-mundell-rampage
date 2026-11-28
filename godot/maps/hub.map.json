@@ -1,0 +1,22 @@
+{
+  "schema": "clmr-map",
+  "version": 2,
+  "id": "hub",
+  "base": {"plan": "hub"},
+  "meta": {"layout": 6},
+  "objects": [
+    {"id": "county_welcome_setts", "type": "paint", "rect": [42, 53, 49, 58], "floor": "hub_patch"},
+    {"id": "county_info_porch_roof", "type": "roof", "at": [46, 53], "w": 4, "d": 4, "kind": "hip", "style": "whitewash", "eave": 2.55, "pitch": 0.32, "ends": false},
+    {"id": "county_info_porch_post_nw", "type": "fixture", "rect": [46.39, 53.39, 46.61, 53.61], "top": 2.55, "side": "cinder", "cap": "counter_top"},
+    {"id": "county_info_porch_post_ne", "type": "fixture", "rect": [49.39, 53.39, 49.61, 53.61], "top": 2.55, "side": "cinder", "cap": "counter_top"},
+    {"id": "county_info_porch_post_sw", "type": "fixture", "rect": [46.39, 56.39, 46.61, 56.61], "top": 2.55, "side": "cinder", "cap": "counter_top"},
+    {"id": "county_info_porch_post_se", "type": "fixture", "rect": [49.39, 56.39, 49.61, 56.61], "top": 2.55, "side": "cinder", "cap": "counter_top"},
+    {"id": "county_info_counter", "type": "fixture", "rect": [47.84, 54.14, 49.16, 54.86], "top": 0.93, "side": "detail_wall_approach_fence", "cap": "wood"},
+    {"id": "county_info_tools", "type": "prop", "name": "mailbox_row", "at": [49.2, 54.95]},
+    {"id": "county_info_bulb", "type": "light", "at": [47.55, 55.4], "reach": 4.7, "amount": 0.3},
+    {"id": "county_info_label", "type": "label", "at": [48, 54], "text": "COUNTY INFORMATION"},
+    {"id": "crash_approach_silt", "type": "paint", "rect": [48, 13, 52, 16], "floor": "derby_mud"},
+    {"id": "crash_team_spool", "type": "prop", "name": "cable_spool", "at": [50.32, 16.35]},
+    {"id": "crash_team_lamps", "type": "light", "at": [49.55, 15.35], "reach": 4.4, "amount": 0.28}
+  ]
+}

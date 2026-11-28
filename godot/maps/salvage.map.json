@@ -1,0 +1,20 @@
+{
+  "schema": "clmr-map",
+  "version": 1,
+  "id": "salvage",
+  "base": {"plan": "salvage"},
+  "meta": {"layout": 4},
+  "objects": [
+    {"id": "inspection_pad", "type": "paint", "rect": [44, 22, 49, 27], "floor": "oil_asphalt"},
+    {"id": "inspection_baffle", "type": "fixture", "rect": [45.94, 22.98, 47.16, 25.24], "top": 1.64, "side": "junk_stack", "cap": "tin"},
+    {"id": "inspection_crossbar", "type": "wall", "a": [46.5, 22.4], "b": [46.5, 26.55], "z0": 2.65, "z1": 3.23, "tile": "crash_wall", "thick": 0.21},
+    {"id": "inspection_crossbar_north", "type": "fixture", "rect": [46.38, 22.39, 46.62, 22.61], "top": 3.21, "side": "quarry_iron", "cap": "tin"},
+    {"id": "inspection_crossbar_south", "type": "fixture", "rect": [46.38, 26.39, 46.62, 26.61], "top": 3.21, "side": "quarry_iron", "cap": "tin"},
+    {"id": "inspection_gantry_lamp", "type": "light", "at": [46.9, 25.6], "reach": 4.2, "amount": 0.28},
+    {"id": "stripout_pad", "type": "paint", "rect": [33, 23, 38, 27], "floor": "oil_asphalt"},
+    {"id": "stripout_spares", "type": "fixture", "rect": [34.94, 25.12, 36.06, 25.88], "top": 1.05, "side": "junk_stack", "cap": "tin"},
+    {"id": "stripout_shop_cart", "type": "prop", "name": "wheelbarrow", "at": [35.8, 23.5]},
+    {"id": "stripout_welding_pool", "type": "light", "at": [35.5, 24.8], "reach": 3.1, "amount": 0.23},
+    {"id": "inspection_label", "type": "label", "at": [46, 24], "text": "INSPECTION GANTRY"}
+  ]
+}

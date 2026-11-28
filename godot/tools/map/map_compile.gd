@@ -329,7 +329,7 @@ static func _apply(b, o: Dictionary, ctx: Dictionary) -> void:
 				float(v["bottom"])
 			)
 		"prop":
-			_prop(b, v, ctx)
+			_prop(b, v, o.has("angle"))
 		"sign":
 			var at := _v(v["at"])
 			var lift := float(v["z"]) - _ground(b, at)
@@ -406,17 +406,20 @@ static func _ground(b, at: Vector2) -> float:
 
 ## A modelled prop (town_props.json) or an old flat one (GameState.PROP_HEIGHTS),
 ## lifted onto the floor at z (a deck).
-static func _prop(b, v: Dictionary, _ctx: Dictionary) -> void:
+static func _prop(b, v: Dictionary, has_angle: bool) -> void:
 	var name := String(v["name"])
 	var at := _v(v["at"])
 	var lift := float(v["z"]) - _ground(b, at)
 	if GameState.PROP_HEIGHTS.has(name):
 		b.prop(name, at.x, at.y)
 		return
-	var before: int = b.billboards.size()
-	b.town(name, at.x, at.y, {"z": lift} if lift > 0.0 else {})
-	if lift > 0.0 and b.billboards.size() > before:
-		b.billboards[b.billboards.size() - 1]["z"] = lift
+	var options := {}
+	if lift > 0.0:
+		options["z"] = lift
+	if has_angle:
+		options["plane"] = deg_to_rad(float(v["angle"]))
+		options["hung"] = true
+	b.town(name, at.x, at.y, options)
 
 
 ## A passage along cell centres: each straight leg a room `width` cells wide.

@@ -1,0 +1,23 @@
+{
+  "schema": "clmr-map",
+  "version": 1,
+  "id": "grainyard",
+  "base": {"plan": "grainyard"},
+  "meta": {"layout": 4},
+  "objects": [
+    {"id": "scale_approach_apron", "type": "paint", "rect": [15, 24, 20, 29], "floor": "concrete"},
+    {"id": "scale_west_baffle", "type": "fixture", "rect": [17.05, 24.85, 17.95, 26.32], "top": 1.63, "side": "mill_tin", "cap": "tin"},
+    {"id": "scale_west_stripe", "type": "fixture", "rect": [17.02, 24.82, 17.05, 26.35], "bottom": 0.48, "top": 0.74, "side": "warning", "cap": "tin"},
+    {"id": "scale_rail_light", "type": "light", "at": [16.2, 27], "reach": 4.6, "amount": 0.32},
+    {"id": "rail_loading_pad", "type": "paint", "rect": [28, 24, 34, 28], "floor": "concrete"},
+    {"id": "rail_cart", "type": "prop", "name": "wheelbarrow", "at": [29.5, 25.1]},
+    {"id": "coop_east_baffle", "type": "fixture", "rect": [54.7, 23.06, 55.85, 25.2], "top": 1.67, "side": "quarry_iron", "cap": "tin"},
+    {"id": "coop_east_baffle_stripe", "type": "fixture", "rect": [55.85, 23.05, 55.88, 25.22], "bottom": 0.54, "top": 0.78, "side": "warning", "cap": "tin"},
+    {"id": "coop_baffle_south_pad", "type": "paint", "rect": [54, 25, 58, 28], "floor": "gravel"},
+    {"id": "coop_north_light", "type": "light", "at": [55.8, 24.3], "reach": 4.1, "amount": 0.28},
+    {"id": "coop_corner_stock", "type": "prop", "name": "pallet_stack", "at": [57.8, 27.7]},
+    {"id": "scale_gantry", "type": "prop", "name": "grainyard_scale_portal", "at": [16.2, 26.5], "angle": 90},
+    {"id": "scale_new_north_post", "type": "fixture", "rect": [16.083, 24.383, 16.317, 24.617], "top": 2.25, "side": "mill_tin", "cap": "mill_tin"},
+    {"id": "scale_new_south_post", "type": "fixture", "rect": [16.083, 28.383, 16.317, 28.617], "top": 2.25, "side": "mill_tin", "cap": "mill_tin"}
+  ]
+}

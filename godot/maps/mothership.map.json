@@ -1,0 +1,28 @@
+{
+  "schema": "clmr-map",
+  "version": 1,
+  "id": "mothership",
+  "base": {"plan": "mothership"},
+  "meta": {"layout": 5},
+  "objects": [
+    {"id": "sorting_walk", "type": "paint", "rect": [62, 85, 68, 92], "floor": "ship_grate"},
+    {"id": "sorting_lane_west", "type": "paint", "rect": [62, 85, 63, 92], "floor": "ship_tin"},
+    {"id": "sorting_lane_east", "type": "paint", "rect": [67, 85, 68, 92], "floor": "ship_tin"},
+    {"id": "sorting_bulkhead_shield", "type": "fixture", "rect": [64.91, 89.13, 66.09, 89.87], "top": 1.32, "side": "ship_pod", "cap": "ship_tin"},
+    {"id": "sorting_crate_island", "type": "fixture", "rect": [62.03, 87.16, 62.97, 87.84], "top": 1.1, "side": "ship_hull", "cap": "ship_grate"},
+    {"id": "sorting_frame_west", "type": "wall", "a": [61.45, 86.8], "b": [61.45, 87.8], "z0": 0, "z1": 1.98, "tile": "ship_rib", "thick": 0.2},
+    {"id": "sorting_frame_east", "type": "wall", "a": [68.55, 86.8], "b": [68.55, 87.8], "z0": 0, "z1": 1.98, "tile": "ship_rib", "thick": 0.2},
+    {"id": "sorting_pod_glow", "type": "light", "at": [65.8, 88.6], "reach": 4.2, "amount": 0.36},
+    {"id": "sorting_crate_glow", "type": "light", "at": [62.5, 87.5], "reach": 4.1, "amount": 0.25},
+    {"id": "intake_push_baffle", "type": "fixture", "rect": [72.14, 78.14, 72.86, 78.86], "top": 1.01, "side": "ship_vat", "cap": "ship_grate"},
+    {"id": "intake_side_baffle", "type": "fixture", "rect": [75.14, 79.14, 75.86, 79.86], "top": 1.12, "side": "ship_tin", "cap": "ship_grate"},
+    {"id": "intake_baffle_glow", "type": "light", "at": [74.5, 79.4], "reach": 4.4, "amount": 0.3},
+    {"id": "sorting_specimen_vats", "type": "prop", "name": "ship_sorter_pod", "at": [66.65, 87.6], "angle": 12},
+    {"id": "bridge_emergency_shells", "type": "pickup", "name": "shells", "at": [66.5, 27.2]},
+    {"id": "trophy_armory_shells", "type": "pickup", "name": "shells", "at": [47.5, 24.5]},
+    {"id": "bunks_emergency_rinds", "type": "pickup", "name": "rinds", "at": [16.5, 51.5]},
+    {"id": "ring_emergency_shells", "type": "pickup", "name": "shells", "at": [54.5, 59.5]},
+    {"id": "engine_emergency_shells", "type": "pickup", "name": "shells", "at": [88.5, 42.5]},
+    {"id": "core_emergency_rinds", "type": "pickup", "name": "rinds", "at": [68.5, 58.5]}
+  ]
+}

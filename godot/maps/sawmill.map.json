@@ -1,0 +1,22 @@
+{
+  "schema": "clmr-map",
+  "version": 2,
+  "id": "sawmill",
+  "base": {"plan": "sawmill"},
+  "meta": {"layout": 10},
+  "objects": [
+    {"id": "grading_asphalt", "type": "paint", "rect": [61, 73, 70, 79], "floor": "mill_grit"},
+    {"id": "lumber_grading_shed_roof", "type": "roof", "at": [65, 74], "w": 5, "d": 4, "kind": "gable", "style": "tin", "eave": 2.88, "pitch": 0.32, "ends": false},
+    {"id": "lumber_grading_shed_post_nw", "type": "fixture", "rect": [65.39, 74.39, 65.61, 74.61], "top": 2.88, "side": "mill_tin", "cap": "counter_top"},
+    {"id": "lumber_grading_shed_post_ne", "type": "fixture", "rect": [69.39, 74.39, 69.61, 74.61], "top": 2.88, "side": "mill_tin", "cap": "counter_top"},
+    {"id": "lumber_grading_shed_post_sw", "type": "fixture", "rect": [65.39, 77.39, 65.61, 77.61], "top": 2.88, "side": "mill_tin", "cap": "counter_top"},
+    {"id": "lumber_grading_shed_post_se", "type": "fixture", "rect": [69.39, 77.39, 69.61, 77.61], "top": 2.88, "side": "mill_tin", "cap": "counter_top"},
+    {"id": "grading_log_stack", "type": "fixture", "rect": [67.78, 75.11, 69.22, 75.89], "top": 1.15, "side": "mill_log", "cap": "porch"},
+    {"id": "grading_dolly", "type": "prop", "name": "wheelbarrow", "at": [67.5, 76.5]},
+    {"id": "grading_lamp", "type": "light", "at": [67.4, 76.0], "reach": 4.9, "amount": 0.32},
+    {"id": "cutting_shield_west", "type": "fixture", "rect": [43.96, 17.17, 45.04, 17.83], "top": 1.05, "side": "mill_tin", "cap": "tin"},
+    {"id": "cutting_shield_east", "type": "fixture", "rect": [50.86, 16.15, 52.14, 16.85], "top": 1.05, "side": "mill_log", "cap": "wood"},
+    {"id": "cutting_sawdust_trail", "type": "paint", "rect": [46, 14, 51, 17], "floor": "mill_grit"},
+    {"id": "cutting_shed_rake", "type": "light", "at": [48.5, 16.4], "reach": 4.5, "amount": 0.19}
+  ]
+}

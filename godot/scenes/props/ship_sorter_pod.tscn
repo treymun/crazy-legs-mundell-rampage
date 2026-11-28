@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/view3d/prop_view.gd" id="1_2evc7"]
+[ext_resource type="PackedScene" path="res://assets3d/props/ship_sorter_pod.glb" id="2_yl78x"]
+
+[node name="ShipSorterPod" type="Node3D" unique_id=1732269874]
+script = ExtResource("1_2evc7")
+prop = "ship_sorter_pod"
+
+[node name="Model" type="Node3D" parent="." unique_id=1975494430 instance=ExtResource("2_yl78x")]

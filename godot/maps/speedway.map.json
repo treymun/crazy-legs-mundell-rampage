@@ -1,0 +1,27 @@
+{
+  "schema": "clmr-map",
+  "version": 2,
+  "id": "speedway",
+  "base": {"plan": "speedway"},
+  "meta": {"layout": 7},
+  "objects": [
+    {"id": "scrutineering_asphalt", "type": "paint", "rect": [8, 94, 15, 99], "floor": "oil_asphalt"},
+    {"id": "scrutineering_jersey_barrier", "type": "fixture", "rect": [9.82, 97.15, 11.18, 97.85], "top": 1.5, "side": "quarry_iron", "cap": "concrete"},
+    {"id": "scrutineering_tire_wall", "type": "prop", "name": "tire_pile", "at": [9.2, 97.5]},
+    {"id": "scrutineering_hood_roof", "type": "roof", "at": [12, 92], "w": 4, "d": 5, "kind": "shed", "style": "tin", "eave": 2.87, "pitch": 0.32, "ends": false},
+    {"id": "scrutineering_hood_post_nw", "type": "fixture", "rect": [12.39, 92.39, 12.61, 92.61], "top": 2.87, "side": "tire_wall", "cap": "counter_top"},
+    {"id": "scrutineering_hood_post_ne", "type": "fixture", "rect": [15.39, 92.39, 15.61, 92.61], "top": 2.87, "side": "tire_wall", "cap": "counter_top"},
+    {"id": "scrutineering_hood_post_sw", "type": "fixture", "rect": [12.39, 96.39, 12.61, 96.61], "top": 2.87, "side": "tire_wall", "cap": "counter_top"},
+    {"id": "scrutineering_hood_post_se", "type": "fixture", "rect": [15.39, 96.39, 15.61, 96.61], "top": 2.87, "side": "tire_wall", "cap": "counter_top"},
+    {"id": "scrutineering_tire_cart", "type": "prop", "name": "tire_stack", "at": [14.45, 95.4]},
+    {"id": "scrutineering_tools", "type": "fixture", "rect": [13.14, 94.14, 13.86, 94.86], "top": 0.83, "side": "garage_door", "cap": "counter_top"},
+    {"id": "scrutineering_light", "type": "light", "at": [13.5, 95.7], "reach": 5, "amount": 0.29},
+    {"id": "hauler_tool_cover", "type": "fixture", "rect": [41.14, 94.14, 41.86, 94.86], "top": 1.01, "side": "crash_wall", "cap": "tin"},
+    {"id": "hauler_service_step", "type": "stairs", "rect": [6.1, 18.4, 7.8, 23.8], "from": 0, "to": 2.7, "toward": "n", "tile": "steel_mesh", "edge": "quarry_iron"},
+    {"id": "hauler_tire_cover", "type": "fixture", "rect": [44.14, 92.14, 44.86, 92.86], "top": 0.8, "side": "tire_wall", "cap": "tin"},
+    {"id": "scrutineering_tech_beacon", "type": "prop", "name": "speedway_tech_board", "at": [14.55, 97.4], "angle": -12},
+    {"id": "scrutineering_tech_beacon_base", "type": "fixture", "rect": [14.34, 97.19, 14.76, 97.61], "top": 0.17, "side": "concrete", "cap": "concrete"},
+    {"id": "truck_lot_chock_cart", "type": "fixture", "rect": [39.14, 87.14, 39.86, 87.86], "top": 1.04, "side": "tire_wall", "cap": "tin"},
+    {"id": "crusher_pit_tow_box", "type": "fixture", "rect": [138.14, 28.14, 138.86, 28.86], "top": 1.04, "side": "junk_stack", "cap": "tin"}
+  ]
+}

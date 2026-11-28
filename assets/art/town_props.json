@@ -223,6 +223,10 @@
 		1.65,
 		2.99
 	],
+	"fair_midway_marquee": [
+		6.03,
+		4.37
+	],
 	"ferris_wheel": [
 		4.25,
 		5.83
@@ -286,6 +290,10 @@
 	"giant_hog": [
 		2.99,
 		2.42
+	],
+	"grainyard_scale_portal": [
+		4.29,
+		3.8
 	],
 	"grill": [
 		1.09,
@@ -987,6 +995,10 @@
 		1.95,
 		2.7
 	],
+	"ship_sorter_pod": [
+		2.11,
+		2.25
+	],
 	"skiff": [
 		3.49,
 		0.93
@@ -1006,6 +1018,10 @@
 	"specimen_jar_broken": [
 		0.99,
 		1.16
+	],
+	"speedway_tech_board": [
+		1.48,
+		3.13
 	],
 	"still": [
 		1.49,

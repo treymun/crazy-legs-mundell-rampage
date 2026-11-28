@@ -4,7 +4,7 @@
   "id": "feedstore",
   "size": [28, 22],
   "border": "hedgerow",
-  "meta": {"title": "MUNDELL FEED & SEED", "sky": "sky", "layout": 1, "intro": "BILLY PARKED HIS TRUCK UNDER THE GRAIN CHUTE. HELP HIM OUT."},
+  "meta": {"title": "MUNDELL FEED & SEED", "sky": "sky", "layout": 2, "intro": "BILLY PARKED HIS TRUCK UNDER THE GRAIN CHUTE. HELP HIM OUT."},
   "districts": [{"id": "outside", "name": "FEED YARD"}, {"id": "store", "name": "FEED STORE", "tint": [1, 0.94, 0.84]}, {"id": "office", "name": "OFFICE", "tint": [0.92, 0.96, 1]}],
   "spawn": {"at": [3.5, 18.5], "angle": -40},
   "objects": [
@@ -35,6 +35,15 @@
     {"id": "shop_lamp", "type": "light", "at": [8, 7.5], "reach": 5, "amount": 0.18},
     {"id": "sp_yard", "type": "spawn_point", "at": [24.5, 18.5]},
     {"id": "sp_dock", "type": "spawn_point", "at": [20.5, 10.5], "z": 0.9},
-    {"id": "sp_loft", "type": "spawn_point", "at": [12.5, 6.5], "z": 1.7}
+    {"id": "sp_loft", "type": "spawn_point", "at": [12.5, 6.5], "z": 1.7},
+    {"id": "chute_inspection_floor", "type": "paint", "rect": [20, 13, 25, 18], "floor": "tracks"},
+    {"id": "chute_inspection_sack_stack", "type": "fixture", "rect": [23.14, 15.98, 23.86, 17.02], "top": 1.04, "side": "feed", "cap": "porch"},
+    {"id": "chute_inspection_tools", "type": "fixture", "rect": [21.14, 14.14, 21.86, 14.86], "top": 0.95, "side": "mill_tin", "cap": "tin"},
+    {"id": "chute_inspection_supply_cart", "type": "prop", "name": "wheelbarrow", "at": [24.6, 14.3]},
+    {"id": "chute_inspection_frame", "type": "wall", "a": [22.4, 14.5], "b": [22.4, 17.5], "z0": 2.42, "z1": 2.81, "tile": "mill_tin", "thick": 0.14},
+    {"id": "chute_inspection_frame_north", "type": "fixture", "rect": [22.38, 14.38, 22.62, 14.62], "top": 2.8, "side": "mill_tin", "cap": "tin"},
+    {"id": "chute_inspection_frame_south", "type": "fixture", "rect": [22.38, 17.38, 22.62, 17.62], "top": 2.8, "side": "mill_tin", "cap": "tin"},
+    {"id": "chute_inspection_yard_light", "type": "light", "at": [23.5, 15.1], "reach": 4.2, "amount": 0.29},
+    {"id": "chute_inspection_label", "type": "label", "at": [23, 15], "text": "CHUTE INSPECTION"}
   ]
 }

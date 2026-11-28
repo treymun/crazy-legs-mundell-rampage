@@ -1,0 +1,20 @@
+{
+  "schema": "clmr-map",
+  "version": 2,
+  "id": "moonshine",
+  "base": {"plan": "moonshine"},
+  "meta": {"layout": 3},
+  "objects": [
+    {"id": "farm_truck_pullout", "type": "paint", "rect": [5, 89, 10, 93], "floor": "gravel"},
+    {"id": "farm_firewood_cover", "type": "fixture", "rect": [6.99, 90.08, 8.01, 90.92], "top": 1.18, "side": "barn", "cap": "wood"},
+    {"id": "farm_shelf_pitcher", "type": "prop", "name": "mash_barrel", "at": [6.5, 90.9]},
+    {"id": "ridge_wood_lantern_shed_roof", "type": "roof", "at": [3, 88], "w": 4, "d": 4, "kind": "gable", "style": "barn_red", "eave": 2.43, "pitch": 0.32, "ends": false},
+    {"id": "ridge_wood_lantern_shed_post_nw", "type": "fixture", "rect": [3.39, 88.39, 3.61, 88.61], "top": 2.43, "side": "barn", "cap": "counter_top"},
+    {"id": "ridge_wood_lantern_shed_post_ne", "type": "fixture", "rect": [6.39, 88.39, 6.61, 88.61], "top": 2.43, "side": "barn", "cap": "counter_top"},
+    {"id": "ridge_wood_lantern_shed_post_sw", "type": "fixture", "rect": [3.39, 91.39, 3.61, 91.61], "top": 2.43, "side": "barn", "cap": "counter_top"},
+    {"id": "ridge_wood_lantern_shed_post_se", "type": "fixture", "rect": [6.39, 91.39, 6.61, 91.61], "top": 2.43, "side": "barn", "cap": "counter_top"},
+    {"id": "ridge_woodpile", "type": "fixture", "rect": [4.14, 89.14, 4.86, 89.86], "top": 1, "side": "mill_log", "cap": "wood"},
+    {"id": "ridge_shed_lantern", "type": "light", "at": [5.25, 89.75], "reach": 3.5, "amount": 0.22},
+    {"id": "ridge_pullout_beam", "type": "light", "at": [8.0, 89.6], "reach": 3.9, "amount": 0.212}
+  ]
+}

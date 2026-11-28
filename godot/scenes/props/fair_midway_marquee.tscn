@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/view3d/prop_view.gd" id="1_xl3p0"]
+[ext_resource type="PackedScene" path="res://assets3d/props/fair_midway_marquee.glb" id="2_apt85"]
+
+[node name="FairMidwayMarquee" type="Node3D" unique_id=2132395945]
+script = ExtResource("1_xl3p0")
+prop = "fair_midway_marquee"
+
+[node name="Model" type="Node3D" parent="." unique_id=1951264608 instance=ExtResource("2_apt85")]

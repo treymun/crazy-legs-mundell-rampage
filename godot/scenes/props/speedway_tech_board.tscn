@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/view3d/prop_view.gd" id="1_csiqu"]
+[ext_resource type="PackedScene" path="res://assets3d/props/speedway_tech_board.glb" id="2_c8khs"]
+
+[node name="SpeedwayTechBoard" type="Node3D" unique_id=844860540]
+script = ExtResource("1_csiqu")
+prop = "speedway_tech_board"
+
+[node name="Model" type="Node3D" parent="." unique_id=1470410184 instance=ExtResource("2_c8khs")]

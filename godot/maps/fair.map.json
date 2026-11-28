@@ -1,0 +1,33 @@
+{
+  "schema": "clmr-map",
+  "version": 2,
+  "id": "fair",
+  "base": {"plan": "fair"},
+  "meta": {"layout": 8},
+  "objects": [
+    {"id": "arcade_walk", "type": "paint", "rect": [60, 33, 69, 42], "floor": "porch"},
+    {"id": "arcade_left_post", "type": "fixture", "rect": [60.36, 39.36, 60.64, 39.64], "top": 2.88, "side": "fair_booth"},
+    {"id": "arcade_right_post", "type": "fixture", "rect": [68.36, 39.36, 68.64, 39.64], "top": 2.88, "side": "fair_booth"},
+    {"id": "arcade_back_left_post", "type": "fixture", "rect": [60.36, 34.36, 60.64, 34.64], "top": 2.88, "side": "fair_booth"},
+    {"id": "arcade_back_right_post", "type": "fixture", "rect": [68.36, 34.36, 68.64, 34.64], "top": 2.88, "side": "fair_booth"},
+    {"id": "arcade_canopy", "type": "roof", "at": [60, 34], "kind": "hip", "w": 9.0, "d": 6.0, "eave": 2.82, "pitch": 0.36, "style": "barn_red", "ends": false},
+    {"id": "arcade_stock_counter", "type": "fixture", "rect": [61.25, 37.55, 63.45, 38.45], "top": 0.94, "side": "detail_wall_prize_skirting", "cap": "counter_top"},
+    {"id": "arcade_return_counter", "type": "fixture", "rect": [65.9, 35.65, 68.2, 36.55], "top": 0.96, "side": "detail_wall_raffle_stripes", "cap": "counter_top"},
+    {"id": "arcade_stock_prizes", "type": "prop", "name": "prize_bear", "at": [62.2, 38], "z": 0.94},
+    {"id": "arcade_returns", "type": "prop", "name": "balloons", "at": [67, 36.1], "z": 0.96},
+    {"id": "arcade_redemption_light", "type": "light", "at": [62.4, 38.55], "reach": 4.2, "amount": 0.3},
+    {"id": "arcade_returns_light", "type": "light", "at": [67.5, 35.45], "reach": 3.8, "amount": 0.28},
+    {"id": "pavilion_crate_set", "type": "fixture", "rect": [68.0, 8.55, 69.55, 9.2], "top": 0.9, "side": "crate_side", "cap": "counter_top"},
+    {"id": "pavilion_crate_fill", "type": "prop", "name": "balloons", "at": [69.5, 8.05]},
+    {"id": "freight_service_stairs", "type": "stairs", "rect": [102, 30.55, 105.6, 31.9], "from": 0, "to": 2.2, "toward": "w", "tile": "porch", "edge": "fair_iron"},
+    {"id": "pavilion_loading_lane", "type": "paint", "rect": [67, 8, 71, 11], "floor": "fair_gravel"},
+    {"id": "arcade_marquee", "type": "prop", "name": "fair_midway_marquee", "at": [64.5, 41.5], "angle": 0},
+    {"id": "arcade_marquee_west_base", "type": "fixture", "rect": [61.4, 41.4, 61.6, 41.6], "top": 2.62, "side": "fair_booth", "cap": "fair_booth"},
+    {"id": "arcade_marquee_east_base", "type": "fixture", "rect": [67.4, 41.4, 67.6, 41.6], "top": 2.62, "side": "fair_booth", "cap": "fair_booth"},
+    {"id": "midway_game_stock", "type": "fixture", "rect": [64.12, 58.18, 64.88, 58.82], "top": 1.04, "side": "detail_wall_prize_skirting", "cap": "counter_top"},
+    {"id": "midway_lost_ticket_stock", "type": "fixture", "rect": [64.13, 52.17, 64.87, 52.83], "top": 0.94, "side": "fair_booth", "cap": "counter_top"},
+    {"id": "midway_east_return_stock", "type": "fixture", "rect": [66.14, 45.16, 66.86, 45.84], "top": 0.93, "side": "detail_wall_raffle_stripes", "cap": "counter_top"},
+    {"id": "pavilion_loading_screen", "type": "fixture", "rect": [64.12, 8.21, 64.88, 8.79], "top": 1.04, "side": "fair_booth", "cap": "counter_top"},
+    {"id": "pavilion_stage_box", "type": "fixture", "rect": [67.13, 11.1, 67.87, 11.9], "top": 0.9, "side": "fair_booth", "cap": "counter_top"}
+  ]
+}

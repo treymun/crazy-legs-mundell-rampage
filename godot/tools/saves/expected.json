@@ -9,8 +9,8 @@
 		"retained": [
 			"hickston"
 		],
-		"x": 66.212,
-		"y": 78.968
+		"x": 64.5,
+		"y": 81.5
 	},
 	"v10_hickston_fight.json": {
 		"alive": 89.0,
@@ -43,8 +43,8 @@
 		"replay": true,
 		"reserve": 174.0,
 		"retained": [],
-		"x": 65.506,
-		"y": 90.389
+		"x": 64.5,
+		"y": 92.5
 	},
 	"v10_quarry_replay.json": {
 		"alive": 43.0,
@@ -54,8 +54,8 @@
 		"replay": true,
 		"reserve": 159.0,
 		"retained": [],
-		"x": 65.506,
-		"y": 79.389
+		"x": 64.5,
+		"y": 81.5
 	},
 	"v10_sawmill_slot.json": {
 		"alive": 44.0,
@@ -81,28 +81,28 @@
 		"y": 100.5
 	},
 	"v11_fair_carrying_hickston.json": {
-		"alive": 48,
+		"alive": 48.0,
 		"health": 100.0,
-		"kills": 0,
+		"kills": 0.0,
 		"level": "fair",
 		"replay": false,
-		"reserve": 30,
+		"reserve": 30.0,
 		"retained": [
 			"hickston"
 		],
-		"x": 66.212,
-		"y": 78.968
+		"x": 64.5,
+		"y": 81.5
 	},
 	"v11_hickston_fight.json": {
-		"alive": 65,
+		"alive": 89.0,
 		"health": 100.0,
-		"kills": 0,
+		"kills": 0.0,
 		"level": "hickston",
 		"replay": false,
-		"reserve": 24,
+		"reserve": 24.0,
 		"retained": [],
-		"x": 9.448,
-		"y": 73.889
+		"x": 7.5,
+		"y": 69.5
 	},
 	"v11_hickston_fight_layout8.json": {
 		"alive": 89.0,
@@ -116,16 +116,16 @@
 		"y": 69.5
 	},
 	"v11_hickston_wrecked.json": {
-		"alive": 65,
-		"down": 56,
+		"alive": 89.0,
+		"down": 56.0,
 		"health": 100.0,
-		"kills": 0,
+		"kills": 0.0,
 		"level": "hickston",
 		"replay": false,
-		"reserve": 18,
+		"reserve": 18.0,
 		"retained": [],
-		"x": 5.713,
-		"y": 73.356
+		"x": 7.5,
+		"y": 69.5
 	},
 	"v11_hickston_wrecked_layout8.json": {
 		"alive": 89.0,
@@ -140,15 +140,15 @@
 		"y": 69.5
 	},
 	"v11_moonshine_replay.json": {
-		"alive": 49,
+		"alive": 49.0,
 		"health": 100.0,
-		"kills": 0,
+		"kills": 0.0,
 		"level": "moonshine",
 		"replay": true,
-		"reserve": 159,
+		"reserve": 159.0,
 		"retained": [],
-		"x": 10.506,
-		"y": 90.389
+		"x": 9.5,
+		"y": 92.5
 	},
 	"v11_moonshine_replay_layout1.json": {
 		"alive": 49.0,
@@ -162,38 +162,38 @@
 		"y": 92.5
 	},
 	"v11_mothership_replay.json": {
-		"alive": 78,
+		"alive": 78.0,
 		"health": 100.0,
-		"kills": 0,
+		"kills": 0.0,
 		"level": "mothership",
 		"replay": true,
-		"reserve": 174,
+		"reserve": 174.0,
 		"retained": [],
-		"x": 65.506,
-		"y": 90.389
+		"x": 64.5,
+		"y": 92.5
 	},
 	"v11_quarry_replay.json": {
-		"alive": 43,
+		"alive": 43.0,
 		"health": 100.0,
-		"kills": 0,
+		"kills": 0.0,
 		"level": "quarry",
 		"replay": true,
-		"reserve": 159,
+		"reserve": 159.0,
 		"retained": [],
-		"x": 65.506,
-		"y": 79.389
+		"x": 64.5,
+		"y": 81.5
 	},
 	"v11_sawmill_slot.json": {
-		"alive": 44,
+		"alive": 44.0,
 		"health": 100.0,
-		"kills": 0,
+		"kills": 0.0,
 		"label": "OLD SLOT",
 		"level": "sawmill",
 		"replay": false,
-		"reserve": 30,
+		"reserve": 30.0,
 		"retained": [],
-		"x": 64.913,
-		"y": 80.137
+		"x": 64.5,
+		"y": 81.5
 	},
 	"v11_sawmill_slot_layout8.json": {
 		"alive": 44.0,
@@ -208,15 +208,15 @@
 		"y": 81.5
 	},
 	"v11_speedway_replay.json": {
-		"alive": 59,
+		"alive": 59.0,
 		"health": 100.0,
-		"kills": 0,
+		"kills": 0.0,
 		"level": "speedway",
 		"replay": true,
-		"reserve": 162,
+		"reserve": 162.0,
 		"retained": [],
-		"x": 13.006,
-		"y": 98.389
+		"x": 12.0,
+		"y": 100.5
 	},
 	"v11_speedway_replay_layout5.json": {
 		"alive": 59.0,
@@ -242,6 +242,19 @@
 		"x": 66.212,
 		"y": 78.968
 	},
+	"v12_fair_carrying_hickston_layout7.json": {
+		"alive": 48.0,
+		"health": 100.0,
+		"kills": 0.0,
+		"level": "fair",
+		"replay": false,
+		"reserve": 30.0,
+		"retained": [
+			"hickston"
+		],
+		"x": 64.5,
+		"y": 81.5
+	},
 	"v12_hickston_fight.json": {
 		"alive": 60,
 		"health": 100.0,
@@ -252,6 +265,17 @@
 		"retained": [],
 		"x": 9.448,
 		"y": 73.889
+	},
+	"v12_hickston_fight_layout9.json": {
+		"alive": 89.0,
+		"health": 100.0,
+		"kills": 0.0,
+		"level": "hickston",
+		"replay": false,
+		"reserve": 24.0,
+		"retained": [],
+		"x": 7.5,
+		"y": 69.5
 	},
 	"v12_hickston_wrecked.json": {
 		"alive": 60,
@@ -265,6 +289,17 @@
 		"x": 5.713,
 		"y": 73.356
 	},
+	"v12_hickston_wrecked_layout9.json": {
+		"alive": 89.0,
+		"health": 100.0,
+		"kills": 0.0,
+		"level": "hickston",
+		"replay": false,
+		"reserve": 18.0,
+		"retained": [],
+		"x": 7.5,
+		"y": 69.5
+	},
 	"v12_moonshine_replay.json": {
 		"alive": 30,
 		"health": 100.0,
@@ -276,8 +311,19 @@
 		"x": 10.506,
 		"y": 90.389
 	},
+	"v12_moonshine_replay_layout2.json": {
+		"alive": 49.0,
+		"health": 100.0,
+		"kills": 0.0,
+		"level": "moonshine",
+		"replay": true,
+		"reserve": 159.0,
+		"retained": [],
+		"x": 9.5,
+		"y": 92.5
+	},
 	"v12_mothership_replay.json": {
-		"alive": 46,
+		"alive": 45,
 		"health": 100.0,
 		"kills": 0,
 		"level": "mothership",
@@ -287,8 +333,19 @@
 		"x": 65.506,
 		"y": 90.389
 	},
+	"v12_mothership_replay_layout4.json": {
+		"alive": 78.0,
+		"health": 100.0,
+		"kills": 0.0,
+		"level": "mothership",
+		"replay": true,
+		"reserve": 174.0,
+		"retained": [],
+		"x": 64.5,
+		"y": 92.5
+	},
 	"v12_quarry_replay.json": {
-		"alive": 26,
+		"alive": 25,
 		"health": 100.0,
 		"kills": 0,
 		"level": "quarry",
@@ -298,8 +355,19 @@
 		"x": 65.506,
 		"y": 79.389
 	},
+	"v12_quarry_replay_layout7.json": {
+		"alive": 43.0,
+		"health": 100.0,
+		"kills": 0.0,
+		"level": "quarry",
+		"replay": true,
+		"reserve": 159.0,
+		"retained": [],
+		"x": 64.5,
+		"y": 81.5
+	},
 	"v12_sawmill_slot.json": {
-		"alive": 31,
+		"alive": 30,
 		"health": 100.0,
 		"kills": 0,
 		"label": "OLD SLOT",
@@ -309,6 +377,18 @@
 		"retained": [],
 		"x": 64.913,
 		"y": 80.137
+	},
+	"v12_sawmill_slot_layout9.json": {
+		"alive": 44.0,
+		"health": 100.0,
+		"kills": 0.0,
+		"label": "OLD SLOT",
+		"level": "sawmill",
+		"replay": false,
+		"reserve": 30.0,
+		"retained": [],
+		"x": 64.5,
+		"y": 81.5
 	},
 	"v12_speedway_replay.json": {
 		"alive": 32,
@@ -320,6 +400,17 @@
 		"retained": [],
 		"x": 13.006,
 		"y": 98.389
+	},
+	"v12_speedway_replay_layout6.json": {
+		"alive": 59.0,
+		"health": 100.0,
+		"kills": 0.0,
+		"level": "speedway",
+		"replay": true,
+		"reserve": 162.0,
+		"retained": [],
+		"x": 12.0,
+		"y": 100.5
 	},
 	"v4_fair_carrying_hickston.json": {
 		"alive": 48.0,
@@ -729,8 +820,8 @@
 		"replay": true,
 		"reserve": 174.0,
 		"retained": [],
-		"x": 65.506,
-		"y": 90.389
+		"x": 64.5,
+		"y": 92.5
 	},
 	"v8_mothership_replay_layout2.json": {
 		"alive": 78.0,
@@ -762,8 +853,8 @@
 		"replay": true,
 		"reserve": 159.0,
 		"retained": [],
-		"x": 65.506,
-		"y": 79.389
+		"x": 64.5,
+		"y": 81.5
 	},
 	"v8_quarry_replay_layout4.json": {
 		"alive": 43.0,
@@ -889,8 +980,8 @@
 		"retained": [
 			"hickston"
 		],
-		"x": 66.212,
-		"y": 78.968
+		"x": 64.5,
+		"y": 81.5
 	},
 	"v9_fair_carrying_hickston_layout7.json": {
 		"alive": 48.0,
@@ -959,8 +1050,8 @@
 		"replay": true,
 		"reserve": 174.0,
 		"retained": [],
-		"x": 65.506,
-		"y": 90.389
+		"x": 64.5,
+		"y": 92.5
 	},
 	"v9_quarry_replay.json": {
 		"alive": 43.0,
@@ -970,8 +1061,8 @@
 		"replay": true,
 		"reserve": 159.0,
 		"retained": [],
-		"x": 65.506,
-		"y": 79.389
+		"x": 64.5,
+		"y": 81.5
 	},
 	"v9_quarry_replay_layout6.json": {
 		"alive": 43.0,

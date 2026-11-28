@@ -1,0 +1,20 @@
+{
+  "schema": "clmr-map",
+  "version": 2,
+  "id": "county_quarry",
+  "base": {"plan": "county_quarry"},
+  "meta": {"layout": 3},
+  "objects": [
+    {"id": "bench_turnout_pad", "type": "paint", "rect": [60, 39, 68, 45], "floor": "quarry_dust"},
+    {"id": "bench_cage_shed_roof", "type": "roof", "at": [63, 39], "w": 4, "d": 4, "kind": "shed", "style": "tin", "eave": 2.57, "pitch": 0.32, "ends": false},
+    {"id": "bench_cage_shed_post_nw", "type": "fixture", "rect": [63.39, 39.39, 63.61, 39.61], "top": 2.57, "side": "quarry_iron", "cap": "counter_top"},
+    {"id": "bench_cage_shed_post_ne", "type": "fixture", "rect": [66.39, 39.39, 66.61, 39.61], "top": 2.57, "side": "quarry_iron", "cap": "counter_top"},
+    {"id": "bench_cage_shed_post_sw", "type": "fixture", "rect": [63.39, 42.39, 63.61, 42.61], "top": 2.57, "side": "quarry_iron", "cap": "counter_top"},
+    {"id": "bench_cage_shed_post_se", "type": "fixture", "rect": [66.39, 42.39, 66.61, 42.61], "top": 2.57, "side": "quarry_iron", "cap": "counter_top"},
+    {"id": "bench_cage_rack", "type": "fixture", "rect": [63.92, 40.12, 65.08, 40.88], "top": 1.18, "side": "quarry_iron", "cap": "tin"},
+    {"id": "bench_ore_deflector", "type": "fixture", "rect": [61.14, 42.14, 61.86, 42.86], "top": 0.98, "side": "quarry_face", "cap": "quarry_dust"},
+    {"id": "bench_cage_cart", "type": "prop", "name": "cable_spool", "at": [65.5, 41.5]},
+    {"id": "bench_cage_backlight", "type": "light", "at": [64.5, 42.5], "reach": 4.64, "amount": 0.27},
+    {"id": "bench_cage_label", "type": "label", "at": [65, 41], "text": "ORE CHECKPOINT"}
+  ]
+}

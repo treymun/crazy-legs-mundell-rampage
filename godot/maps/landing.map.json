@@ -1,0 +1,20 @@
+{
+  "schema": "clmr-map",
+  "version": 2,
+  "id": "landing",
+  "base": {"plan": "landing"},
+  "meta": {"layout": 3},
+  "objects": [
+    {"id": "net_landing_apron", "type": "paint", "rect": [6, 3, 12, 8], "floor": "bayou_planks"},
+    {"id": "net_drying_shelter_roof", "type": "roof", "at": [9, 4], "w": 4, "d": 4, "kind": "shed", "style": "plank", "eave": 2.46, "pitch": 0.32, "ends": false},
+    {"id": "net_drying_shelter_post_nw", "type": "fixture", "rect": [9.39, 4.39, 9.61, 4.61], "top": 2.46, "side": "bayou_stilts", "cap": "counter_top"},
+    {"id": "net_drying_shelter_post_ne", "type": "fixture", "rect": [12.39, 4.39, 12.61, 4.61], "top": 2.46, "side": "bayou_stilts", "cap": "counter_top"},
+    {"id": "net_drying_shelter_post_sw", "type": "fixture", "rect": [9.39, 7.39, 9.61, 7.61], "top": 2.46, "side": "bayou_stilts", "cap": "counter_top"},
+    {"id": "net_drying_shelter_post_se", "type": "fixture", "rect": [12.39, 7.39, 12.61, 7.61], "top": 2.46, "side": "bayou_stilts", "cap": "counter_top"},
+    {"id": "net_drying_float_boxes", "type": "fixture", "rect": [9.95, 5.11, 11.05, 5.89], "top": 1.02, "side": "bayou_shack", "cap": "bayou_planks"},
+    {"id": "net_drying_edge_boxes", "type": "fixture", "rect": [12.14, 6.14, 12.86, 6.86], "top": 0.91, "side": "bayou_shack", "cap": "bayou_planks"},
+    {"id": "net_drying_rack", "type": "prop", "name": "net_rack", "at": [11.5, 7.3]},
+    {"id": "net_drying_fisher_light", "type": "light", "at": [10.6, 5.5], "reach": 4.06, "amount": 0.3},
+    {"id": "net_drying_label", "type": "label", "at": [11, 5], "text": "NET SHED"}
+  ]
+}

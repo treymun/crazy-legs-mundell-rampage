@@ -1,0 +1,21 @@
+{
+  "schema": "clmr-map",
+  "version": 2,
+  "id": "county_hickston",
+  "base": {"plan": "county_hickston"},
+  "meta": {"layout": 4},
+  "objects": [
+    {"id": "depot_rally_pad", "type": "paint", "rect": [58, 34, 64, 39], "floor": "tracks"},
+    {"id": "depot_resupply_porch_roof", "type": "roof", "at": [57, 34], "w": 4, "d": 5, "kind": "gable", "style": "barn_red", "eave": 2.58, "pitch": 0.32, "ends": false},
+    {"id": "depot_resupply_porch_post_nw", "type": "fixture", "rect": [57.39, 34.39, 57.61, 34.61], "top": 2.58, "side": "barn", "cap": "counter_top"},
+    {"id": "depot_resupply_porch_post_ne", "type": "fixture", "rect": [60.39, 34.39, 60.61, 34.61], "top": 2.58, "side": "barn", "cap": "counter_top"},
+    {"id": "depot_resupply_porch_post_sw", "type": "fixture", "rect": [57.39, 38.39, 57.61, 38.61], "top": 2.58, "side": "barn", "cap": "counter_top"},
+    {"id": "depot_resupply_porch_post_se", "type": "fixture", "rect": [60.39, 38.39, 60.61, 38.61], "top": 2.58, "side": "barn", "cap": "counter_top"},
+    {"id": "depot_cover_stacks", "type": "fixture", "rect": [57.95, 36.14, 59.05, 36.86], "top": 1.0, "side": "feed", "cap": "wood"},
+    {"id": "depot_parts_cart", "type": "prop", "name": "wheelbarrow", "at": [58.5, 35.35]},
+    {"id": "depot_runner_lamp", "type": "light", "at": [59.5, 36.6], "reach": 4.1, "amount": 0.29},
+    {"id": "market_loose_bales", "type": "fixture", "rect": [62.14, 35.14, 62.86, 35.86], "top": 0.84, "side": "feed", "cap": "wood"},
+    {"id": "market_lantern", "type": "light", "at": [62.6, 36.8], "reach": 3.2, "amount": 0.19},
+    {"id": "depot_label", "type": "label", "at": [59, 35], "text": "DEPOT PORCH"}
+  ]
+}

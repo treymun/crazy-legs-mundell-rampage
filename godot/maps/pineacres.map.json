@@ -1,0 +1,20 @@
+{
+  "schema": "clmr-map",
+  "version": 2,
+  "id": "pineacres",
+  "base": {"plan": "pineacres"},
+  "meta": {"layout": 3},
+  "objects": [
+    {"id": "picnic_terrace_squares", "type": "paint", "rect": [15, 25, 22, 29], "floor": "porch"},
+    {"id": "picnic_terrace_roof_roof", "type": "roof", "at": [16, 25], "w": 5, "d": 3, "kind": "gable", "style": "whitewash", "eave": 2.43, "pitch": 0.32, "ends": false},
+    {"id": "picnic_terrace_roof_post_nw", "type": "fixture", "rect": [16.39, 25.39, 16.61, 25.61], "top": 2.43, "side": "kit_clapboard", "cap": "counter_top"},
+    {"id": "picnic_terrace_roof_post_ne", "type": "fixture", "rect": [20.39, 25.39, 20.61, 25.61], "top": 2.43, "side": "kit_clapboard", "cap": "counter_top"},
+    {"id": "picnic_terrace_roof_post_sw", "type": "fixture", "rect": [16.39, 27.39, 16.61, 27.61], "top": 2.43, "side": "kit_clapboard", "cap": "counter_top"},
+    {"id": "picnic_terrace_roof_post_se", "type": "fixture", "rect": [20.39, 27.39, 20.61, 27.61], "top": 2.43, "side": "kit_clapboard", "cap": "counter_top"},
+    {"id": "picnic_terrace_counter", "type": "fixture", "rect": [16.88, 26.14, 18.12, 26.86], "top": 0.91, "side": "kit_clapboard", "cap": "counter_top"},
+    {"id": "picnic_terrace_screen", "type": "fixture", "rect": [21.11, 26.92, 21.89, 28.08], "top": 1.09, "side": "trailer", "cap": "wood"},
+    {"id": "picnic_terrace_grill", "type": "prop", "name": "burn_barrel", "at": [15.52, 25.5]},
+    {"id": "picnic_terrace_wall_light", "type": "light", "at": [18.3, 26.8], "reach": 3.75, "amount": 0.3},
+    {"id": "picnic_terrace_label", "type": "label", "at": [18, 26], "text": "PICNIC TERRACE"}
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "schema": "clmr-map",
+  "version": 2,
+  "id": "holler",
+  "base": {"plan": "holler"},
+  "meta": {"layout": 4},
+  "objects": [
+    {"id": "curing_shed_apron", "type": "paint", "rect": [21, 51, 27, 57], "floor": "tracks"},
+    {"id": "drying_lean_to_roof", "type": "roof", "at": [21, 52], "w": 4, "d": 4, "kind": "gable", "style": "barn_red", "eave": 2.58, "pitch": 0.32, "ends": false},
+    {"id": "drying_lean_to_post_nw", "type": "fixture", "rect": [21.39, 52.39, 21.61, 52.61], "top": 2.58, "side": "barn", "cap": "counter_top"},
+    {"id": "drying_lean_to_post_ne", "type": "fixture", "rect": [24.39, 52.39, 24.61, 52.61], "top": 2.58, "side": "barn", "cap": "counter_top"},
+    {"id": "drying_lean_to_post_sw", "type": "fixture", "rect": [21.39, 55.39, 21.61, 55.61], "top": 2.58, "side": "barn", "cap": "counter_top"},
+    {"id": "drying_lean_to_post_se", "type": "fixture", "rect": [24.39, 55.39, 24.61, 55.61], "top": 2.58, "side": "barn", "cap": "counter_top"},
+    {"id": "curing_late_load", "type": "fixture", "rect": [22.91, 54.14, 24.09, 54.86], "top": 0.96, "side": "crate_side", "cap": "wood"},
+    {"id": "curing_sack_stop", "type": "fixture", "rect": [27.14, 53.14, 27.86, 53.86], "top": 1.08, "side": "feed", "cap": "wood"},
+    {"id": "curing_tally_cart", "type": "prop", "name": "wheelbarrow", "at": [22.45, 53.4]},
+    {"id": "curing_shed_lamp", "type": "light", "at": [23.5, 54.9], "reach": 4.1, "amount": 0.3},
+    {"id": "curing_shed_label", "type": "label", "at": [23, 53], "text": "CURING SHED"}
+  ]
+}

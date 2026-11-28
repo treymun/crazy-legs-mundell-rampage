@@ -1,0 +1,21 @@
+{
+  "schema": "clmr-map",
+  "version": 2,
+  "id": "range",
+  "base": {"plan": "range"},
+  "meta": {"layout": 6},
+  "objects": [
+    {"id": "instruction_bench_floor", "type": "paint", "rect": [61, 77, 70, 81], "floor": "porch"},
+    {"id": "range_instruction_shelter_roof", "type": "roof", "at": [61, 77], "w": 9, "d": 4, "kind": "gable", "style": "plank", "eave": 2.7, "pitch": 0.32, "ends": false, "variant": 2},
+    {"id": "range_instruction_shelter_post_nw", "type": "fixture", "rect": [61.39, 77.39, 61.61, 77.61], "top": 2.7, "side": "stockyard", "cap": "counter_top"},
+    {"id": "range_instruction_shelter_post_ne", "type": "fixture", "rect": [69.39, 77.39, 69.61, 77.61], "top": 2.7, "side": "stockyard", "cap": "counter_top"},
+    {"id": "range_instruction_shelter_post_sw", "type": "fixture", "rect": [61.39, 80.39, 61.61, 80.61], "top": 2.7, "side": "stockyard", "cap": "counter_top"},
+    {"id": "range_instruction_shelter_post_se", "type": "fixture", "rect": [69.39, 80.39, 69.61, 80.61], "top": 2.7, "side": "stockyard", "cap": "counter_top"},
+    {"id": "range_instruction_left_bench", "type": "fixture", "rect": [61.88, 79.13, 63.12, 79.87], "top": 0.86, "side": "wood", "cap": "counter_top"},
+    {"id": "range_instruction_right_bench", "type": "fixture", "rect": [67.88, 79.13, 69.12, 79.87], "top": 0.86, "side": "wood", "cap": "counter_top"},
+    {"id": "range_instruction_board", "type": "prop", "name": "sawhorse", "at": [62.35, 78.2]},
+    {"id": "range_instruction_bay_light", "type": "light", "at": [63.45, 78.75], "reach": 4.65, "amount": 0.27},
+    {"id": "range_instruction_exit_light", "type": "light", "at": [67.55, 78.75], "reach": 4.65, "amount": 0.27},
+    {"id": "range_instruction_label", "type": "label", "at": [65, 80], "text": "INSTRUCTION SHELTER"}
+  ]
+}
