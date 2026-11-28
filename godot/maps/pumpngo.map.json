@@ -27,6 +27,8 @@
     {"id": "scene_garage_fluorescent", "type": "lamp", "at": [25.67, 16.44], "z": 2.44, "reach": 6.2, "amount": 1.6, "rgb": [0.56, 0.79, 1], "electric": true},
     {"id": "scene_garage_inspection_drop", "type": "lamp", "at": [27.36, 17.22], "z": 1.31, "reach": 4.8, "amount": 1.14, "rgb": [1, 0.59, 0.3], "electric": true},
     {"id": "scene_garage_stop_line", "type": "ground_mark", "image": "route_mark_pit", "at": [24.1, 16.56], "angle": 0, "reach": 0.78, "width": 0.44},
-    {"id": "scene_garage_lift_left_arm", "type": "fixture", "rect": [24.82, 15.8, 25.14, 16.14], "top": 0.54, "side": "diner_steel", "cap": "tin"}
+    {"id": "scene_garage_lift_left_arm", "type": "fixture", "rect": [24.82, 15.8, 25.14, 16.14], "top": 0.54, "side": "diner_steel", "cap": "tin"},
+    {"id": "garage_edge_hoist", "type": "prop_place", "image": "town_engine_hoist", "from_at": [37.5, 17.5], "at": [36.5, 17.5], "move_base": true, "angle": 90},
+    {"id": "east_yard_fuel_tank", "type": "prop_place", "image": "town_fuel_tank", "from_at": [36.5, 2.5], "at": [35.65, 2.77], "move_base": true, "angle": 0}
   ]
 }

@@ -47,6 +47,7 @@
     {"id": "scene_engine_return", "type": "lamp", "at": [86.1, 50.55], "z": 1.44, "reach": 5.1, "amount": 1.51, "rgb": [0.92, 0.38, 0.22], "electric": false},
     {"id": "scene_coupler_in", "type": "ground_mark", "image": "route_mark_ship", "at": [82.15, 50.5], "angle": 0, "reach": 1.02, "width": 0.44},
     {"id": "scene_engine_guard_a", "type": "enemy_start", "enemy": "engine-guard-a", "at": [88.65, 40.55]},
-    {"id": "probe_lab_first_specimen", "type": "prop_place", "image": "town_specimen_jar", "from_at": [34.5, 86.5], "at": [35.5, 85.5], "move_base": true}
+    {"id": "probe_lab_first_specimen", "type": "prop_place", "image": "town_specimen_jar", "from_at": [34.5, 86.5], "at": [35.5, 85.5], "move_base": true},
+    {"id": "command_deck_chair", "type": "prop_place", "image": "town_captain_chair", "from_at": [60.5, 60.5], "at": [62.45, 59.38], "move_base": true, "angle": -90}
   ]
 }

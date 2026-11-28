@@ -30,6 +30,7 @@
     {"id": "scene_cleaning_chute_lantern", "type": "lamp", "at": [25.97, 14.24], "z": 2.11, "reach": 6.4, "amount": 1.35, "rgb": [1, 0.76, 0.41], "electric": false},
     {"id": "scene_cleaning_hall_cool", "type": "lamp", "at": [26.85, 15.32], "z": 1.49, "reach": 5.1, "amount": 1.14, "rgb": [0.43, 0.78, 0.73], "electric": false},
     {"id": "scene_cleaning_scuffs", "type": "ground_mark", "image": "detail_wear_silt", "at": [24.25, 15.1], "angle": -12, "reach": 1.17, "width": 0.5},
-    {"id": "south_landing_lantern", "type": "prop_place", "image": "town_lantern_post", "from_at": [16.5, 23.5], "at": [16.5, 24.5], "move_base": true}
+    {"id": "south_landing_lantern", "type": "prop_place", "image": "town_lantern_post", "from_at": [16.5, 23.5], "at": [16.5, 24.5], "move_base": true},
+    {"id": "service_yard_tow_truck", "type": "prop_place", "image": "town_tow_truck", "from_at": [36.5, 2.5], "at": [35.44, 3.24], "move_base": true, "angle": 0}
   ]
 }

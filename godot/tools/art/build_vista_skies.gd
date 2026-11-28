@@ -1,4 +1,4 @@
-## Rebuild Possum County's 512x116 sky panoramas using the in-game palette.
+## Rebuild Possum County's 512x116 sky panoramas.
 extends SceneTree
 
 const Paint := preload("res://tools/art/paint.gd")
@@ -56,33 +56,63 @@ func _make(id: String, look: Array) -> Paint.Sheet:
 	rng.seed = seed
 	var phase := rng.randf() * TAU
 	var clouds := Paint.cloud_seamless(256, seed, [3, 7, 15, 27])
+	var wisps := Paint.cloud_seamless(256, seed + 69, [4, 11, 30])
+	var storm := style == "storm"
+	var night := style in ["moon", "orbit", "stars"]
+	var ribbons := style in ["ribbons", "streaks", "dust"]
+	var cloud_weight := .7 if storm else (.42 if night else .59)
 	var sheet := Paint.Sheet.new(WIDTH, HEIGHT)
 	for y in HEIGHT:
 		var t := float(y) / 93.0
-		var above := 1.0 - smoothstep(.0, .72, t)
-		var bloom := smoothstep(.52, 1.0, t)
 		for x in WIDTH:
-			var azimuth := float(x) * TAU / WIDTH
+			var azimuth := (float(x) + .5) * TAU / WIDTH
 			var bank := cos(azimuth + phase)
-			var spread := .77 + .23 * bank
+			var bend := sin(azimuth * 2.0 + phase) * 8.0 + bank * 7.0
+			var haze := t + (bend / 94.0) * smoothstep(.18, .8, t)
+			var above := 1.0 - smoothstep(.02, .81, haze)
+			var bloom := smoothstep(.44, 1.04, haze)
+			var spread := .70 + .30 * bank
 			var low := middle.lerp(light, bloom * spread)
 			var colour := low.lerp(top, above)
-			var bend := int(7 * sin(azimuth * 2.0 + phase))
-			var density := clouds[clampi(y * 2 + bend + 6, 0, 255) * 256 + x / 2]
-			var streak := sin(y * (.38 if style == "ribbons" else .24) + bank * 2.5)
-			var edge := smoothstep(.45, .64, density + streak * .06)
-			var cover := .72 if style in ["storm", "pines", "cypress"] else .49
-			if style in ["moon", "orbit", "stars"]:
-				cover = .2
-			var elevation := smoothstep(.08, .44, t) * (1.0 - smoothstep(.82, 1.04, t))
-			colour = colour.lerp(shade, cover * edge * elevation)
-			colour = colour.lightened(.035 * streak * (1.0 - edge) * elevation)
+			var cloud_y := float(y) * (2.8 if ribbons else 1.85) + bend * 2.0 + 24.0
+			var high_cloud := _sample(clouds, float(x) * .5, cloud_y)
+			var fine := _sample(wisps, float(x) * .5 + 81.0 + bend, float(y) * 2.45 + 30.0)
+			var density := high_cloud * .77 + fine * .23
+			var elevation := smoothstep(.04, .28, t) * (1.0 - smoothstep(.77, 1.11, t))
+			var edge := smoothstep(.38, .64, density)
+			var rim := (smoothstep(.38, .49, density) - edge) * elevation
+			var warm := .08 if night else smoothstep(.15, .85, haze) * (.22 + .12 * bank)
+			colour = colour.lerp(shade.darkened(.16), cloud_weight * edge * elevation)
+			colour = colour.lerp(light, maxf(0.0, rim) * warm)
+			# A little ordered grain spreads palette transitions in the final
+			# display pass without changing the palette itself.
+			var grain: float = (Paint.BAYER[(y % 4) * 4 + x % 4] / 16.0 - .5) * .066
+			colour = colour.lightened(grain + (fine - .5) * elevation * .046)
 			sheet.put(x, y, colour)
-	if style in ["moon", "stars", "orbit"]:
+	if night:
 		_night(sheet, light, style, phase)
 	if style != "orbit":
 		_ridgeline(sheet, ridge, style, phase)
-	return Paint.digitize(sheet, 2.0)
+	# The background shader reads RGB directly. Quantizing this wide gradient
+	# to the prop palette first left hard horizontal bands in the game.
+	return sheet
+
+
+func _sample(noise: PackedFloat32Array, x: float, y: float) -> float:
+	var i := floori(x)
+	var j := floori(y)
+	var y0 := (j & 255) * 256
+	var y1 := ((j + 1) & 255) * 256
+	var x0 := i & 255
+	var x1 := (i + 1) & 255
+	var a := lerpf(noise[y0 + x0], noise[y0 + x1], x - i)
+	var b := lerpf(noise[y1 + x0], noise[y1 + x1], x - i)
+	return lerpf(a, b, y - j)
+
+
+func _pixel(sheet: Paint.Sheet, x: int, y: int) -> Color:
+	var p := (y * WIDTH + x) * 4
+	return Color8(sheet.data[p], sheet.data[p + 1], sheet.data[p + 2])
 
 
 func _night(sheet: Paint.Sheet, light: Color, style: String, phase: float) -> void:
@@ -98,24 +128,39 @@ func _night(sheet: Paint.Sheet, light: Color, style: String, phase: float) -> vo
 		return
 	var x := int(fposmod(phase * WIDTH / TAU + 75, WIDTH))
 	x = clampi(x, 35, WIDTH - 35)
-	var y := 69 if style == "moon" else 78
+	var y := 64 if style == "moon" else 68
 	var r := 7 if style == "moon" else 21
 	var rim := Color("a2b5d2") if style == "moon" else Color("7faac3")
 	for cy in range(y - r - 2, y + r + 3):
 		for cx in range(x - r - 3, x + r + 4):
 			var d := Vector2(cx - x, cy - y).length()
 			if d <= r:
-				var relief := (cos(cx * .44 + cy * .23) + sin(cy * .34)) * .023
-				var sweep := clampf(.48 + .041 * (x - cx), .2, .91)
-				sheet.put(cx, cy, rim.darkened((1.0 - sweep) * .64 + relief))
+				var p := Vector2(cx - x, cy - y) / r
+				var surface := sqrt(maxf(0.0, 1.0 - p.length_squared()))
+				var relief := sin(cx * .39 + cy * .58 + cos(cx * .17) * 2.0) * .08
+				var facing := surface * .42 - p.x * .72 - p.y * .45
+				var lit := smoothstep(-.14, .84, facing)
+				var colour := rim.darkened(.76 - lit * .71 + relief)
+				if style == "orbit":
+					var coast := sin(cx * .33) * .45 + sin(cy * .3 + cos(cx * .24)) * .55
+					colour = colour.lerp(
+						Color("9da68b").darkened(.63 - lit * .53), smoothstep(.3, .65, coast)
+					)
+					colour = colour.lerp(rim.lightened(.20), (1.0 - surface) * lit * .55)
+				sheet.put(cx, cy, colour)
 			elif d < r + 1.6:
-				sheet.put(cx, cy, rim.darkened(.59))
+				var sky := _pixel(sheet, cx, cy)
+				sheet.put(cx, cy, sky.lerp(rim, .27 * (1.0 - (d - r) / 1.6)))
 
 
 func _ridgeline(sheet: Paint.Sheet, ridge: Color, style: String, phase: float) -> void:
 	for x in WIDTH:
 		var a := float(x) * TAU / WIDTH
 		var hills := sin(a * 3.0 + phase) * 3.0 + sin(a * 7.0 - phase) * 1.7
+		var distant := floori(85.0 + hills * .65 + sin(a * 12.0 + phase) * 1.15)
+		for y in range(distant, 94):
+			var sky := _pixel(sheet, x, y)
+			sheet.put(x, y, sky.lerp(ridge, .35 + float(y - distant) * .032))
 		var shelf := 92.0 + hills
 		if style == "dust":
 			shelf += roundf(sin(a * 5.0 + phase) * 2.0) * 1.4

@@ -474,21 +474,42 @@ static func _prop_place(b, v: Dictionary, has_angle: bool, issues: Array) -> voi
 		var bases: Array[Array] = []
 		for f: Array in b.fixtures:
 			var center := Vector2((f[0] + f[2]) * .5, (f[1] + f[3]) * .5)
-			if f[4] <= .05 and center.distance_to(origin) < .015:
+			if float(f[4]) - float(f[7]) <= .051 and center.distance_to(origin) < .015:
 				bases.append(f)
 		if bases.size() != 1:
 			issues.append(_issue("prop_base", v["id"], "Expected one low base at %s" % origin))
 			return
-		var base := bases[0]
-		var delta := at - origin
-		for i in [0, 2]:
-			base[i] = snappedf(base[i] + delta.x, .01)
-			base[i + 1] = snappedf(base[i + 1] + delta.y, .01)
+		_move_prop_base(b, bases[0], origin, at)
 	prop["x"] = snappedf(at.x, .01)
 	prop["y"] = snappedf(at.y, .01)
 	if has_angle:
 		prop["plane"] = deg_to_rad(float(v["angle"]))
 		prop["hung"] = true
+
+
+## Move the low fixture and its drawn cap together, including on raised ground.
+static func _move_prop_base(b, base: Array, origin: Vector2, at: Vector2) -> void:
+	var old_key := str(base[4])
+	var caps: Array = b.caps.get(old_key, [])
+	var old_cap := base.slice(0, 4)
+	old_cap.append(base[6])
+	caps.erase(old_cap)
+	if caps.is_empty():
+		b.caps.erase(old_key)
+	var delta := at - origin
+	var rise := _ground(b, at) - _ground(b, origin)
+	for i in [0, 2]:
+		base[i] = snappedf(float(base[i]) + delta.x, .01)
+		base[i + 1] = snappedf(float(base[i + 1]) + delta.y, .01)
+	base[4] = snappedf(float(base[4]) + rise, .01)
+	base[7] = snappedf(float(base[7]) + rise, .01)
+	if float(base[4]) >= .15 and float(base[4]) < 1.5 and not b.hidden_fixtures.has(base):
+		var cap := base.slice(0, 4)
+		cap.append(base[6])
+		var new_key := str(base[4])
+		if not b.caps.has(new_key):
+			b.caps[new_key] = []
+		b.caps[new_key].append(cap)
 
 
 ## A passage along cell centres: each straight leg a room `width` cells wide.

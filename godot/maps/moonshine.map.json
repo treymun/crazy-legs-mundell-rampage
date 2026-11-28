@@ -29,6 +29,7 @@
     {"id": "scene_bethel_lantern", "type": "prop", "name": "lantern_post", "at": [55.45, 73.45], "angle": -23, "z": 0},
     {"id": "scene_bell_lantern", "type": "lamp", "at": [53.85, 73.25], "z": 1.72, "reach": 5.7, "amount": 1.33, "rgb": [1, 0.64, 0.27], "electric": false},
     {"id": "scene_bethel_window", "type": "lamp", "at": [52.25, 71.76], "z": 1.65, "reach": 5.2, "amount": 0.99, "rgb": [0.6, 0.73, 1], "electric": true},
-    {"id": "scene_bethel_track", "type": "ground_mark", "image": "detail_wear_silt", "at": [52.8, 74.6], "angle": -90, "reach": 1.36, "width": 0.54}
+    {"id": "scene_bethel_track", "type": "ground_mark", "image": "detail_wear_silt", "at": [52.8, 74.6], "angle": -90, "reach": 1.36, "width": 0.54},
+    {"id": "still_house_firewood", "type": "prop_place", "image": "town_log_pile", "from_at": [15.5, 80.5], "at": [15.18, 80.75], "move_base": true, "angle": 90}
   ]
 }

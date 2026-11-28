@@ -39,6 +39,7 @@
     {"id": "scene_timing_entries", "type": "ground_mark", "image": "route_mark_pit", "at": [40.5, 93.15], "angle": -90, "reach": 1.19, "width": 0.58},
     {"id": "scene_lane_coot", "type": "enemy_start", "enemy": "lane-coot", "at": [93.5, 18.65]},
     {"id": "scrap_lane_hubcap_rack", "type": "prop_place", "image": "town_hubcap_board", "from_at": [135, 41.94], "at": [134.15, 42.08], "angle": 0},
-    {"id": "hauler_pit_tool_chest", "type": "prop_place", "image": "town_tool_chest", "from_at": [6.5, 20.5], "at": [5.35, 20.5], "move_base": true}
+    {"id": "hauler_pit_tool_chest", "type": "prop_place", "image": "town_tool_chest", "from_at": [6.5, 20.5], "at": [5.35, 20.5], "move_base": true},
+    {"id": "scrap_bend_derby_wreck", "type": "prop_place", "image": "town_wrecked_derby", "from_at": [108.5, 50.5], "at": [110.88, 50.46], "move_base": true, "angle": 90}
   ]
 }

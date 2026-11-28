@@ -33,6 +33,7 @@
     {"id": "scene_transfer_strip", "type": "lamp", "at": [29.8, 26.65], "z": 2.38, "reach": 6.6, "amount": 1.37, "rgb": [1, 0.74, 0.36], "electric": true},
     {"id": "scene_rail_indicators", "type": "lamp", "at": [28.1, 25], "z": 1.58, "reach": 4.8, "amount": 0.96, "rgb": [0.45, 0.79, 0.68], "electric": true},
     {"id": "scene_transfer_spill", "type": "ground_mark", "image": "detail_wear_grain", "at": [28.4, 25.27], "angle": 5, "reach": 1.58, "width": 0.35},
-    {"id": "scene_transfer_north_support", "type": "fixture", "rect": [30.05, 24.11, 30.35, 24.41], "top": 0.53, "side": "mill_tin", "cap": "tin"}
+    {"id": "scene_transfer_north_support", "type": "fixture", "rect": [30.05, 24.11, 30.35, 24.41], "top": 0.53, "side": "mill_tin", "cap": "tin"},
+    {"id": "silo_side_tire_pile", "type": "prop_place", "image": "town_tire_pile", "from_at": [2.5, 19.5], "at": [3.1, 20.25], "move_base": true}
   ]
 }
