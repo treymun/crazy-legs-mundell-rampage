@@ -723,5 +723,16 @@
   "weapon": true,
   "x": 60.5,
   "y": 44.5
+ },
+ {
+  "actors": [],
+  "angle": -1.176,
+  "level": "hickston",
+  "motion": 2,
+  "pitch": 0.0,
+  "tag": "hickston_sheriff_crater_0",
+  "unlock": true,
+  "x": 130.5,
+  "y": 16.0
  }
 ]
