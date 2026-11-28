@@ -36,9 +36,9 @@
     {"id": "scene_crusher_edge", "type": "lamp", "at": [101.3, 30.95], "z": 2, "reach": 4.8, "amount": 1.02, "rgb": [0.71, 0.84, 1], "electric": true},
     {"id": "scene_miner_walk", "type": "ground_mark", "image": "route_mark_hazard", "at": [97.92, 28.95], "angle": 0, "reach": 0.82, "width": 0.45},
     {"id": "scene_outcrop_chalk", "type": "enemy_start", "enemy": "outcrop-chalk", "at": [75.55, 43.5]},
-    {"id": "district_landmark", "type": "prop", "name": "quarry_headframe", "at": [66.8, 75.6], "angle": 0, "z": 0.48},
-    {"id": "district_facade_lamp", "type": "lamp", "at": [68.24, 76.99], "z": 2.88, "reach": 8.7, "amount": 1.48, "rgb": [1, 0.71, 0.33], "electric": true},
-    {"id": "district_rim_lamp", "type": "lamp", "at": [64.83, 77.66], "z": 2.52, "reach": 6.8, "amount": 1.02, "rgb": [0.79, 0.84, 0.71], "electric": false},
+    {"id": "district_landmark", "type": "prop", "name": "quarry_headframe", "at": [66.8, 74.1], "angle": 0, "z": 0},
+    {"id": "district_facade_lamp", "type": "lamp", "at": [68.24, 75.49], "z": 2.4, "reach": 8.7, "amount": 1.48, "rgb": [1, 0.71, 0.33], "electric": true},
+    {"id": "district_rim_lamp", "type": "lamp", "at": [64.83, 76.16], "z": 2.04, "reach": 6.8, "amount": 1.02, "rgb": [0.79, 0.84, 0.71], "electric": false},
     {"id": "district_return_lamp", "type": "lamp", "at": [98.71, 28.9], "z": 2.16, "reach": 6.2, "amount": 1.49, "rgb": [0.79, 0.84, 0.71], "electric": false},
     {"id": "district_return_fill", "type": "lamp", "at": [100.73, 30.09], "z": 2.62, "reach": 5, "amount": 1.29, "rgb": [1, 0.71, 0.33], "electric": true},
     {"id": "district_room_00_detail", "type": "prop", "name": "engine_stand", "at": [87.39, 72.5], "z": 0, "angle": -90},
@@ -65,12 +65,9 @@
     {"id": "district_room_10_wash", "type": "lamp", "at": [13.5, 6.19], "z": 3.78, "reach": 3.35, "amount": 0.71, "rgb": [0.79, 0.84, 0.71], "electric": false},
     {"id": "district_room_12_detail", "type": "prop", "name": "engine_stand", "at": [75.5, 7.39], "z": 0.48, "angle": 0},
     {"id": "district_room_12_wash", "type": "lamp", "at": [75.5, 7.81], "z": 2.1, "reach": 3.35, "amount": 0.71, "rgb": [0.79, 0.84, 0.71], "electric": false},
-    {"id": "district_structure_foot_0", "type": "fixture", "rect": [64.03, 75.26, 64.71, 75.94], "bottom": 0, "top": 0.52, "side": "quarry_iron", "cap": "quarry_iron"},
-    {"id": "district_structure_foot_1", "type": "fixture", "rect": [68.89, 75.26, 69.57, 75.94], "bottom": 0, "top": 0.52, "side": "quarry_iron", "cap": "quarry_iron"},
     {"id": "district_bank_0_detail", "type": "prop", "name": "cable_spool", "at": [106.38, 47.5], "z": -1.6, "angle": 90},
     {"id": "district_bank_0_wash", "type": "lamp", "at": [106.38, 47.5], "z": -0.1, "reach": 4, "amount": 0.67, "rgb": [0.48, 0.68, 1], "electric": false},
-    {"id": "district_bank_1_detail", "type": "sign", "at": [114.45, 56.63], "z": -0.38, "angle": -90, "image": "detail_pump_manifold", "height": 0.98, "hung": true},
-    {"id": "district_bank_1_wash", "type": "lamp", "at": [114.45, 56.63], "z": 0.52, "reach": 4.5, "amount": 0.6, "rgb": [1, 0.66, 0.31], "electric": false},
-    {"id": "district_bank_1_plinth", "type": "fixture", "rect": [114.11, 56.23, 114.79, 57.03], "bottom": -1.6, "top": -0.38, "side": "quarry_iron", "cap": "quarry_iron"}
+    {"id": "district_bank_1_detail", "type": "sign", "at": [117.5, 56.63], "z": -0.96, "angle": -90, "image": "detail_pump_manifold", "height": 0.98, "hung": true},
+    {"id": "district_bank_1_wash", "type": "lamp", "at": [114.45, 56.63], "z": 0.52, "reach": 4.5, "amount": 0.6, "rgb": [1, 0.66, 0.31], "electric": false}
   ]
 }
