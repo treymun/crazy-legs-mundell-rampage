@@ -27,7 +27,7 @@
     {"id": "loft_billy", "type": "enemy", "kind": "billy", "at": [13.5, 6.8], "z": 1.7},
     {"id": "stock_billy", "type": "enemy", "kind": "billy", "at": [12.5, 6]},
     {"id": "dock_billy", "type": "enemy", "kind": "billy", "at": [21, 11], "z": 0.9},
-    {"id": "yard_billy", "type": "enemy", "kind": "billy", "at": [23.5, 14.7]},
+    {"id": "yard_billy", "type": "enemy", "kind": "billy", "at": [22.5, 15.5]},
     {"id": "loft_shells", "type": "pickup", "name": "shells", "at": [11, 7.3], "z": 1.7},
     {"id": "office_beer", "type": "pickup", "name": "beer", "at": [20, 4.5]},
     {"id": "stock_pallets", "type": "prop", "name": "pallet_stack", "at": [13.5, 9.8]},
