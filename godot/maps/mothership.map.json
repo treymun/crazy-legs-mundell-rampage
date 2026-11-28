@@ -22,7 +22,7 @@
     {"id": "trophy_armory_shells", "type": "pickup", "name": "shells", "at": [47.5, 24.5]},
     {"id": "bunks_emergency_rinds", "type": "pickup", "name": "rinds", "at": [16.5, 51.5]},
     {"id": "ring_emergency_shells", "type": "pickup", "name": "shells", "at": [54.5, 59.5]},
-    {"id": "engine_emergency_shells", "type": "pickup", "name": "shells", "at": [88.5, 42.5]},
+    {"id": "engine_emergency_shells", "type": "pickup", "name": "shells", "at": [87.46, 42.5]},
     {"id": "core_emergency_rinds", "type": "pickup", "name": "rinds", "at": [68.5, 58.5]},
     {"id": "route_board", "type": "sign", "image": "route_board_mothership", "at": [68.54, 88.33], "z": 1.09, "height": 0.35, "angle": 90, "hung": true, "glow": true},
     {"id": "route_guide_1", "type": "ground_mark", "image": "route_mark_ship", "at": [66.7, 90.2], "angle": -105, "reach": 1.02, "width": 0.52},
