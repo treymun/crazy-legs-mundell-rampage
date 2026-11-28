@@ -491,9 +491,9 @@ static func _v1_kept(check: Callable) -> void:
 	check.call(
 		int(Edit.apply("roundtrip_v1", "turn", ["office"], {})["exit"]) == 2, "a room does not turn"
 	)
-	# The committed level: what the demo source builds, bar the stale empty ladders key.
+	# The committed level is exactly what the rebuilt demo source produces.
 	var built := Compile.compile(doc)
-	var made := LevelEdit._json(built["level"]).replace(',"ladders":[]', "")
+	var made := LevelEdit._json(built["level"])
 	var kept := _lf(FileAccess.get_file_as_string("res://data/feedstore.json"))
 	check.call(
 		made.strip_edges() == kept.strip_edges(), "feedstore builds the level that is committed"

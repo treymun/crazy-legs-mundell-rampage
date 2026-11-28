@@ -239,6 +239,9 @@ static func nav(geo: LevelGeometry, lv: LevelData) -> LevelGeometry.NavGraph:
 	g.dfirst[g.count] = dtotal
 	for n in g.count:
 		g.dedges.append_array(dlists[n])
+	# Via points are a newer way of joining the finished reference graph.
+	if geo.nav_via and not geo.vias.is_empty():
+		LevelNav.via_edges(geo, lv, g)
 	return g
 
 

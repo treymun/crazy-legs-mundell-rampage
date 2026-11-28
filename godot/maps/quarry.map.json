@@ -1,16 +1,14 @@
 {
   "schema": "clmr-map",
-  "version": 2,
+  "version": 1,
   "id": "quarry",
   "base": {"plan": "quarry"},
   "meta": {"layout": 8},
   "objects": [
     {"id": "truck_scale_entry", "type": "paint", "rect": [67, 79, 72, 84], "floor": "quarry_dust"},
-    {"id": "weigh_station_concrete_break", "type": "fixture", "rect": [67.92, 81.09, 69.08, 81.91], "top": 1.27, "side": "quarry_copper", "cap": "concrete"},
-    {"id": "weigh_station_side_weight", "type": "fixture", "rect": [67.14, 80.14, 67.86, 80.86], "top": 0.54, "side": "quarry_iron", "cap": "tin"},
     {"id": "weigh_station_barrel", "type": "prop", "name": "burn_barrel", "at": [69.5, 82.6]},
     {"id": "weigh_station_rust_pool", "type": "light", "at": [68.3, 81.6], "reach": 4.0, "amount": 0.28},
-    {"id": "weather_hood_roof", "type": "roof", "at": [69, 75], "w": 4, "d": 4, "kind": "shed", "style": "tin", "eave": 2.8, "pitch": 0.32, "ends": false},
+    {"id": "weather_hood_roof", "type": "ceiling", "rect": [68.84, 74.84, 73.16, 79.16], "z": 2.8, "tile": "tin", "light": 0.88},
     {"id": "weather_hood_post_nw", "type": "fixture", "rect": [69.39, 75.39, 69.61, 75.61], "top": 2.8, "side": "quarry_iron", "cap": "counter_top"},
     {"id": "weather_hood_post_ne", "type": "fixture", "rect": [72.39, 75.39, 72.61, 75.61], "top": 2.8, "side": "quarry_iron", "cap": "counter_top"},
     {"id": "weather_hood_post_sw", "type": "fixture", "rect": [69.39, 78.39, 69.61, 78.61], "top": 2.8, "side": "quarry_iron", "cap": "counter_top"},

@@ -5,14 +5,12 @@
   "base": {"plan": "county_bayou"},
   "meta": {"layout": 3},
   "objects": [
-    {"id": "mud_flat_plank_loop", "type": "deck", "rect": [24, 11, 32, 12.65], "top": 0.05, "tile": "bayou_planks", "under": "bayou_planks", "edge": "wood", "thick": 0.12},
-    {"id": "mud_flat_barge_crate", "type": "fixture", "rect": [28.14, 10.14, 28.86, 10.86], "top": 0.96, "side": "bayou_stilts", "cap": "bayou_planks"},
-    {"id": "mud_flat_wick_post", "type": "prop", "name": "lantern_post", "at": [24.55, 12.38], "z": 0.05},
-    {"id": "mud_flat_tie_off", "type": "prop", "name": "lantern_post", "at": [31.58, 12.38], "z": 0.05},
+    {"id": "mud_flat_wick_post", "type": "prop", "name": "lantern_post", "at": [24.55, 12.38]},
+    {"id": "mud_flat_tie_off", "type": "prop", "name": "lantern_post", "at": [31.58, 12.38]},
     {"id": "mud_flat_lantern_pool", "type": "light", "at": [27.5, 11.5], "reach": 4.3, "amount": 0.31},
-    {"id": "mud_flat_lookout_boarding", "type": "paint", "rect": [22, 10, 25, 13], "floor": "bayou_planks"},
+    {"id": "mud_flat_lookout_boarding", "type": "paint", "rect": [22, 10, 24, 13], "floor": "bayou_planks"},
     {"id": "mud_flat_float_storage", "type": "prop", "name": "net_rack", "at": [23.5, 9.8]},
-    {"id": "mud_flat_railhead_box", "type": "fixture", "rect": [23.14, 13.14, 23.86, 13.86], "top": 0.87, "side": "bayou_shack", "cap": "bayou_planks"},
-    {"id": "mud_flat_boardwalk_label", "type": "label", "at": [28, 12], "text": "MUD FLAT WALK"}
+    {"id": "mud_flat_boardwalk_label", "type": "label", "at": [28, 12], "text": "MUD FLAT WALK"},
+    {"id": "mud_flat_lookout_landing", "type": "deck", "rect": [21.9, 12.03, 23.96, 14.1], "top": 0.02, "tile": "bayou_planks", "under": "bayou_planks", "edge": "wood", "thick": 0.15}
   ]
 }

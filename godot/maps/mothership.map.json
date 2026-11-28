@@ -11,7 +11,7 @@
     {"id": "sorting_bulkhead_shield", "type": "fixture", "rect": [64.91, 89.13, 66.09, 89.87], "top": 1.32, "side": "ship_pod", "cap": "ship_tin"},
     {"id": "sorting_crate_island", "type": "fixture", "rect": [62.03, 87.16, 62.97, 87.84], "top": 1.1, "side": "ship_hull", "cap": "ship_grate"},
     {"id": "sorting_frame_west", "type": "wall", "a": [61.45, 86.8], "b": [61.45, 87.8], "z0": 0, "z1": 1.98, "tile": "ship_rib", "thick": 0.2},
-    {"id": "sorting_frame_east", "type": "wall", "a": [68.55, 86.8], "b": [68.55, 87.8], "z0": 0, "z1": 1.98, "tile": "ship_rib", "thick": 0.2},
+    {"id": "sorting_frame_east", "type": "wall", "a": [68.55, 86.8], "b": [68.55, 87.8], "z0": 0, "z1": 1.22, "tile": "ship_rib", "thick": 0.2},
     {"id": "sorting_pod_glow", "type": "light", "at": [65.8, 88.6], "reach": 4.2, "amount": 0.36},
     {"id": "sorting_crate_glow", "type": "light", "at": [62.5, 87.5], "reach": 4.1, "amount": 0.25},
     {"id": "intake_push_baffle", "type": "fixture", "rect": [72.14, 78.14, 72.86, 78.86], "top": 1.01, "side": "ship_vat", "cap": "ship_grate"},

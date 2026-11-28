@@ -1,25 +1,22 @@
 {
   "schema": "clmr-map",
-  "version": 2,
+  "version": 1,
   "id": "bayou",
   "base": {"plan": "bayou"},
   "meta": {"layout": 7},
   "objects": [
     {"id": "launch_landing_boards", "type": "paint", "rect": [62, 83, 70, 88], "floor": "bayou_planks"},
-    {"id": "bait_landing_shade_roof", "type": "roof", "at": [65, 83], "w": 5, "d": 4, "kind": "shed", "style": "plank", "eave": 2.43, "pitch": 0.32, "ends": false},
-    {"id": "bait_landing_shade_post_nw", "type": "fixture", "rect": [65.39, 83.39, 65.61, 83.61], "top": 2.43, "side": "bayou_stilts", "cap": "counter_top"},
-    {"id": "bait_landing_shade_post_ne", "type": "fixture", "rect": [69.39, 83.39, 69.61, 83.61], "top": 2.43, "side": "bayou_stilts", "cap": "counter_top"},
-    {"id": "bait_landing_shade_post_sw", "type": "fixture", "rect": [65.39, 86.39, 65.61, 86.61], "top": 2.43, "side": "bayou_stilts", "cap": "counter_top"},
-    {"id": "bait_landing_shade_post_se", "type": "fixture", "rect": [69.39, 86.39, 69.61, 86.61], "top": 2.43, "side": "bayou_stilts", "cap": "counter_top"},
-    {"id": "bait_crate_shield", "type": "fixture", "rect": [66.95, 85.07, 68.05, 85.93], "top": 1.1, "side": "bayou_shack", "cap": "bayou_planks"},
+    {"id": "bait_landing_shade_roof", "type": "ceiling", "rect": [65.84, 82.84, 71.16, 87.16], "z": 2.43, "tile": "bayou_planks", "light": 0.88},
+    {"id": "bait_landing_shade_post_nw", "type": "fixture", "rect": [66.39, 83.39, 66.61, 83.61], "top": 2.43, "side": "bayou_stilts", "cap": "counter_top"},
+    {"id": "bait_landing_shade_post_ne", "type": "fixture", "rect": [70.39, 83.39, 70.61, 83.61], "top": 2.43, "side": "bayou_stilts", "cap": "counter_top"},
+    {"id": "bait_landing_shade_post_sw", "type": "fixture", "rect": [66.39, 86.39, 66.61, 86.61], "top": 2.43, "side": "bayou_stilts", "cap": "counter_top"},
+    {"id": "bait_landing_shade_post_se", "type": "fixture", "rect": [70.39, 86.39, 70.61, 86.61], "top": 2.43, "side": "bayou_stilts", "cap": "counter_top"},
     {"id": "bait_landing_barrel", "type": "prop", "name": "mash_barrel", "at": [66.5, 85.8]},
     {"id": "bait_landing_sign", "type": "sign", "image": "bayou_bait_sign", "at": [67.5, 87.18], "z": 1.8, "height": 0.48, "glow": true},
     {"id": "bait_landing_glow", "type": "light", "at": [67.8, 85.7], "reach": 4.6, "amount": 0.35},
     {"id": "west_boardwalk_bait_stack", "type": "fixture", "rect": [25.14, 47.14, 25.86, 47.86], "top": 0.86, "side": "bayou_shack", "cap": "bayou_planks"},
     {"id": "west_boardwalk_repair_stack", "type": "fixture", "rect": [11.14, 52.14, 11.86, 52.86], "top": 0.86, "side": "bayou_shack", "cap": "bayou_planks"},
-    {"id": "king_walk_bait_stack", "type": "fixture", "rect": [110.14, 18.14, 110.86, 18.86], "top": 0.86, "side": "bayou_stilts", "cap": "bayou_planks"},
     {"id": "king_walk_dock_lantern", "type": "light", "at": [111.5, 17.5], "reach": 4.0, "amount": 0.26},
-    {"id": "inlet_jug_crate", "type": "fixture", "rect": [28.14, 53.14, 28.86, 53.86], "top": 0.94, "side": "bayou_shack", "cap": "bayou_planks"},
-    {"id": "boathouse_spare_rack", "type": "fixture", "rect": [107.14, 20.14, 107.86, 20.86], "top": 0.94, "side": "bayou_stilts", "cap": "bayou_planks"}
+    {"id": "inlet_jug_crate", "type": "fixture", "rect": [28.14, 53.14, 28.86, 53.86], "top": 0.94, "side": "bayou_shack", "cap": "bayou_planks"}
   ]
 }

@@ -814,14 +814,14 @@
  },
  {
   "actors": [],
-  "angle": -0.025,
+  "angle": -0.027,
   "level": "hickston",
   "motion": 2,
   "pitch": 3,
   "tag": "remaster_hickston",
   "unlock": true,
-  "x": 8.5,
-  "y": 69.5
+  "x": 15.9,
+  "y": 69.2
  },
  {
   "actors": [],
