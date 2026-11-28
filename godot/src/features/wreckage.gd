@@ -503,11 +503,19 @@ func _source(p: Breakables.Piece) -> Dictionary:
 	var name := _models.name_of(p.image)
 	if name != "" and not recipe.begins_with("planks"):
 		var turn := PropModels.facing(game.world, p.x, p.y, plane, face)
+		var size := _models.scale_of(name, p.height)
+		var dims: Array = _models.sizes[name]
+		var depth: float = dims[1]
+		var height: float = dims[2]
+		var offset := PropModels.wall_offset(game.world, foot, plane, depth * size, height * size)
+		foot += Vector3(offset.x, offset.y, 0.0)
+		if is_nan(plane) and is_nan(face):
+			turn = _models.parking_angle(game.world, name, foot, turn, size)
 		return {
 			"key": "m:%s|%s~%s" % [name, recipe, stuff],
 			"origin": foot,
 			"basis": Basis(Vector3(0.0, 0.0, 1.0), -turn),
-			"size": _models.scale_of(name, p.height),
+			"size": size,
 		}
 	# A picture: a board along its plane, else square to this machine's view.
 	var axis := Vector3(cos(plane), sin(plane), 0.0)

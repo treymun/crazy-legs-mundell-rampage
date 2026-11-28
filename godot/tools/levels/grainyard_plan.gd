@@ -137,11 +137,11 @@ func west() -> void:
 	b.bale(4.5, 9.5)
 	b.bale(9.5, 13.5)
 	b.town("wheelbarrow", 4.5, 15.5, {"solid": .28})
-	b.prop("tree_b", 4.5, 5.5)
+	b.prop("tree_b", 5.45, 6.30)
 	# Ditch road.
 	b.town("burn_barrel", 9.5, 39.5, {"solid": .28})
 	b.town("tire_stack", 4.5, 43.5, {"solid": .34})
-	b.prop("tree", 4.5, 47.5)
+	b.prop("tree", 5.30, 46.75)
 
 
 # ------------------------------------------------------------------ north

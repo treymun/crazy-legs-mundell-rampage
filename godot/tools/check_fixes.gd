@@ -385,8 +385,8 @@ func _parity(main: Control) -> void:
 		bounded, "every setting can be selected, stays inside the list and clear of the help text"
 	)
 	check(
-		seen.size() == 89 + KeyBindings.ACTIONS.size(),
-		"all 89 settings and every control's key are on a page"
+		seen.size() == 90 + KeyBindings.ACTIONS.size(),
+		"all 90 settings and every control's key are on a page"
 	)
 	var stored := SessionStore.settings("")
 	var kept := true

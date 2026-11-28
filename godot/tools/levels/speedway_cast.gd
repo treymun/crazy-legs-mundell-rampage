@@ -98,7 +98,7 @@ func dress_pits() -> void:
 			b.town("tire_stack", x0 + 4.5, 7.5, {"solid": .3})
 		bay += 1
 	b.react("vending", 34.6, 13.4, 1.5, {"id": "pits-vending"})
-	b.react("cans", 88.5, 7.5, .4, {"id": "pits-cans"})
+	b.react("cans", 89.35, 7.5, .4, {"id": "pits-cans"})
 	for x in range(36, 110, 12):
 		b.prop("lamp", x + .5, 10.5)
 		b.glow(x + .5, 10.5, 3.4, .18)

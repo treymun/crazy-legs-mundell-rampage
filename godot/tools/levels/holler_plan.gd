@@ -172,7 +172,7 @@ func west() -> void:
 	# Stands of pine as cover: solid clumps off the trail.
 	b.hedge(10, 46, 11, 48, 3.0)
 	b.hedge(15, 51, 16, 52, 3.0)
-	for at: Vector2 in [Vector2(9.5, 43.5), Vector2(16.5, 44.5), Vector2(9.5, 55.5)]:
+	for at: Vector2 in [Vector2(10.35, 43.5), Vector2(16.5, 44.5), Vector2(10.35, 55.5)]:
 		b.prop("tree", at.x, at.y)
 	b.town("dead_snag", 16.5, 56.5, {"solid": .26})
 	b.yard(9, 21, 17, 29, "dirt", d["smoke"])

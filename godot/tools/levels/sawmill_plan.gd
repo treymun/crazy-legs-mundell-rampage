@@ -360,7 +360,7 @@ func bunkhouse() -> void:
 	)
 	b.board("county_note", 16.0, 7.1, .3, {"z": .78, "plane": 0.0})
 	b.react("cancan", 19.5, 11.0, .4, {"id": "x2-sawmill-1"})
-	b.react("jukebox", 21.0, 5.0, 1.4, {"id": "x2-sawmill-5"})
+	b.react("jukebox", 21.1, 5.35, 1.4, {"id": "x2-sawmill-5"})
 	b.prop("lamp", 14.0, 9.0)
 	b.prop("lamp", 9.0, 9.0)
 	# Out back: the outhouse, the wash tub, the firewood and the axes.

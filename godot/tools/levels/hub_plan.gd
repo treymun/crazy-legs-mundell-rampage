@@ -267,7 +267,7 @@ func the_diner() -> void:
 	b.town("burn_barrel", 37.5, 49.5, {"solid": .25, "glow": true})
 	b.glow(37.5, 49.5, 2.6, .3)
 	b.town("cooler", 32.5, 54.2)
-	b.prop("tree", 30.6, 49.6)
+	b.prop("tree", 31.35, 50.35)
 
 
 func road_department() -> void:

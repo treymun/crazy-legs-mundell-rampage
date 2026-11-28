@@ -95,6 +95,7 @@ func _init() -> void:
 				_fail("actors fit.json: %s is not a model" % kind)
 	print("%d actor models" % actors.kinds.size())
 	_check_leftovers(models, actors)
+	_check_prop_placement(models)
 	_check_slabs(assets)
 	_check_reshape(assets)
 	_check_night(assets)
@@ -105,6 +106,30 @@ func _init() -> void:
 		for line in _failed:
 			print("FAIL ", line)
 		quit(1)
+
+
+func _check_prop_placement(models: PropModels) -> void:
+	var level := LevelData.new()
+	level.width = 5
+	level.height = 5
+	level.solid.resize(25)
+	level.solid.fill(-1)
+	level.solid[7] = 0
+	var mounted := PropModels.wall_offset(level, Vector3(2.5, 2.04, .25), 0.0, .30, .65)
+	if mounted.y < .11 or mounted.y > .13 or absf(mounted.x) > .001:
+		_fail("a thick model in front of a wall is moved toward the picture's front")
+	var freestanding := PropModels.wall_offset(level, Vector3(2.5, 3.0, .25), 0.0, .30, .65)
+	if freestanding != Vector2.ZERO:
+		_fail("a freestanding board keeps its authored plane")
+	for row in 5:
+		level.solid[row * 5] = 0
+	var truck := "pickup_truck"
+	var parked := models.parking_angle(level, truck, Vector3(1.65, 3.5, 0.0), 0.0, 1.0)
+	if is_zero_approx(parked):
+		_fail("a parked truck turns to fit beside a wall")
+	var open := models.parking_angle(level, truck, Vector3(2.5, 3.5, 0.0), 0.0, 1.0)
+	if not is_zero_approx(open):
+		_fail("a parked truck on open ground keeps its original heading")
 
 
 func _check_surface(id: String, arrays: Array, tile_count: int) -> int:

@@ -202,7 +202,14 @@ func show_props(
 				fresh.append(material)
 			node.setup(material, 51.0 if tall * size > 2.7 else 32.0)
 			node.show_look(models.look_of(s.image))
-			node.stand(s.x, s.y, s.z, _turn(s, level, place), level, size)
+			var offset := Vector2.ZERO
+			if s.track == "" and not loose and not is_nan(s.plane):
+				var depth: float = dims[1]
+				offset = PropModels.wall_offset(
+					level, Vector3(s.x, s.y, s.z), s.plane, depth * size, tall * size
+				)
+			var turn := _turn(s, level, place, name, size)
+			node.stand(s.x + offset.x, s.y + offset.y, s.z, turn, level, size)
 			add_child(node)
 			_shown[key] = node
 			made.append(node)
@@ -296,7 +303,7 @@ func _pass_marks(made_keys: Array, gone: Array) -> void:
 
 ## Which way a prop faces (PropModels.facing), kept for where it stands so a
 ## broken prop faces as the whole one did.
-func _turn(s: View.Sprite, level: LevelData, place: Vector3) -> float:
+func _turn(s: View.Sprite, level: LevelData, place: Vector3, name: String, size: float) -> float:
 	if not is_nan(s.plane) or not is_nan(s.face):
 		return PropModels.facing(level, s.x, s.y, s.plane, s.face)
 	var key := Vector2(place.x, place.y)
@@ -304,5 +311,7 @@ func _turn(s: View.Sprite, level: LevelData, place: Vector3) -> float:
 		var faced: float = _facing[key]
 		return faced
 	var best := PropModels.facing(level, s.x, s.y, s.plane, s.face)
+	if s.track == "" and s.who == null:
+		best = models.parking_angle(level, name, Vector3(s.x, s.y, s.z), best, size)
 	_facing[key] = best
 	return best

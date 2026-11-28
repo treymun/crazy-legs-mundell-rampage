@@ -284,7 +284,7 @@ func granny_place() -> void:
 			.78
 		]
 	)
-	b.react("tv", 2.6, 71.0, .9, {"id": "granny-radio"})
+	b.react("tv", 3.55, 70.85, .9, {"id": "granny-radio"})
 	b.fixture(9.2, 65.6, 10.8, 66.6, .92, "counter", "counter_top")
 	b.prop("lamp", 6.0, 70.0)
 	b.glow(6.0, 70.0, 3.0, .2)
@@ -771,7 +771,9 @@ func snake_holler() -> void:
 		{"roof": 1.9, "light": .4, "skin": ROCK, "ground": -.48}
 	)
 	b.secret(103, 87, true, [104, 86, 107, 88], {"from": "w", "id": "sinkhole-crack", "tile": ROCK})
-	for p in [Vector2(96.5, 77.5), Vector2(116.5, 70.5), Vector2(89.5, 86.5), Vector2(122.5, 73.5)]:
+	for p in [
+		Vector2(101.2, 77.5), Vector2(116.5, 70.5), Vector2(89.5, 86.5), Vector2(122.5, 73.5)
+	]:
 		b.prop("tree" if int(p.y) % 2 else "tree_b", p.x, p.y)
 
 

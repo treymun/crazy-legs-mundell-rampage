@@ -15,6 +15,20 @@ const LOOKS: Array[String] = ["off", "on"]
 ## -28 degrees): a prop that faces where it is used from is turned so, and
 ## from there is seen as its picture showed it.
 const PICTURE_TURN := deg_to_rad(28.0)
+const PARKED := [
+	"pickup_truck",
+	"pickup_truck_b",
+	"school_bus",
+	"tow_truck",
+	"dump_truck",
+	"semi_tractor",
+	"wreck_pickup",
+	"wreck_sedan",
+	"wrecked_derby",
+	"cruiser",
+	"canned_ham",
+	"hay_wagon",
+]
 ## Legacy scenery and pickup art mapped to their authored 3D props.
 const PICTURES := {
 	"county_dispatch_trunk": "dispatch_trunk",
@@ -262,6 +276,90 @@ static func facing(level: LevelData, x0: float, y0: float, plane := NAN, face :=
 			best_open = open
 			best = a
 	return best
+
+
+## A wall picture was set just in front of the wall. Keep its facing and
+## bring the model's back out to that plane when its thickness enters the wall.
+static func wall_offset(
+	level: LevelData, at: Vector3, plane: float, depth: float, height: float
+) -> Vector2:
+	if is_nan(plane) or depth < .035:
+		return Vector2.ZERO
+	var normal := Vector2(-sin(plane), cos(plane))
+	var center := Vector2(at.x, at.y)
+	var half_depth := minf(.48, depth * .5)
+	var back := center - normal * (half_depth + .006)
+	var front := center + normal * (half_depth + .015)
+	var low := at.z + height * .28
+	var high := at.z + height * .72
+	if (
+		(_inside_wall(level, back, low) or _inside_wall(level, back, high))
+		and not _inside_wall(level, front, low)
+		and not _inside_wall(level, front, high)
+	):
+		var blocked := 0.0
+		var clear := half_depth + .018
+		for i in 4:
+			var middle := (blocked + clear) * .5
+			var probe := back + normal * middle
+			if _inside_wall(level, probe, low) or _inside_wall(level, probe, high):
+				blocked = middle
+			else:
+				clear = middle
+		return normal * clear
+	return Vector2.ZERO
+
+
+static func _inside_wall(level: LevelData, at: Vector2, z: float) -> bool:
+	if at.x < 0 or at.y < 0 or at.x >= level.width or at.y >= level.height:
+		return true
+	var cell := level.cell(at.x, at.y)
+	return (
+		level.solid[cell] >= 0
+		or (
+			level.geo != null
+			and level.geo.cells[cell] != 0
+			and level.geo.solid_point(at.x, at.y, z, 0.0, false)
+		)
+	)
+
+
+## Old parking spots held flat pictures. Turn a full vehicle along the
+## available space if the picture's normal facing puts it into a wall.
+func parking_angle(level: LevelData, name: String, at: Vector3, yaw: float, size: float) -> float:
+	if name not in PARKED:
+		return yaw
+	var dims: Array = sizes[name]
+	var width: float = dims[0]
+	var depth: float = dims[1]
+	var height: float = dims[2]
+	var half := Vector2(width, depth) * (size * .43)
+	var z := at.z + height * size * .48
+	var center := Vector2(at.x, at.y)
+	var best := yaw
+	var hits := _parking_hits(level, center, z, yaw, half)
+	if hits <= 1:
+		return yaw
+	for turn: float in [PI / 4.0, -PI / 4.0, PI / 2.0]:
+		var fit := _parking_hits(level, center, z, yaw + turn, half)
+		if fit < hits:
+			best = yaw + turn
+			hits = fit
+			if fit == 0:
+				break
+	return best
+
+
+static func _parking_hits(
+	level: LevelData, center: Vector2, z: float, yaw: float, half: Vector2
+) -> int:
+	var hits := 0
+	for side: float in [-1.0, 1.0]:
+		for across: float in [-1.0, 0.0, 1.0]:
+			var at := center + Vector2(half.x * side, half.y * across).rotated(-yaw)
+			if _inside_wall(level, at, z):
+				hits += 1
+	return hits
 
 
 ## The prop's scene (a PropView), or null when it has none. One asked for

@@ -538,6 +538,11 @@ reaches are the same as before (`quest_reach`). A moving
 prop (the speedway's lap cars, `race_laps.gd`) sets `plane` from its heading,
 so it faces where it runs; it is stood again each frame it moves.
 
+Parked vehicles in tight spots turn to fit their 3D footprint. A prop on a
+wall plane shifts along its face just far enough to clear the wall when the
+depth of its mesh would put it inside. Wreckage uses the same placement when
+the prop breaks.
+
 ## The seat view
 
 `CabLayer3D` draws what a driver sees of their own vehicle (the frame's
