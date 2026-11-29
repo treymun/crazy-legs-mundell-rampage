@@ -24,6 +24,8 @@
 ## touch layout); check_all gives the run a scratch profile as well.
 extends SceneTree
 
+const Artwork := preload("res://src/setup_artwork.gd")
+
 ## A finger number as a phone's browser may send it (an iPhone's
 ## Touch.identifier; Godot's web build passes it on as the index).
 const BROWSER_FINGER := 7340
@@ -53,14 +55,20 @@ func _run() -> void:
 		"a finger is not also a mouse (emulate_mouse_from_touch off: a tap would click twice)"
 	)
 	print("\nSETTINGS BY A BROWSER'S FINGER (index %d)" % BROWSER_FINGER)
+	root.size = Vector2i(640, 360)
+	await process_frame
 	finger = BROWSER_FINGER
 	await _open_settings()
 	await _second_finger()
+	await _preview_swipe()
+	_preview_art()
 	var pages := SessionStore.setup_pages()
 	for page in pages.size():
 		await _page(page)
 	await _back()
 	print("\nSETTINGS BY ANDROID'S FINGER (index %d)" % ANDROID_FINGER)
+	root.size = Vector2i(390, 700)
+	await process_frame
 	finger = ANDROID_FINGER
 	echo = false
 	await _open_settings()
@@ -188,7 +196,7 @@ func _open_settings() -> void:
 
 
 func _back() -> void:
-	await _tap(_mid(Menu.BACK))
+	await _tap(_mid(Menu.SETUP_BACK))
 	_check(main.state == "title", "BACK by a tap goes to the title (%s)" % main.state)
 
 
@@ -209,6 +217,42 @@ func _second_finger() -> void:
 	_check(main.option_page == 0, "a second finger's tap is ignored while the first is down")
 	await _up(rest)
 	_check(main.option_slot == 1, "the first finger's tap still counts when it lifts")
+
+
+func _preview_swipe() -> void:
+	await _tab(1)
+	var from := _mid(Menu.PREVIEW)
+	await _drag(from, from - Vector2(0, 65))
+	_check(
+		main.option_scroll == 0 and main.option_slot == 0,
+		"swiping over a preview leaves the underlying controls alone"
+	)
+
+
+func _preview_art() -> void:
+	var art: Assets = main.art
+	for item: SessionStore.Setting in SessionStore.options_list():
+		if not item.key in Artwork.SCENE_SETTINGS:
+			continue
+		var ready := true
+		for value in range(item.low, item.high + 1, item.step):
+			var pair := Artwork.comparison(item, value)
+			var reference := Artwork.sample_name(item.key, pair.x)
+			var sample := Artwork.sample_name(item.key, pair.y)
+			if not art.has_art(reference) or not art.has_art(sample):
+				ready = false
+				break
+			var a := art.art(reference)
+			var b := art.art(sample)
+			ready = (
+				ready
+				and a["data"] != b["data"]
+				and a["w"] == Artwork.SAMPLE_SIZE.x
+				and a["h"] == Artwork.SAMPLE_SIZE.y
+				and b["w"] == Artwork.SAMPLE_SIZE.x
+				and b["h"] == Artwork.SAMPLE_SIZE.y
+			)
+		_check(ready, "%s has distinct captures for each comparison" % item.label)
 
 
 func _page(page: int) -> void:

@@ -11,6 +11,8 @@
 class_name Menu
 extends RefCounted
 
+const SetupArtwork := preload("res://src/setup_artwork.gd")
+
 # ---- title screen -----------------------------------------------------------
 const BOARD := Rect2i(6, 84, 180, 114)
 const PRIMARY := Rect2i(12, 96, 168, 19)
@@ -55,11 +57,11 @@ const FIREFLIES := [[198, 104], [222, 60], [250, 46], [298, 56], [308, 126], [20
 # ---- settings ---------------------------------------------------------------
 const SIGN := Rect2i(12, 9, 296, 20)
 const TABS_Y := 31
-const TAB_H := 13
+const TAB_H := 21
 ## The list's frame, and the lines inside it.
-const PANEL := Rect2i(14, 44, 292, 103)
-const LIST := Rect2i(16, 46, 280, 99)
-const SET_ROW := 12
+const PANEL := Rect2i(14, 52, 292, 83)
+const LIST := Rect2i(16, 54, 280, 79)
+const SET_ROW := 14
 const HEAD_H := 9
 ## The value column: arrows at its edges, values centred on VALUE_MID.
 const VALUE_X := 172
@@ -68,12 +70,14 @@ const VALUE_MID := 233
 const BAR_X := 180
 const BAR_W := 80
 const LABEL_X := 32
-const FOOTER_Y := 147
-const HINT := Rect2i(14, 149, 292, 25)
+const FOOTER_Y := 135
+const HINT := Rect2i(14, 137, 292, 39)
+const PREVIEW := Rect2i(169, 140, 131, 33)
 const BACK := Rect2i(246, 177, 60, 13)
-const RESET := Rect2i(14, 177, 80, 13)
-const SCROLL_UP := Rect2i(298, 46, 7, 9)
-const SCROLL_DOWN := Rect2i(298, 136, 7, 9)
+const SETUP_BACK := Rect2i(246, 178, 60, 18)
+const RESET := Rect2i(14, 178, 80, 18)
+const SCROLL_UP := Rect2i(297, 54, 8, 12)
+const SCROLL_DOWN := Rect2i(297, 121, 8, 12)
 const CONFIRM := Rect2i(40, 76, 240, 50)
 const CONFIRM_KEEP := Rect2i(56, 96, 96, 14)
 const CONFIRM_UNDO := Rect2i(168, 96, 96, 14)
@@ -555,23 +559,25 @@ static func plate_button(c: Canvas, rect: Rect2i, label: String, hot := false) -
 # --------------------------------------------------------------- settings
 
 
-## Each tab is as wide as its name plus an even share of what is left over.
+## Each tab clears its label and shares the remaining space with the others.
 static func tab_rect(index: int, count: int) -> Rect2i:
+	if index < 0 or index >= count:
+		return Rect2i()
 	var pages := SessionStore.setup_pages()
 	var widths: Array[int] = []
-	var total := 0
+	var space := PANEL.size.x - (count - 1) * 2
 	for i in count:
 		var name := str(pages[i][0]) if count == pages.size() else ""
-		var w := PixelType.text_width(name) + 8
-		widths.append(w)
-		total += w
-	var spare := maxi(0, PANEL.size.x - total - (count - 1) * 2)
+		var width := maxi(32, PixelType.text_width(name) + 6)
+		widths.append(width)
+		space -= width
+	var spare := maxi(0, space)
 	var x := PANEL.position.x
 	for i in count:
-		var w := int(widths[i]) + spare / count + (1 if i < spare % count else 0)
+		var width := widths[i] + spare / count + int(i < spare % count)
 		if i == index:
-			return Rect2i(x, TABS_Y, w, TAB_H)
-		x += w + 2
+			return Rect2i(x, TABS_Y, width, TAB_H)
+		x += width + 2
 	return Rect2i()
 
 
@@ -761,7 +767,7 @@ static func setup_hit(x: int, y: int, page: int, scroll: int) -> Dictionary:
 			hit["kind"] = "tab"
 			hit["index"] = i
 			return hit
-	if BACK.has_point(point):
+	if SETUP_BACK.has_point(point):
 		hit["kind"] = "back"
 		return hit
 	if RESET.has_point(point):
@@ -810,6 +816,11 @@ static func setup_hit(x: int, y: int, page: int, scroll: int) -> Dictionary:
 
 static func is_toggle(item: SessionStore.Setting) -> bool:
 	return item.choices.size() == 2 and str(item.choices[0]) == "OFF"
+
+
+static func choice_button_width(label: String) -> int:
+	var room := VALUE_END - (VALUE_X - 2) - PixelType.text_width(label)
+	return clampi(room / 2 - 2, 6, 13)
 
 
 ## The settings screen. `hover` names what the pointer is over ("back",
@@ -861,10 +872,10 @@ func draw_setup(
 	if max_scroll(page) > 0:
 		_scrollbar(c, page, scroll, hover)
 	var current: SessionStore.Setting = items[slot]
-	_hint(c, current, note, slot, items.size())
+	_hint(c, current, note, slot, items.size(), options)
 	plate_button(c, RESET, "RESET PAGE", hover == "reset")
-	plate_button(c, BACK, "BACK", hover == "back")
-	HUD.text(c, guide, (RESET.end.x + BACK.position.x) / 2, 181, "mini", FADED, true, false)
+	plate_button(c, SETUP_BACK, "BACK", hover == "back")
+	HUD.text(c, guide, (RESET.end.x + SETUP_BACK.position.x) / 2, 184, "mini", FADED, true, false)
 	if confirm != "":
 		_confirm(c, confirm, hover)
 
@@ -876,31 +887,18 @@ func _tabs(c: Canvas, pages: Array, page: int, hover: String) -> void:
 		var hot := hover == "tab%d" % j
 		var x := tab.position.x
 		var w := tab.size.x
+		var name := str(pages[j][0])
+		var face := Color8(53, 38, 29)
 		if on:
-			# The picked tab stands a little taller and runs into the frame.
-			c.fill_rect(x, TABS_Y - 1, w, TAB_H + 2, DARK)
-			c.fill_rect(x + 1, TABS_Y, w - 2, TAB_H + 1, RUST)
-			_hline(c, x + 1, TABS_Y, w - 2, RUST_HOT)
-			c.fill_rect(x + 2, TABS_Y + 2, 1, 1, BRASS)
-			c.fill_rect(x + w - 3, TABS_Y + 2, 1, 1, BRASS)
-		else:
-			var face := (
-				Color(70 / 255.0, 48 / 255.0, 34 / 255.0)
-				if hot
-				else Color(46 / 255.0, 33 / 255.0, 25 / 255.0)
-			)
-			c.fill_rect(x, TABS_Y + 1, w, TAB_H - 1, DARK)
-			c.fill_rect(x + 1, TABS_Y + 2, w - 2, TAB_H - 3, face)
-			_hline(c, x + 1, TABS_Y + 2, w - 2, face.lightened(.18))
-		HUD.text(
-			c,
-			str(pages[j][0]),
-			x + w / 2,
-			TABS_Y + (3 if on else 4),
-			"body",
-			BRIGHT if on else (PAINT if hot else FADED),
-			true
-		)
+			face = Color8(47, 77, 66)
+		elif hot:
+			face = Color8(80, 53, 35)
+		c.fill_rect(x, TABS_Y, w, TAB_H, DARK)
+		c.fill_rect(x + 1, TABS_Y + 1, w - 2, TAB_H - 2, face)
+		var accent := BRASS_HI if on else BRASS
+		_hline(c, x + 1, TABS_Y + 1, w - 2, accent if on else face.lightened(.16))
+		SetupArtwork.icon(c, name, Vector2i(x + w / 2, TABS_Y + 3), accent)
+		HUD.text(c, name, x + w / 2, TABS_Y + 12, "body", BRIGHT if on else PAINT, true)
 
 
 func _heading(c: Canvas, text: String, y: int) -> void:
@@ -925,15 +923,15 @@ func _row(
 	var w := LIST.size.x
 	var face := WOOD_A if slot % 2 == 0 else WOOD_B
 	if on:
-		face = RUST
+		face = Color8(104, 55, 31)
 	c.fill_rect(x, y, w, SET_ROW, face)
 	if on:
 		_hline(c, x, y, w, RUST_HOT)
 		_hline(c, x, y + SET_ROW - 1, w, RUST_DEEP)
 		shell(c, x + 3 + _nudge(), y + 3)
-	HUD.text(c, item.label, x + LABEL_X - LIST.position.x, y + 2, "body", BRIGHT if on else PAINT)
+	HUD.text(c, item.label, LABEL_X, y + 3, "body", BRIGHT if on else PAINT)
 	var value: int = options.get(item.key, item.default_value)
-	_control(c, item, value, y, on, binding)
+	_control(c, item, value, y + 1, on, binding)
 
 
 ## The right-hand side of a row: a segmented bar for a level, a lamp for on
@@ -982,10 +980,15 @@ func _control(
 		lamp(c, VALUE_MID - 9, y + 5, lit)
 		HUD.text(c, item.format_value(value), VALUE_MID - 2, y + 2, "body", ink)
 	else:
-		HUD.text(c, item.format_value(value), VALUE_MID, y + 2, "body", ink, true)
-		var arrow := HUD.AMBER if on else DIM
-		HUD.text(c, "<", VALUE_X, y + 2, "body", arrow, false, on)
-		HUD.text(c, ">", VALUE_END - 4, y + 2, "body", arrow, false, on)
+		var label := item.format_value(value)
+		var cap := choice_button_width(label)
+		var arrow := HUD.AMBER if on else FADED
+		var button := RUST_DEEP if on else Color8(61, 43, 31)
+		c.fill_rect(VALUE_X - 2, y, cap, 11, button)
+		c.fill_rect(VALUE_END - cap, y, cap, 11, button)
+		HUD.text(c, label, VALUE_MID, y + 2, "body", ink, true)
+		HUD.text(c, "<", VALUE_X - 2 + cap / 2, y + 2, "body", arrow, true)
+		HUD.text(c, ">", VALUE_END - (cap + 1) / 2, y + 2, "body", arrow, true)
 		if on:
 			# One pip per choice along the plank's edge, the picked one lit: how
 			# many there are and which this is.
@@ -993,7 +996,7 @@ func _control(
 			var left := VALUE_MID - (count * 5 - 2) / 2
 			for k in count:
 				var pip := BRIGHT if k == value - item.low else RUST_HOT
-				c.fill_rect(left + k * 5, y + SET_ROW - 1, 3, 1, pip)
+				c.fill_rect(left + k * 5, y + SET_ROW - 3, 3, 1, pip)
 
 
 func _scrollbar(c: Canvas, page: int, scroll: int, hover: String) -> void:
@@ -1033,7 +1036,9 @@ func _scrollbar(c: Canvas, page: int, scroll: int, hover: String) -> void:
 
 ## Under the list: what the picked setting does, when it takes effect, its
 ## default and where on the page it is.
-func _hint(c: Canvas, item: SessionStore.Setting, note: String, slot: int, count: int) -> void:
+func _hint(
+	c: Canvas, item: SessionStore.Setting, note: String, slot: int, count: int, options: Dictionary
+) -> void:
 	var r := HINT
 	c.fill_rect(r.position.x, r.position.y, r.size.x, r.size.y, DARK)
 	c.fill_rect(
@@ -1051,23 +1056,28 @@ func _hint(c: Canvas, item: SessionStore.Setting, note: String, slot: int, count
 		Color(64 / 255.0, 46 / 255.0, 34 / 255.0)
 	)
 	rivets(c, r)
-	var wrapped := PixelType.wrap(note if note != "" else item.hint, r.size.x - 14)
-	for i in mini(2, wrapped.size()):
+	var picture := SetupArtwork.draw_preview(c, art, item, options, PREVIEW)
+	var width := hint_width(picture)
+	var wrapped := PixelType.wrap(note if note != "" else item.hint, width)
+	for i in mini(4, wrapped.size()):
 		HUD.text(
 			c,
 			wrapped[i],
-			160,
-			r.position.y + 2 + i * 8,
+			r.position.x + 9,
+			r.position.y + 4 + i * 7,
 			"body",
-			HUD.AMBER if note != "" else PAINT,
-			true
+			HUD.AMBER if note != "" else PAINT
 		)
-	var bottom := r.end.y - 6
+	var bottom := r.end.y - 7
 	var applies := str(NEXT_RUN.get(item.key, "CHANGES RIGHT AWAY"))
 	if item is SessionStore.KeySetting:
 		applies = "ENTER OR CLICK, THEN THE NEW KEY"
 		if touch_words:
 			applies = "KEYBOARD ONLY: TAP, THEN THE KEY"
+	if picture:
+		var initial := "DEFAULT %s" % item.format_value(item.default_value)
+		HUD.text(c, initial, r.position.x + 9, bottom, "mini", FADED, false, false)
+		return
 	HUD.text(
 		c,
 		applies,
@@ -1080,6 +1090,10 @@ func _hint(c: Canvas, item: SessionStore.Setting, note: String, slot: int, count
 	)
 	var where := "DEFAULT %s   %d/%d" % [item.format_value(item.default_value), slot + 1, count]
 	HUD.text(c, where, r.end.x - 9, bottom, "mini", FADED, false, false, true)
+
+
+static func hint_width(preview: bool) -> int:
+	return PREVIEW.position.x - HINT.position.x - 17 if preview else HINT.size.x - 18
 
 
 ## Keep or undo a display change: a tin plaque with a button for each.

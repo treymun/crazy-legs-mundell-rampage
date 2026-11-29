@@ -806,10 +806,12 @@ func _touch_menu(finger: InputEventScreenTouch) -> void:
 		return
 	if finger.pressed:
 		touch_down = true
+		touch_list_drag = false
 		touch_travel = 0.0
 		touch_carry = 0.0
 		var at := picture_point(finger.position)
 		if at.x >= 0 and display_trial.is_empty() and binding_action == "":
+			touch_list_drag = Menu.LIST.has_point(at)
 			var hit := Menu.setup_hit(at.x, at.y, option_page, option_scroll)
 			var hit_bar: bool = hit["bar"]
 			var hit_index: int = hit["index"]
@@ -833,7 +835,7 @@ func _touch_drag(drag: InputEventScreenDrag) -> void:
 	var rect := viewport_rect()
 	var moved := drag.relative * Vector2(WIDTH, HEIGHT) / rect.size.max(Vector2.ONE)
 	touch_travel += moved.length()
-	if touch_travel < 5.0:
+	if touch_travel < 5.0 or not touch_list_drag:
 		return
 	touch_carry += moved.y
 	while touch_carry <= -Menu.SET_ROW:

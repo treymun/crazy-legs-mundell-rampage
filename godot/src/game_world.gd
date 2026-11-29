@@ -111,7 +111,7 @@ func configure(options: Dictionary) -> void:
 	crosshair_tint = [
 		Color8(188, 168, 132),
 		Color8(251, 183, 98),
-		Color8(160, 236, 92),
+		Color8(80, 223, 30),  # saturated enough for the VGA palette to keep it green
 		Color8(240, 64, 48),
 		Color8(255, 255, 255)
 	][clampi(tint, 0, 4)]

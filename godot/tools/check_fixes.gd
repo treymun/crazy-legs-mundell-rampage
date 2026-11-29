@@ -902,7 +902,7 @@ func _place_of(key: String) -> Vector2i:
 
 
 ## Nothing on the settings pages is cut off: every name clears the value
-## column, every value fits it, every help text fits its two lines, and the
+## column, every value fits it, every help text clears the sample cards, and the
 ## stored settings stay well inside what the loader reads.
 func _check_setup_fits(pages: Array) -> void:
 	var names := true
@@ -915,7 +915,8 @@ func _check_setup_fits(pages: Array) -> void:
 			if Menu.LABEL_X + PixelType.text_width(item.label) > Menu.VALUE_X - 4:
 				names = false
 				long = item.label
-			if PixelType.wrap(item.hint, Menu.HINT.size.x - 14).size() > 2:
+			var preview: bool = item.key in Menu.SetupArtwork.SCENE_SETTINGS
+			if PixelType.wrap(item.hint, Menu.hint_width(preview)).size() > 4:
 				hints = false
 				long = item.hint
 			if item is SessionStore.KeySetting:
@@ -924,7 +925,8 @@ func _check_setup_fits(pages: Array) -> void:
 				item.choices if not item.choices.is_empty() else [item.format_value(item.high)]
 			)
 			for value in shown:
-				var room := Menu.VALUE_END - 4 - (Menu.VALUE_X + 5)
+				var caps := Menu.choice_button_width(String(value))
+				var room := Menu.VALUE_END - (Menu.VALUE_X - 2) - 2 * caps - 3
 				if Menu.is_bar(item):
 					room = Menu.VALUE_END - (Menu.BAR_X + Menu.BAR_W + 8)
 				if PixelType.text_width(String(value)) > room:
@@ -932,7 +934,7 @@ func _check_setup_fits(pages: Array) -> void:
 					long = String(value)
 	check(names, "every setting's name clears the value column %s" % long)
 	check(values, "every value fits its column %s" % long)
-	check(hints, "every help text fits its two lines %s" % long)
+	check(hints, "every help text fits beside or below its controls %s" % long)
 	var blurbs := true
 	for id in Menu.BLURBS:
 		if PixelType.text_width(String(Menu.BLURBS[id]), "mini") > Menu.BOARD.size.x - 12:

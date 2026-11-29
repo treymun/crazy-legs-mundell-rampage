@@ -368,6 +368,7 @@ var drag_mode := ""
 var touch_travel := 0.0
 var touch_carry := 0.0
 var touch_down := false
+var touch_list_drag := false
 ## Every finger on the glass (index -> true) and the one driving the menus
 ## (-1: none): main_input.gd _finger_echo, _menu_finger.
 var fingers_down := {}
@@ -1168,7 +1169,7 @@ func rematch_guide() -> String:
 
 func setup_guide() -> String:
 	if input_device == "touch":
-		return "TAP A ROW, THEN A SIDE / DRAG TO SCROLL"
+		return "TAP VALUE / SWIPE LIST"
 	if input_device == "pad":
 		return "LB RB PAGE / D-PAD CHANGE / Y RESET"
 	return "TAB PAGE / ARROWS CHANGE / R RESET"

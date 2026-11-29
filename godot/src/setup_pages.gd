@@ -566,15 +566,12 @@ static func build() -> Array:
 		[
 			"VIEW",
 			[
-				(
-					SessionStore
-					. choices(
-						"QUALITY",
-						"quality",
-						0,
-						["AUTO", "LOW", "MEDIUM", "HIGH"],
-						"SETS DETAIL, DRAW DISTANCE, LIGHTS AND PHYSICS AT ONCE. AUTO MEASURES THIS MACHINE ONCE."
-					)
+				SessionStore.choices(
+					"QUALITY",
+					"quality",
+					0,
+					["AUTO", "LOW", "MEDIUM", "HIGH"],
+					"SETS DETAIL, DISTANCE, LIGHTS AND PHYSICS. AUTO PICKS FOR YOUR DEVICE."
 				),
 				(
 					SessionStore
