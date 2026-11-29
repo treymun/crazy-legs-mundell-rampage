@@ -395,6 +395,7 @@ Each kit piece also takes at, w, d, face, turn, mirror, style, variant and distr
 | ![](thumbs/prop_captain_chair.png) | `captain_chair` | prop, 1.58 high, 1.49 wide |
 | ![](thumbs/prop_car_crusher.png) | `car_crusher` | prop, 3.01 high, 3.63 wide |
 | ![](thumbs/prop_carousel_horse.png) | `carousel_horse` | prop, 2.19 high, 1.05 wide |
+| ![](thumbs/prop_catfish_dock_mast.png) | `catfish_dock_mast` | prop, 3.15 high, 2.45 wide |
 | ![](thumbs/prop_cattle_guard.png) | `cattle_guard` | prop, 0.87 high, 2.42 wide |
 | ![](thumbs/prop_chicken_coop.png) | `chicken_coop` | prop, 1.6 high, 1.73 wide |
 | ![](thumbs/prop_co_op_feed_bins.png) | `co_op_feed_bins` | prop, 6.53 high, 6.27 wide |
@@ -494,6 +495,7 @@ Each kit piece also takes at, w, d, face, turn, mirror, style, variant and distr
 | ![](thumbs/prop_pallet_stack.png) | `pallet_stack` | prop, 0.85 high, 1.42 wide |
 | ![](thumbs/prop_pallet_stack_broken.png) | `pallet_stack_broken` | prop, 0.52 high, 1.97 wide |
 | ![](thumbs/prop_picnic_table.png) | `picnic_table` | prop, 1.0 high, 1.96 wide |
+| ![](thumbs/prop_pine_screen_porch.png) | `pine_screen_porch` | prop, 2.63 high, 3.91 wide |
 | ![](thumbs/prop_pine_trailer_flats.png) | `pine_trailer_flats` | prop, 2.13 high, 6.87 wide |
 | ![](thumbs/prop_pirogue.png) | `pirogue` | prop, 0.4 high, 2.21 wide |
 | ![](thumbs/prop_pod.png) | `pod` | prop, 2.15 high, 1.35 wide |
@@ -635,6 +637,7 @@ Each kit piece also takes at, w, d, face, turn, mirror, style, variant and distr
 | ![](thumbs/prop_sawdust_pile.png) | `sawdust_pile` | prop, 0.95 high, 2.0 wide |
 | ![](thumbs/prop_sawhorse.png) | `sawhorse` | prop, 1.21 high, 1.16 wide |
 | ![](thumbs/prop_sawhorse_broken.png) | `sawhorse_broken` | prop, 1.09 high, 1.31 wide |
+| ![](thumbs/prop_scale_ticket_office.png) | `scale_ticket_office` | prop, 2.36 high, 2.53 wide |
 | ![](thumbs/prop_scarecrow.png) | `scarecrow` | prop, 2.1 high, 1.5 wide |
 | ![](thumbs/prop_school_bus.png) | `school_bus` | prop, 2.09 high, 5.97 wide |
 | ![](thumbs/prop_searchlight.png) | `searchlight` | prop, 1.33 high, 0.95 wide |

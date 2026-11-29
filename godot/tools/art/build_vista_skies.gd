@@ -84,10 +84,9 @@ func _make(id: String, look: Array) -> Paint.Sheet:
 			var warm := .08 if night else smoothstep(.15, .85, haze) * (.22 + .12 * bank)
 			colour = colour.lerp(shade.darkened(.16), cloud_weight * edge * elevation)
 			colour = colour.lerp(light, maxf(0.0, rim) * warm)
-			# A little ordered grain spreads palette transitions in the final
-			# display pass without changing the palette itself.
-			var grain: float = (Paint.BAYER[(y % 4) * 4 + x % 4] / 16.0 - .5) * .066
-			colour = colour.lightened(grain + (fine - .5) * elevation * .046)
+			# Cloud texture follows the sky instead of imprinting a tiled
+			# checker in the view when the panorama is sampled at an angle.
+			colour = colour.lightened((fine - .5) * elevation * .040)
 			sheet.put(x, y, colour)
 	if night:
 		_night(sheet, light, style, phase)

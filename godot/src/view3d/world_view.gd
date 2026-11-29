@@ -704,8 +704,10 @@ func frame(game: Game) -> void:
 	if viewport.size != Vector2i(vw, vh):
 		viewport.size = Vector2i(vw, vh)
 	tiles.refresh()
+	tiles.show_map(level.id)
 	_share("tiles", tiles.tiles)
 	_share("tile_info_tex", tiles.info)
+	_share("map_surface_start", tiles.surface_start)
 	var eye: Dictionary = view["eye"]
 	var x: float = eye["x"]
 	var y: float = eye["y"]

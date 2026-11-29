@@ -12,6 +12,8 @@
 ## - The storm front's wall (world_view.gd _storm): both curtains stand round
 ##   the ring while a stage is called, the ring is handed to the shaders, and
 ##   only the front curtain with LIGHTS AND GLOW off.
+## - Changing maps changes the decorative finishes and keeps the weather data
+##   of the underlying tiles. A map without a palette clears the finishes.
 extends RefCounted
 
 const ImpactsFeature := preload("res://src/features/impacts.gd")
@@ -24,6 +26,38 @@ static func run(main, check: Callable) -> void:
 	_marks(main, check)
 	_windmill(main, check)
 	_storm(main, check)
+	_surfaces(main, check)
+
+
+static func _surfaces(main, check: Callable) -> void:
+	var assets: Assets = main.art
+	var palette := ViewTiles.new(assets)
+	var asphalt: int = assets.tile_index["asphalt"]
+	var ship_hull: int = assets.tile_index["ship_hull"]
+	var base := palette._info_row()
+	palette.show_map("hickston")
+	var hickston := palette._info_row()
+	check.call(
+		palette.surface_start == palette.count and hickston.get_pixel(asphalt, 0).a8 == 1,
+		"Hickston has a floor finish in a spare array layer"
+	)
+	palette.show_map("mothership")
+	var ship := palette._info_row()
+	check.call(
+		ship.get_pixel(ship_hull, 0).a8 == 2 and ship.get_pixel(asphalt, 0).a8 == 0,
+		"a new level forgets the old finishes"
+	)
+	var weather_kept := true
+	for tile in palette.count:
+		var old := base.get_pixel(tile, 0)
+		var now := ship.get_pixel(tile, 0)
+		weather_kept = weather_kept and [old.r8, old.g8, old.b8] == [now.r8, now.g8, now.b8]
+	check.call(weather_kept, "the weather still reads the original tiles")
+	palette.show_map("feud")
+	check.call(
+		palette.surface_start == -1 and palette._info_row().get_data() == base.get_data(),
+		"a level without finishes returns to the untouched palette"
+	)
 
 
 static func _shadows(main, check: Callable) -> void:

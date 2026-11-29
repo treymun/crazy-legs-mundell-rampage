@@ -33,7 +33,7 @@
     {"id": "south_landing_lantern", "type": "prop_place", "image": "town_lantern_post", "from_at": [16.5, 23.5], "at": [16.5, 24.5], "move_base": true},
     {"id": "service_yard_tow_truck", "type": "prop_place", "image": "town_tow_truck", "from_at": [36.5, 2.5], "at": [35.44, 3.24], "move_base": true, "angle": 0},
     {"id": "district_landmark", "type": "prop", "name": "landing_boat_works", "at": [14.86, 5.39], "angle": 90, "z": 0},
-    {"id": "district_facade_lamp", "type": "lamp", "at": [12.86, 5.38], "z": 2.4, "reach": 8.7, "amount": 1.48, "rgb": [1, 0.73, 0.35], "electric": true},
+    {"id": "district_facade_lamp", "type": "lamp", "at": [12.86, 5.38], "z": 2.4, "reach": 8.7, "amount": 1.12, "rgb": [1, 0.73, 0.35], "electric": true},
     {"id": "district_rim_lamp", "type": "lamp", "at": [14.87, 2.54], "z": 2.04, "reach": 6.8, "amount": 1.02, "rgb": [0.43, 0.86, 0.79], "electric": false},
     {"id": "district_apron_0_10", "type": "paint", "rect": [10, 3, 15, 4], "floor": "bayou_planks"},
     {"id": "district_apron_1_10", "type": "paint", "rect": [10, 4, 15, 5], "floor": "bayou_planks"},
@@ -58,6 +58,9 @@
     {"id": "district_bank_0_detail", "type": "prop", "name": "crawfish_traps", "at": [2.67, 21.26], "z": 0, "angle": 90},
     {"id": "district_bank_0_wash", "type": "lamp", "at": [2.67, 21.26], "z": 1.5, "reach": 3, "amount": 0.56, "rgb": [0.67, 1, 0.72], "electric": false},
     {"id": "district_bank_1_detail", "type": "prop", "name": "outboard_stand", "at": [10.5, 27.4], "z": 0, "angle": 180},
-    {"id": "district_bank_1_wash", "type": "lamp", "at": [10.5, 27.4], "z": 1.5, "reach": 3.55, "amount": 0.65, "rgb": [0.98, 0.64, 0.36], "electric": false}
+    {"id": "district_bank_1_wash", "type": "lamp", "at": [10.5, 27.4], "z": 1.5, "reach": 3.55, "amount": 0.65, "rgb": [0.98, 0.64, 0.36], "electric": false},
+    {"id": "landmark_approach_detail", "type": "prop", "name": "catfish_dock_mast", "at": [11.82, 3.93], "angle": 90, "z": 0},
+    {"id": "landmark_approach_detail_light", "type": "lamp", "at": [10.93, 3.53], "z": 2.57, "reach": 3.6, "amount": 0.37, "rgb": [0.67, 0.9, 0.76], "electric": true},
+    {"id": "landmark_pavement_stencil", "type": "ground_mark", "image": "surface_mark_landing", "at": [10.17, 4.71], "z": 0, "angle": 102.74, "reach": 1.12, "width": 0.4, "draw_distance": 27}
   ]
 }

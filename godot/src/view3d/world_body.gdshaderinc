@@ -13,6 +13,8 @@ global uniform float flash;
 global uniform bool liquor_flicker;
 // The reflection the mirror shows (world_view.gd's mirror camera's picture).
 global uniform sampler2D mirror_tex;
+// The first of the four finishes reserved after the ordinary tile layers.
+uniform int map_surface_start = -1;
 
 const int KIND_GLOW = 1;
 const int KIND_FLICKER = 2;
@@ -236,9 +238,9 @@ void fragment() {
 		if (tile == int(flow.y)) {
 			pv = (pv + int(flow.w)) & 127;
 		}
-		if (effects_on && !overhead) {
+		if (!overhead && (effects_on || map_surface_start >= 0)) {
 			info = tile_info(tile);
-			if (info.r > 0.0) {
+			if (effects_on && info.r > 0.0) {
 				// Water sways its texels a little, in chunky steps.
 				vec2 q = floor(map_p.xy * 16.0) / 16.0;
 				pu = (pu + int(floor(sin(q.y * 6.3 + tm * 1.7 + sin(q.x * 2.3)) * 2.0 + 0.5))) & 127;
@@ -301,6 +303,23 @@ void fragment() {
 	int lod = floor_ ? tile_lod(floor_dx, floor_dy) : tile_lod(wall_dx, wall_dy);
 	vec4 fetched = texelFetch(tiles, ivec3(pu >> lod, pv >> lod, tile), lod);
 	vec3 texel = floor(fetched.rgb * 255.0 + 0.5);
+	if ((map_surface_start >= 0 && kind == 0) ||
+		(effects_on && (!floor_ || overhead) && t < RELIEF_FAR)) {
+		info = tile_info(tile);
+	}
+	if (map_surface_start >= 0 && (kind == KIND_FLOOR || kind == 0)) {
+		// Painted finishes apply to matte walls and dry ground. Stable groups
+		// keep the same treatment across adjacent sections of one building.
+		int finish = kind == KIND_FLOOR ? 1 : 2;
+		int flags = int(info.a * 255.0 + 0.5);
+		if ((flags & finish) != 0) {
+			vec2 patch = floor((map_p.xy - map_n.xy * 0.02) / 5.0);
+			int style = int(step(0.5, hash12(patch + float(tile))));
+			int layer = map_surface_start + (finish == 1 ? 0 : 2) + style;
+			vec4 material = texelFetch(tiles, ivec3(pu >> lod, pv >> lod, layer), lod);
+			texel = floor(mix(texel, material.rgb * 255.0, material.a) + 0.5);
+		}
+	}
 	if (planks == 1) {
 		// A plank's broken end: pale raw wood, the splinters catching light.
 		texel = floor(vec3(206.0, 176.0, 130.0) * (0.82 + 0.3 * hash12(vec2(float(pu), float(pv)))));
@@ -364,7 +383,7 @@ void fragment() {
 			}
 		}
 		if (!done && t < RELIEF_FAR) {
-			float deep = tile_info(tile).g;
+			float deep = info.g;
 			if (abs(deep) > 0.01) {
 				bump = relief_at(tile, pu, pv, fetched.rgb) * deep * 3.0 * (1.0 - glow);
 			}

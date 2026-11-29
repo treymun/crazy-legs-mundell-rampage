@@ -14,13 +14,22 @@ class_name ViewTiles
 extends RefCounted
 
 const SIZE := 128
+const SURFACE_LOOKS := "res://data/tuning/map_surfaces.cfg"
+const SURFACE_LAYERS := 4
+## The minimum number of array layers available on the compatibility renderer.
+const COMPAT_LAYERS := 256
 
 var tiles: Texture2DArray
 var info: ImageTexture
 var count := 0
+var surface_start := -1
 var _plain: Array[Image] = []
 var _assets: Assets
 var _glow_version := -1
+var _surface_rules := ConfigFile.new()
+var _surface_images: Array[Image] = []
+var _surface_flags: Dictionary[int, int] = {}
+var _map := ""
 
 
 func _init(assets: Assets) -> void:
@@ -37,6 +46,10 @@ func _init(assets: Assets) -> void:
 		)
 		image.convert(Image.FORMAT_RGBA8)
 		_plain.append(image)
+	if count + SURFACE_LAYERS <= COMPAT_LAYERS and _surface_rules.load(SURFACE_LOOKS) == OK:
+		var blank := _with_mips(Image.create_empty(SIZE, SIZE, false, Image.FORMAT_RGBA8), false)
+		for i in SURFACE_LAYERS:
+			_surface_images.append(blank)
 	refresh()
 
 
@@ -61,10 +74,49 @@ func refresh() -> void:
 		layers[tile] = Image.create_from_data(SIZE, SIZE, false, Image.FORMAT_RGBA8, data)
 	for i in layers.size():
 		layers[i] = _with_mips(layers[i], layers[i] != _plain[i])
+	layers.append_array(_surface_images)
 	if tiles == null:
 		tiles = Texture2DArray.new()
 	tiles.create_from_images(layers)
 	info = ImageTexture.create_from_image(_info_row())
+
+
+## Upload only four decorative layers when entering a map. The real tile IDs
+## and their movement, weather and damage rules still describe the surface.
+func show_map(id: String) -> void:
+	if _map == id or _surface_images.is_empty():
+		return
+	_map = id
+	_surface_flags.clear()
+	surface_start = -1
+	if _surface_rules.has_section(id):
+		var looks: Array[Image] = []
+		for i in SURFACE_LAYERS:
+			var name := "surface_%s_%d" % [id, i]
+			if not _assets.has_art(name):
+				break
+			var art := _assets.art_for_texture(name)
+			var pixels: PackedByteArray = art["data"]
+			if art["w"] != SIZE or art["h"] != SIZE or pixels.size() != SIZE * SIZE * 4:
+				break
+			looks.append(
+				_with_mips(
+					Image.create_from_data(SIZE, SIZE, false, Image.FORMAT_RGBA8, pixels), false
+				)
+			)
+		if looks.size() == SURFACE_LAYERS:
+			_surface_images = looks
+			for i in SURFACE_LAYERS:
+				tiles.update_layer(looks[i], count + i)
+			var groups: Array[String] = ["floors", "walls"]
+			for i in groups.size():
+				for name: String in _surface_rules.get_value(id, groups[i], []):
+					if _assets.tile_index.has(name):
+						var tile: int = _assets.tile_index[name]
+						var flags: int = _surface_flags.get(tile, 0)
+						_surface_flags[tile] = flags | (1 << i)
+			surface_start = count
+	info.update(_info_row())
 
 
 ## A copy of `image` with its mip levels; `glows`: the alpha (glow) of each
@@ -91,14 +143,14 @@ static func _with_mips(image: Image, glows: bool) -> Image:
 	return Image.create_from_data(SIZE, SIZE, true, Image.FORMAT_RGBA8, data)
 
 
-## One texel a tile: r water, g relief (signed, 128 flat), b puddles.
+## One texel a tile: r water, g relief (signed, 128 flat), b puddles, a finishes.
 func _info_row() -> Image:
 	var bytes := PackedByteArray()
 	bytes.resize(count * 4)
 	bytes.fill(0)
 	for tile in count:
 		bytes[tile * 4 + 1] = 128
-		bytes[tile * 4 + 3] = 255
+		bytes[tile * 4 + 3] = _surface_flags.get(tile, 0)
 	var tables: Array[Dictionary] = [Effects.WATER, Effects.RELIEF, Effects.PUDDLES]
 	for k in tables.size():
 		var table: Dictionary = tables[k]

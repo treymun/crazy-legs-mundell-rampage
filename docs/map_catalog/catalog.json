@@ -5724,6 +5724,23 @@
    "thumb": "thumbs/prop_carousel_horse.png"
   },
   {
+   "id": "catfish_dock_mast",
+   "kind": "prop",
+   "width": 2.45,
+   "height": 3.15,
+   "collision": "none unless the plan gives it a base (prop objects stand free; add a fixture to block)",
+   "example": {
+    "id": "my_catfish_dock_mast",
+    "type": "prop",
+    "name": "catfish_dock_mast",
+    "at": [
+     10.5,
+     8.5
+    ]
+   },
+   "thumb": "thumbs/prop_catfish_dock_mast.png"
+  },
+  {
    "id": "cattle_guard",
    "kind": "prop",
    "width": 2.42,
@@ -7405,6 +7422,23 @@
     ]
    },
    "thumb": "thumbs/prop_picnic_table.png"
+  },
+  {
+   "id": "pine_screen_porch",
+   "kind": "prop",
+   "width": 3.91,
+   "height": 2.63,
+   "collision": "none unless the plan gives it a base (prop objects stand free; add a fixture to block)",
+   "example": {
+    "id": "my_pine_screen_porch",
+    "type": "prop",
+    "name": "pine_screen_porch",
+    "at": [
+     10.5,
+     8.5
+    ]
+   },
+   "thumb": "thumbs/prop_pine_screen_porch.png"
   },
   {
    "id": "pine_trailer_flats",
@@ -9802,6 +9836,23 @@
     ]
    },
    "thumb": "thumbs/prop_sawhorse_broken.png"
+  },
+  {
+   "id": "scale_ticket_office",
+   "kind": "prop",
+   "width": 2.53,
+   "height": 2.36,
+   "collision": "none unless the plan gives it a base (prop objects stand free; add a fixture to block)",
+   "example": {
+    "id": "my_scale_ticket_office",
+    "type": "prop",
+    "name": "scale_ticket_office",
+    "at": [
+     10.5,
+     8.5
+    ]
+   },
+   "thumb": "thumbs/prop_scale_ticket_office.png"
   },
   {
    "id": "scarecrow",

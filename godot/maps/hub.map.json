@@ -68,6 +68,7 @@
     {"id": "district_room_13_detail", "type": "prop", "name": "range_bench", "at": [57.61, 43.5], "z": 0, "angle": 90},
     {"id": "district_room_13_wash", "type": "lamp", "at": [57.19, 43.5], "z": 1.62, "reach": 3.35, "amount": 0.71, "rgb": [0.92, 0.68, 0.38], "electric": false},
     {"id": "district_room_14_detail", "type": "prop", "name": "tool_chest", "at": [64.5, 57.61], "z": 0, "angle": -180},
-    {"id": "district_room_14_wash", "type": "lamp", "at": [64.5, 57.19], "z": 1.62, "reach": 3.35, "amount": 0.71, "rgb": [0.35, 0.89, 1], "electric": false}
+    {"id": "district_room_14_wash", "type": "lamp", "at": [64.5, 57.19], "z": 1.62, "reach": 3.35, "amount": 0.71, "rgb": [0.35, 0.89, 1], "electric": false},
+    {"id": "landmark_pavement_stencil", "type": "ground_mark", "image": "surface_mark_hub", "at": [47.24, 51.51], "z": 0, "angle": 69.65, "reach": 1.46, "width": 0.4, "draw_distance": 27}
   ]
 }

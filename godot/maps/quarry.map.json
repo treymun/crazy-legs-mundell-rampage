@@ -68,6 +68,7 @@
     {"id": "district_bank_0_detail", "type": "prop", "name": "cable_spool", "at": [106.38, 47.5], "z": -1.6, "angle": 90},
     {"id": "district_bank_0_wash", "type": "lamp", "at": [106.38, 47.5], "z": -0.1, "reach": 4, "amount": 0.67, "rgb": [0.48, 0.68, 1], "electric": false},
     {"id": "district_bank_1_detail", "type": "sign", "at": [117.5, 56.63], "z": -0.96, "angle": -90, "image": "detail_pump_manifold", "height": 0.98, "hung": true},
-    {"id": "district_bank_1_wash", "type": "lamp", "at": [114.45, 56.63], "z": 0.52, "reach": 4.5, "amount": 0.6, "rgb": [1, 0.66, 0.31], "electric": false}
+    {"id": "district_bank_1_wash", "type": "lamp", "at": [114.45, 56.63], "z": 0.52, "reach": 4.5, "amount": 0.6, "rgb": [1, 0.66, 0.31], "electric": false},
+    {"id": "landmark_pavement_stencil", "type": "ground_mark", "image": "surface_mark_quarry", "at": [67.89, 80.65], "z": 0, "angle": 0.32, "reach": 1.46, "width": 0.4, "draw_distance": 27}
   ]
 }
