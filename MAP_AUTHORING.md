@@ -322,10 +322,13 @@ Set `meta.sky` to a panorama name such as `vista_fair_sky`. The asset pack
 includes 512 by 116 panoramas named `vista_*_sky.png` from `assets/tiles`.
 The bundled vistas can be rebuilt with `tools/art/build_vista_skies.gd`.
 
-Map finishes in `data/tuning/map_surfaces.cfg` add two patterns to selected
-floor tiles and two to matte walls. The view layers them over the existing
-material. Rebuild them with `tools/art/build_map_surfaces.gd` and pack the
-art after changing the palettes.
+Map finishes in `data/tuning/map_surfaces.cfg` add two finish families for
+floors and two for matte walls. Each family has a pair of patterns. Assign
+the secondary family to different materials in the same map, such as
+marsh silt beside a plank walkway. The renderer blends changes between
+adjacent patches over the existing tile. Use `turned_floors` where a finish
+needs to follow a floor tile's change in grain direction. Rebuild with
+`tools/art/build_map_surfaces.gd` and pack the art after changing the palettes.
 
 An `enemy_start` finds the existing `enemy` by its id and moves it to `at`
 with an optional absolute `z`. Use it after the enemy it moves, or over a

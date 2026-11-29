@@ -1,6 +1,6 @@
-## Original translucent finishes for dry ground and matte walls. Each map gets
-## two floor patterns and two wall patterns. ViewTiles layers them over the
-## existing surfaces without replacing their gameplay tiles.
+## Original translucent finishes for ground and matte walls. Each material
+## group has two finishes. ViewTiles layers them over the existing surfaces
+## without replacing their gameplay tiles.
 ## Run this tool, then tools/pack_assets.gd.
 extends SceneTree
 
@@ -34,22 +34,26 @@ func _init() -> void:
 			out = arg.substr(4)
 	DirAccess.make_dir_recursive_absolute(out)
 	for id: String in rules.get_sections():
-		for i in 2:
-			var floor_colors: Array = rules.get_value(id, "floor_colors")
-			var wall_colors: Array = rules.get_value(id, "wall_colors")
-			var seed := id.hash() + i * 67
-			_ground(Color.html(floor_colors[i]), rules.get_value(id, "ground"), i, seed).save(
-				out.path_join("surface_%s_%d.png" % [id, i])
-			)
-			_wall(Color.html(wall_colors[i]), rules.get_value(id, "wall"), i, seed).save(
-				out.path_join("surface_%s_%d.png" % [id, i + 2])
-			)
+		for family in 2:
+			var prefix := "secondary_" if family else ""
+			var floor_colors: Array = rules.get_value(id, prefix + "floor_colors")
+			var wall_colors: Array = rules.get_value(id, prefix + "wall_colors")
+			var ground: String = rules.get_value(id, prefix + "ground")
+			var wall: String = rules.get_value(id, prefix + "wall")
+			for i in 2:
+				var seed := id.hash() + i * 67 + family * 311
+				_ground(Color.html(floor_colors[i]), ground, i, seed).save(
+					out.path_join("surface_%s_%d.png" % [id, family * 4 + i])
+				)
+				_wall(Color.html(wall_colors[i]), wall, i, seed).save(
+					out.path_join("surface_%s_%d.png" % [id, family * 4 + i + 2])
+				)
 	for id: String in STENCILS:
 		var spec: Array = STENCILS[id]
 		_stencil(spec[0], Color.html(spec[1]), id.hash()).save(
 			out.path_join("surface_mark_%s.png" % id)
 		)
-	print("MAP SURFACES ", rules.get_sections().size() * 4)
+	print("MAP SURFACES ", rules.get_sections().size() * ViewTiles.SURFACE_LAYERS)
 	quit()
 
 
@@ -64,8 +68,8 @@ func _ground(base: Color, kind: String, variant: int, seed: int) -> Paint.Sheet:
 			var opacity := .50
 			match kind:
 				"boards":
-					var across := x if variant == 0 else y
-					var along := y if variant == 0 else x
+					var across := y
+					var along := x
 					var seam := across % 16
 					light += sin(along * TAU / 128.0 + float(across) * 1.7) * .059
 					light += sin(float(across / 16) * 3.8) * .087
@@ -76,8 +80,8 @@ func _ground(base: Color, kind: String, variant: int, seed: int) -> Paint.Sheet:
 						light += .18
 						opacity = .62
 				"deck":
-					var column := x if variant == 0 else y
-					var row := y if variant == 0 else x
+					var column := x
+					var row := y
 					var join := posmod(column + (row / 32 % 2) * 32, 64)
 					opacity = .53
 					if row % 32 < 2 or join < 2:
@@ -87,7 +91,7 @@ func _ground(base: Color, kind: String, variant: int, seed: int) -> Paint.Sheet:
 						light += .28
 						opacity = .72
 				"hard", "midway":
-					var joint := y % 32 if variant == 0 else x % 32
+					var joint := y % 32
 					if joint < 2 and cloud[i] > .30:
 						light -= .26
 						opacity = .64
@@ -102,6 +106,43 @@ func _ground(base: Color, kind: String, variant: int, seed: int) -> Paint.Sheet:
 					elif noise[i] < -.055:
 						light -= .22
 						opacity = .65
+				"meadow":
+					opacity = .53
+					light += smoothstep(.40, .75, cloud[i]) * .32
+					if (x + y * 3) % 13 < 2 and noise[i] > .015:
+						light += .20
+						opacity = .60
+				"silt":
+					var ripple := sin(float(y) * TAU / 16.0 + sin(float(x) * TAU / 128.0))
+					var shallow_water := smoothstep(.34, .73, cloud[i])
+					light += ripple * shallow_water * (.045 if variant == 0 else .065)
+					opacity = .51 + shallow_water * .06
+				"ceramic":
+					var joint := mini(x % 32, y % 32)
+					opacity = .59
+					if joint < 2:
+						light -= .37
+						opacity = .80
+					elif joint == 2:
+						light += .23
+					elif (x / 32 + y / 32 + variant) % 2 == 0:
+						light += .13
+				"grate":
+					var bar := mini(x % 8, y % 8)
+					opacity = .25
+					if bar < 2:
+						opacity = .62
+						light += .20
+					elif bar == 2:
+						light -= .27
+				"rutted":
+					var groove := posmod(x + int(sin(y * TAU / 128.0) * 4.0), 64)
+					opacity = .45
+					if groove < 15 or groove >= 54:
+						light -= .19 + absf(noise[i]) * .42
+						opacity = .71
+					elif groove < 18 or groove >= 51:
+						light += .15
 			s.put(x, y, Color(base.lightened(light), opacity))
 	return s
 
@@ -117,7 +158,7 @@ func _wall(base: Color, kind: String, variant: int, seed: int) -> Paint.Sheet:
 			var opacity := .57
 			match kind:
 				"timber", "siding", "fair":
-					var boards := x if variant == 0 and kind != "siding" else y
+					var boards := y if kind == "siding" else x
 					var stripe := boards % (16 if kind == "siding" else 32)
 					if stripe < 2:
 						light -= .29
@@ -160,6 +201,34 @@ func _wall(base: Color, kind: String, variant: int, seed: int) -> Paint.Sheet:
 						opacity = .71
 					elif seam < 6:
 						light += .17
+				"rivets", "insulation":
+					var panel := 32 if variant == 0 else 64
+					var seam := x % panel
+					var course := y % 32
+					if seam < 2 or course < 2:
+						light -= .37
+						opacity = .76
+					elif seam == 2 or course == 2:
+						light += .12
+					if kind == "rivets" and (seam == 6 or seam == panel - 4) and course % 16 == 5:
+						light += .31
+						opacity = .82
+					if kind == "insulation" and course >= 22 and course <= 26 and x % 8 < 3:
+						light -= .20
+				"hedge":
+					var leaves := smoothstep(.40, .71, wear[i] + grain[i] * 1.5)
+					light += leaves * .22 - .10
+					opacity = .41 + leaves * .28
+				"logs", "rubber":
+					var band := y % 32
+					var tread := (x + (y / 8 % 2) * 5) % 10
+					opacity = .57
+					light -= pow(absf(float(band) / 16.0 - 1.0), 3.0) * .27
+					if band < 2:
+						light -= .27
+						opacity = .77
+					elif kind == "rubber" and tread < 3 and band >= 8 and band < 24:
+						light -= .17
 			s.put(x, y, Color(base.lightened(light), opacity))
 	return s
 

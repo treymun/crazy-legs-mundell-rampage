@@ -58,6 +58,6 @@
     {"id": "district_room_08_wash", "type": "lamp", "at": [57.81, 38.5], "z": 1.62, "reach": 3.35, "amount": 0.71, "rgb": [0.49, 0.83, 0.86], "electric": false},
     {"id": "landmark_approach_detail", "type": "prop", "name": "scale_ticket_office", "at": [14.12, 24.97], "angle": 8, "z": 0},
     {"id": "landmark_approach_detail_light", "type": "lamp", "at": [13.53, 25.58], "z": 1.67, "reach": 3.6, "amount": 0.59, "rgb": [0.98, 0.75, 0.43], "electric": true},
-    {"id": "landmark_pavement_stencil", "type": "ground_mark", "image": "surface_mark_grainyard", "at": [12.3, 25.68], "z": 0, "angle": 64.22, "reach": 1.46, "width": 0.4, "draw_distance": 27}
+    {"id": "landmark_pavement_stencil", "type": "ground_mark", "image": "surface_mark_grainyard", "at": [11.18, 26.8], "z": 0, "angle": 64.22, "reach": 1.33, "width": 0.36, "draw_distance": 27}
   ]
 }

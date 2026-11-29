@@ -13,7 +13,7 @@ global uniform float flash;
 global uniform bool liquor_flicker;
 // The reflection the mirror shows (world_view.gd's mirror camera's picture).
 global uniform sampler2D mirror_tex;
-// The first of the four finishes reserved after the ordinary tile layers.
+// The first of the finishes reserved after the ordinary tile layers.
 uniform int map_surface_start = -1;
 
 const int KIND_GLOW = 1;
@@ -33,13 +33,40 @@ varying flat vec4 c1;
 
 // The same building gets the same finish on desktop, WebGL and mobile.
 // Sine-based hashes can pick a different side of a threshold on another GPU.
-int surface_style(vec2 at, int tile) {
-	ivec2 cell = ivec2(floor(at / 5.0));
+int surface_style(ivec2 cell, int tile) {
 	uint key = uint(cell.x) * 0x9e3779b9u ^ uint(cell.y) * 0x85ebca6bu ^ uint(tile);
 	key ^= key >> 16u;
 	key *= 0x7feb352du;
 	key ^= key >> 15u;
 	return int(key & 1u);
+}
+
+// Fade between sections near a boundary. Most pixels use a single finish,
+// with the adjoining section sampled only close to the seam.
+float surface_transition(vec2 at, int tile) {
+	vec2 patch = at * 0.2;
+	ivec2 cell = ivec2(floor(patch));
+	vec2 offset = fract(patch);
+	vec2 edge = min(offset, 1.0 - offset);
+	vec2 blend = (1.0 - smoothstep(vec2(0.0), vec2(0.05), edge)) * 0.5;
+	float style = float(surface_style(cell, tile));
+	ivec2 toward = ivec2(step(vec2(0.5), offset)) * 2 - 1;
+	if (blend.x > 0.0 || blend.y > 0.0) {
+		float side = style;
+		if (blend.x > 0.0) {
+			side = mix(side, float(surface_style(cell + ivec2(toward.x, 0), tile)), blend.x);
+		}
+		if (blend.y > 0.0) {
+			ivec2 next = cell + ivec2(0, toward.y);
+			float other = float(surface_style(next, tile));
+			if (blend.x > 0.0) {
+				other = mix(other, float(surface_style(next + ivec2(toward.x, 0), tile)), blend.x);
+			}
+			side = mix(side, other, blend.y);
+		}
+		style = side;
+	}
+	return style;
 }
 
 void vertex() {
@@ -321,12 +348,23 @@ void fragment() {
 	if (map_surface_start >= 0 && (kind == KIND_FLOOR || kind == 0)) {
 		// Painted finishes apply to matte walls and dry ground. Stable groups
 		// keep the same treatment across adjacent sections of one building.
-		int finish = kind == KIND_FLOOR ? 1 : 2;
+		bool ground = kind == KIND_FLOOR;
+		int finish = ground ? 1 : 2;
 		int flags = int(info.a * 255.0 + 0.5);
-		if ((flags & finish) != 0) {
-			int style = surface_style(map_p.xy - map_n.xy * 0.02, tile);
-			int layer = map_surface_start + (finish == 1 ? 0 : 2) + style;
-			vec4 material = texelFetch(tiles, ivec3(pu >> lod, pv >> lod, layer), lod);
+		int secondary = (flags & (finish << 2)) != 0 ? 4 : 0;
+		if ((flags & finish) != 0 || secondary > 0) {
+			int layer = map_surface_start + (ground ? 0 : 2) + secondary;
+			float blend = surface_transition(map_p.xy - map_n.xy * 0.02, tile);
+			int style = int(blend >= 0.5);
+			ivec2 pixel = ivec2(pu >> lod, pv >> lod);
+			if (ground && (flags & 16) != 0) {
+				pixel = pixel.yx;
+			}
+			vec4 material = texelFetch(tiles, ivec3(pixel, layer + style), lod);
+			if (blend > 0.0 && blend < 1.0) {
+				vec4 other = texelFetch(tiles, ivec3(pixel, layer + 1 - style), lod);
+				material = mix(material, other, style == 0 ? blend : 1.0 - blend);
+			}
 			texel = floor(mix(texel, material.rgb * 255.0, material.a) + 0.5);
 		}
 	}

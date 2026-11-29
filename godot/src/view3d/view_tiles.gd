@@ -15,7 +15,9 @@ extends RefCounted
 
 const SIZE := 128
 const SURFACE_LOOKS := "res://data/tuning/map_surfaces.cfg"
-const SURFACE_LAYERS := 4
+const SURFACE_GROUPS: Array[String] = ["floors", "walls", "secondary_floors", "secondary_walls"]
+const SURFACE_LAYERS := 8
+const TURNED_FLOOR := 16
 ## The minimum number of array layers available on the compatibility renderer.
 const COMPAT_LAYERS := 256
 
@@ -81,8 +83,8 @@ func refresh() -> void:
 	info = ImageTexture.create_from_image(_info_row())
 
 
-## Upload only four decorative layers when entering a map. The real tile IDs
-## and their movement, weather and damage rules still describe the surface.
+## Upload the decorative layers when entering a map. The real tile IDs and
+## their movement, weather and damage rules still describe the surface.
 func show_map(id: String) -> void:
 	if _map == id or _surface_images.is_empty():
 		return
@@ -108,12 +110,14 @@ func show_map(id: String) -> void:
 			_surface_images = looks
 			for i in SURFACE_LAYERS:
 				tiles.update_layer(looks[i], count + i)
-			var groups: Array[String] = ["floors", "walls"]
-			for i in groups.size():
-				for name: String in _surface_rules.get_value(id, groups[i], []):
+			var turned: Array = _surface_rules.get_value(id, "turned_floors", [])
+			for i in SURFACE_GROUPS.size():
+				for name: String in _surface_rules.get_value(id, SURFACE_GROUPS[i], []):
 					if _assets.tile_index.has(name):
 						var tile: int = _assets.tile_index[name]
 						var flags: int = _surface_flags.get(tile, 0)
+						if i % 2 == 0 and name in turned:
+							flags |= TURNED_FLOOR
 						_surface_flags[tile] = flags | (1 << i)
 			surface_start = count
 	info.update(_info_row())

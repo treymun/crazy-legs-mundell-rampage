@@ -61,6 +61,6 @@
     {"id": "district_bank_1_wash", "type": "lamp", "at": [10.5, 27.4], "z": 1.5, "reach": 3.55, "amount": 0.65, "rgb": [0.98, 0.64, 0.36], "electric": false},
     {"id": "landmark_approach_detail", "type": "prop", "name": "catfish_dock_mast", "at": [11.82, 3.93], "angle": 90, "z": 0},
     {"id": "landmark_approach_detail_light", "type": "lamp", "at": [10.93, 3.53], "z": 2.57, "reach": 3.6, "amount": 0.37, "rgb": [0.67, 0.9, 0.76], "electric": true},
-    {"id": "landmark_pavement_stencil", "type": "ground_mark", "image": "surface_mark_landing", "at": [10.17, 4.71], "z": 0, "angle": 102.74, "reach": 1.12, "width": 0.4, "draw_distance": 27}
+    {"id": "landmark_pavement_stencil", "type": "ground_mark", "image": "surface_mark_landing", "at": [9.36, 3.66], "z": 0, "angle": 102.74, "reach": 1.12, "width": 0.4, "draw_distance": 27}
   ]
 }

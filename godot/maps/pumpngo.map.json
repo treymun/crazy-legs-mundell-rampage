@@ -53,6 +53,6 @@
     {"id": "district_room_05_wash", "type": "lamp", "at": [13.5, 25.19], "z": 1.62, "reach": 3.35, "amount": 0.71, "rgb": [1, 0.52, 0.31], "electric": false},
     {"id": "district_room_06_detail", "type": "prop", "name": "engine_stand", "at": [36.61, 10.5], "z": 0, "angle": 90},
     {"id": "district_room_06_wash", "type": "lamp", "at": [36.19, 10.5], "z": 1.62, "reach": 3.35, "amount": 0.71, "rgb": [0.37, 0.87, 0.79], "electric": false},
-    {"id": "landmark_pavement_stencil", "type": "ground_mark", "image": "surface_mark_pumpngo", "at": [8.4, 15.88], "z": 0, "angle": 101.54, "reach": 1.12, "width": 0.4, "draw_distance": 27}
+    {"id": "landmark_pavement_stencil", "type": "ground_mark", "image": "surface_mark_pumpngo", "at": [9.52, 16.86], "z": 0, "angle": 101.54, "reach": 1.02, "width": 0.36, "draw_distance": 27}
   ]
 }

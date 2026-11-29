@@ -33,6 +33,9 @@ static func _surfaces(main, check: Callable) -> void:
 	var assets: Assets = main.art
 	var palette := ViewTiles.new(assets)
 	var asphalt: int = assets.tile_index["asphalt"]
+	var grass: int = assets.tile_index["grass"]
+	var barn: int = assets.tile_index["barn"]
+	var wood: int = assets.tile_index["wood"]
 	var ship_hull: int = assets.tile_index["ship_hull"]
 	var base := palette._info_row()
 	palette.show_map("hickston")
@@ -41,10 +44,18 @@ static func _surfaces(main, check: Callable) -> void:
 		palette.surface_start == palette.count and hickston.get_pixel(asphalt, 0).a8 == 1,
 		"Hickston has a floor finish in a spare array layer"
 	)
+	check.call(
+		hickston.get_pixel(grass, 0).a8 == 4 and hickston.get_pixel(barn, 0).a8 == 8,
+		"grass and barn siding have their own finish pairs"
+	)
 	palette.show_map("mothership")
 	var ship := palette._info_row()
 	check.call(
-		ship.get_pixel(ship_hull, 0).a8 == 2 and ship.get_pixel(asphalt, 0).a8 == 0,
+		(
+			ship.get_pixel(ship_hull, 0).a8 == 2
+			and ship.get_pixel(asphalt, 0).a8 == 0
+			and ship.get_pixel(grass, 0).a8 == 0
+		),
 		"a new level forgets the old finishes"
 	)
 	var weather_kept := true
@@ -53,6 +64,11 @@ static func _surfaces(main, check: Callable) -> void:
 		var now := ship.get_pixel(tile, 0)
 		weather_kept = weather_kept and [old.r8, old.g8, old.b8] == [now.r8, now.g8, now.b8]
 	check.call(weather_kept, "the weather still reads the original tiles")
+	palette.show_map("landing")
+	check.call(
+		palette._info_row().get_pixel(wood, 0).a8 == (1 | ViewTiles.TURNED_FLOOR),
+		"a dock finish follows the grain of the underlying boards"
+	)
 	palette.show_map("feud")
 	check.call(
 		palette.surface_start == -1 and palette._info_row().get_data() == base.get_data(),

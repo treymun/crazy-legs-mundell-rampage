@@ -88,6 +88,6 @@
     {"id": "district_room_13_detail", "type": "prop", "name": "alien_console", "at": [110.5, 66.39], "z": 0, "angle": 0},
     {"id": "district_room_13_wash", "type": "lamp", "at": [110.5, 66.81], "z": 1.62, "reach": 3.35, "amount": 0.71, "rgb": [0.27, 0.91, 1], "electric": false},
     {"id": "district_room_14_wash", "type": "lamp", "at": [82.5, 8.5], "z": 1.62, "reach": 2.65, "amount": 0.46, "rgb": [1, 0.41, 0.19], "electric": false},
-    {"id": "landmark_pavement_stencil", "type": "ground_mark", "image": "surface_mark_mothership", "at": [62.91, 88.62], "z": 0, "angle": 0.32, "reach": 1.12, "width": 0.4, "draw_distance": 27}
+    {"id": "landmark_pavement_stencil", "type": "ground_mark", "image": "surface_mark_mothership", "at": [62.35, 88.34], "z": 0, "angle": 0.32, "reach": 1.12, "width": 0.4, "draw_distance": 27}
   ]
 }
