@@ -31,6 +31,17 @@ varying vec2 tex;
 varying flat vec4 c0;
 varying flat vec4 c1;
 
+// The same building gets the same finish on desktop, WebGL and mobile.
+// Sine-based hashes can pick a different side of a threshold on another GPU.
+int surface_style(vec2 at, int tile) {
+	ivec2 cell = ivec2(floor(at / 5.0));
+	uint key = uint(cell.x) * 0x9e3779b9u ^ uint(cell.y) * 0x85ebca6bu ^ uint(tile);
+	key ^= key >> 16u;
+	key *= 0x7feb352du;
+	key ^= key >> 15u;
+	return int(key & 1u);
+}
+
 void vertex() {
 	vec3 w = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	map_p = vec3(w.x, w.z, w.y);
@@ -313,8 +324,7 @@ void fragment() {
 		int finish = kind == KIND_FLOOR ? 1 : 2;
 		int flags = int(info.a * 255.0 + 0.5);
 		if ((flags & finish) != 0) {
-			vec2 patch = floor((map_p.xy - map_n.xy * 0.02) / 5.0);
-			int style = int(step(0.5, hash12(patch + float(tile))));
+			int style = surface_style(map_p.xy - map_n.xy * 0.02, tile);
 			int layer = map_surface_start + (finish == 1 ? 0 : 2) + style;
 			vec4 material = texelFetch(tiles, ivec3(pu >> lod, pv >> lod, layer), lod);
 			texel = floor(mix(texel, material.rgb * 255.0, material.a) + 0.5);
